@@ -16,7 +16,7 @@ python3 research/R3/reproduce.py build        # rewrite processed tables and cha
 - every raw file has a line in the second-check log and a known source ID
 - no FRED series is missing a year or quarter
 - every value read a second time equals the first
-- the accounting identities hold (income, corporate, payout, tax, union, Census, wealth, S&P, PSZ Table 2)
+- the accounting identities hold (income, corporate, payout, investment, tax, union, Census, wealth, S&P, PSZ Table 2, OECD group averages)
 - the October 2026 snapshot is unchanged
 - every processed table and chart is identical to a fresh rebuild
 
@@ -29,11 +29,11 @@ Python 3.13.18. Exit codes 0 and 0.
 ```
 {
   "validation": "passed",
-  "raw_files": 101,
-  "second_capture_points": 534,
+  "raw_files": 110,
+  "second_capture_points": 586,
   "largest_national_accounts_residual_usd_bn": 0.004,
   "snapshot_observations": 40,
-  "outputs_rebuilt_identically": 30,
+  "outputs_rebuilt_identically": 38,
   "note": "Hashes cover saved extracts, not publisher files. No causal claim is tested."
 }
 ```
@@ -67,11 +67,15 @@ Ran 20 tests in under 1s
 OK
 ```
 
+GitHub Actions also passed on the version before this one, on December 31, 2026 ([run 52917019064](https://github.com/BenWassa/great-decoupling/actions/runs/52917019064)).
+
+**Damage test.** In a copy outside the repository, the 2000 CEO ratio was changed from 379.6 to 397.6 and hashes and outputs were refreshed. Both the check and the tests now fail. One changed digit in gross investment fails the identity check.
+
 ## How the raw data was checked
 
-- **By identity:** income components for 97 years; corporate and nonfinancial value added; union counts; wealth groups; Census shares; tax rates by type; S&P quarters.
+- **By identity:** income components for 97 years; gross less depreciation equals net investment for 97 years; business plus household equals private net investment for 66 years; corporate and nonfinancial value added; union counts; wealth groups; Census shares; tax rates by type; S&P quarters.
 - **By a second source:** BLS percent against BLS index; BEA nonfinancial corporate share against the BLS index (ratio constant to 0.15% for 79 years); Census report against FRED; union rates against BLS; statutory rates against FRED.
-- **By a second read:** 534 values, stored in `data/raw/second_captures.csv`.
+- **By a second read:** 586 values, stored in `data/raw/second_captures.csv`.
 - **Errors found:** one shifted series (Canada, fixed) and two printing oddities at the publisher. See [measurement-change-log.md](measurement-change-log.md) and `data/raw/verification.csv`.
 
 ## Not proven
@@ -80,4 +84,4 @@ OK
 - Any cause.
 - Survey standard errors. None were recomputed from microdata.
 - Penn World Table values between the years read twice, Japan's and Canada's union rates (read once), and CBO's rounded 2022 and 2023 shares.
-- That CI passed on GitHub. Only the local run above was observed.
+- What the papers in the literature tables report. Those numbers were read, not recomputed.

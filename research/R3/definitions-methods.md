@@ -25,6 +25,9 @@ Scope and shared rules are in [data/methodology.md](../../data/methodology.md). 
 | R3-D017 | Union membership, coverage | Members, or members plus others under a contract / wage and salary workers | Percent | 1973-2025, no 1982 | Nonfarm density in CRS, a different source |
 | R3-D018 | Average federal tax rate | All federal taxes / income before transfers and taxes | Percent, households | 1979-2023 | The statutory rate on the last dollar |
 | R3-D019 | Real minimum wage | Day-weighted yearly rate x index in 2025 / index in year | 2025 dollars, CPI-U or PCE | 1939-2025 | State minimums |
+| R3-D020 | Nonresidential fixed investment, gross and net | Structures, equipment and intellectual property bought by businesses and nonprofits; net = less BEA depreciation of the same assets | Billions, share of GDP | 1929-2025 | Residential investment; inventories |
+| R3-D021 | Private business investment, gross and net | BEA's "domestic business" line: all private investment except that of households and nonprofit institutions. Read here as including rental housing and inventories, from two facts: with the households line it adds to total private investment, and BEA says businesses also buy housing and hold inventories. FRED prints no note on this | Billions, share of GDP | 1960-2025 | Nonresidential investment (D020), which leaves out housing and inventories and includes nonprofits |
+| R3-D022 | Nonfinancial corporate investment, gross and net | Fed capital expenditures; net = less BEA depreciation of nonfinancial corporations | Billions, share of GDP | 1946-2025 | A published net figure. This one mixes two accounts |
 
 ## Labor share formulas
 
@@ -56,6 +59,7 @@ GDI = compensation + (production taxes - subsidies) + proprietors' income + corp
 - **Trend test 1:** least squares on a time trend, Newey-West standard errors, short and long lags.
 - **Trend test 2:** mean of yearly changes with Newey-West errors. This stays valid if the series is a random walk. It is far less likely to call a trend significant.
 - **Bend scan:** one continuous bend tried at each year. Reported as fit, not as a test.
+- **Dividing years (investment):** average before against average after each possible year, leaving ten years at each end.
 - **Correlations:** levels and yearly changes, side by side.
 - **CEO series:** runs of equal yearly steps are flagged as interpolation by the publisher.
 - No interpolation, smoothing or joining by us.
@@ -76,3 +80,4 @@ GDI = compensation + (production taxes - subsidies) + proprietors' income + corp
 | R3-X010 | Read the statutory rate as the rate paid | Brackets, deductions, other taxes |
 | R3-X011 | Read top income groups as top wealth groups | Different people |
 | R3-X012 | Turn a labor share into the pay of a typical worker | A share says nothing about how pay is spread |
+| R3-X013 | Say "investment" without gross or net | They move in opposite directions (E018) |

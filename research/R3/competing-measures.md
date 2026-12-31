@@ -5,14 +5,14 @@ Both sides are kept. Nothing here picks a winner. Numbers from papers are the au
 | ID | Dispute | State |
 | --- | --- | --- |
 | [R3-C001](#top-incomes) | How much did the top 1% share rise? | Open. Direction agreed, size not |
-| [R3-C002](#why-the-labor-share-moved) | Why did the labor share fall? | Open. At least eight explanations |
+| [R3-C002](#why-the-labor-share-moved) | Why did the labor share fall? | Open. At least nine explanations |
 | [R3-C003](#executive-pay) | How far has CEO pay pulled away? | Open. Depends on valuation and sample |
-| [R3-C004](#payouts) | Do buybacks drain firms? | Open. Gross and net disagree |
+| [R3-C004](#payouts) | How much do firms pay out? | Open. Gross and net disagree |
 | [R3-C005](#wealth) | How concentrated is wealth? | Open. Depends on source and vintage |
 
 ## Top incomes
 
-**R3-C001.** Piketty, Saez and Zucman (PSZ) against Auten and Splinter (AS). Both start from the same tax returns and spread the whole of national income over people. About 58% of national income is on tax returns (PSZ 2026, reported). The fight is over the rest.
+**R3-C001.** Piketty, Saez and Zucman (PSZ) against Auten and Splinter (AS). Both start from the same tax returns and spread the whole of national income over people. About 58% of national income is on tax returns (PSZ 2026, reported). They differ over the rest.
 
 ### What each side finds
 
@@ -68,17 +68,36 @@ We checked PSZ's arithmetic: size times the difference in shares gives each prin
 | Explanation | Study | Measure and period | Reported result | How our data bears on it |
 | --- | --- | --- | --- | --- |
 | Self-employment imputation; import exposure | Elsby, Hobijn, Sahin 2013 | BLS headline and payroll share, 1948-2012 | About a third of the headline fall comes from how the self-employed are treated. Import exposure could account for 3.3 of the 3.9 point fall in the payroll share. Unions "not a major cause" | E003 agrees that rules change the early trend. Not tested: imports |
-| Cheaper investment goods | Karabarbounis, Neiman 2014 | Corporate share, many countries, since the early 1980s | About half of the global fall, with an elasticity of 1.25 | E024: levels in five peers were flat after 2000 |
+| Cheaper investment goods | Karabarbounis, Neiman 2014 | Corporate share, many countries, since the early 1980s | About half of the global fall, with an elasticity of 1.25 | E024: from 1980 to 2019 the share fell in all six countries here, by little in the UK and Canada. After 2000 the peers were flat in one source, not in another |
 | Superstar firms | Autor, Dorn, Katz, Patterson, Van Reenen 2020 | US Economic Census since 1982, plus other countries | The fall is mostly a shift of sales to firms with low labor shares, not a fall inside firms | Not testable with aggregates |
 | Intellectual property counted as investment | Koh, Santaeulalia-Llopis, Zheng 2020 | US accounts, 90 years | The fall is entirely explained by this accounting change | E004: depreciation did rise. Net shares still fell after 2000 |
 | Owners taking pay as profit | Smith, Yagan, Zidar, Zwick 2022 | Corporate sector, 1978-2017 | Undoing the shift to pass-throughs removes one third of the fall | Our corporate shares do not adjust for this |
-| Definition of the corporate sector; housing | Gutierrez, Piton 2020 | Non-housing shares, major economies | Fell in the US, mainly manufacturing. Stable in other major economies once measured alike | E024 is consistent |
+| Definition of the corporate sector; housing | Gutierrez, Piton 2020 | Non-housing shares, major economies | Fell in the US, mainly manufacturing. Stable in other major economies once measured alike | E024: the Penn World Table agrees after 2000. The OECD's non-housing figures do not: Canada -5.9, Japan -5.6, US -3.7 |
 | Housing | Rognlie 2015 | Net capital share, seven economies, since 1948 | The long-run rise is all housing. Outside housing it fell to the 1970s, then recovered | E001: without the household sector the US net labor share still fell 7.0 points after 2000. Data runs ten years past the paper |
 | Worker power | Stansbury, Summers 2020 | US industries and states, 1980s on | Lower worker power goes with lower pay and higher profit shares. Better fit than rising market power | E019 and E023: unions fell; co-movement is weak |
+| Market power: pure profits and markups | Barkai 2020; De Loecker, Eeckhout, Unger 2020 | See the next table | The labor share fell while pure profits or markups rose | E006: after-tax profit rose. We do not split profit into a normal return and a surplus |
 
 - **Sources:** addresses and depth of reading (abstract, summary or full paper) are in [source-inventory.csv](source-inventory.csv) under LIT-.
 - **Direct conflicts:** Elsby et al. discount unions; Stansbury and Summers put worker power first. Karabarbounis and Neiman describe a global fall; Gutierrez and Piton find it is a US one after harmonizing.
 - **Timing matters:** most of these papers end before 2018. The largest corporate declines in our data are measured to 2025.
+
+### Related work on profits, markups, investment and unions
+
+These measure different things and cannot be added up.
+
+| Study | What it measures | Reported result | Known objections and limits | How our data bears on it |
+| --- | --- | --- | --- | --- |
+| Barkai 2020 | Nonfinancial corporations, 1984-2014. Pure profit is what is left of value added after pay, production taxes and an **estimated** cost of capital | Fitted trends: labor share down 11 percent (not points), capital share from 32% to 25%, pure profit from about -5.6% to 7.9% of value added | Rests on the assumed return on capital. 1984 is a low start: the paper says profits are still below the late 1940s. Karabarbounis and Neiman 2018 find the same residual was higher in the 1960s and 1970s and doubt it is all profit. An earlier draft had other levels (2.2% to 15.7%, quoted by Basu) | E006: after-tax profit rose from 2000 and from 1979. We show accounting profit, not pure profit |
+| De Loecker, Eeckhout, Unger 2020 | Price over marginal cost, **listed firms only**, from 1955. Uses cost of goods sold | Average markup from 21% above cost in 1980 to 61%. Median unchanged. Average profit rate 1% to 8% | See below | Not testable with national accounts |
+| Gutierrez, Philippon 2017 | Net investment over net operating surplus, nonfinancial business, 1962-2015; investment against Tobin's Q | 20% on average in 1962-2001, 10% in 2002-2015. Weak from about 2000. Intangibles explain about a third; less competition and tighter governance most of the rest | Associations, not proof of cause. Q is measured with error. Intangibles are only partly measured | E018 agrees on direction: net investment also fell against GDP. It does not test the explanation |
+| Farber, Herbst, Kuziemko, Naidu 2021 | Union **households** and family income, surveys from 1936 | Union premium steady at 10 to 20 log points. Unions explain 23% of the fall in the Gini from 1936 to 1968 and about 10% of the rise since (one of several methods). In yearly data, 10 points more density goes with a labor share 4.5 to 4.8 points higher | The authors call the yearly estimates an upper bound. They find consistent evidence that unions reduced inequality, but not an average effect that holds everywhere | E023: our simple correlations are weak or change sign. Theirs add controls and a longer span, so the two do not test the same thing |
+
+**Critiques of the markup estimates**
+
+- **Which costs count.** Traina 2018 adds marketing and management costs. The rise then is modest and within its past range (read off the paper's charts: about 10% in the early 1980s, 10 to 15% later).
+- **Do they add up?** Basu 2019: a 61% markup implies profits of about 70% of GDP, which cannot be. A rise of about 7% would be enough to explain the fall in the labor share. The paper concludes that current methods cannot tell stable markups from a modest rise.
+- **Can this method measure markups at all?** Bond, Hashemi, Kaplan and Zoch: with revenue data and no prices, the ratio used says nothing about the markup.
+- **Replication.** Benkard, Miller and Yurukoglu (draft, February 2026): the published code drops 27% of observations, which the article does not state. In the full sample without finance and insurance the markup goes from just under 1.30 in the mid-1980s to about 1.35 in 2016. The original authors have replied. We did not read the reply.
 
 ## Executive pay
 
@@ -105,7 +124,7 @@ We checked PSZ's arithmetic: size times the difference in shares gives each prin
 - **Both are right about different things.** Gross counts money paid to sellers. Net takes off new shares sold to investors or given to staff. Neither says what the money would have been used for.
 - **Fed gross data** (1997-2016): retirements 4.1% of GDP, new issues 2.2%. Retirements include cash mergers.
 - **1982 rule:** SEC Rule 10b-18 is a voluntary safe harbor adopted in 1982 and amended in 2003. Net retirement jumped in 1984, but it was positive again in 1991-1993. A before and after comparison cannot isolate the rule (E016).
-- **Investment** as a share of GDP was no lower after 1983 (E018).
+- **Investment** after 1983 was no lower against GDP before depreciation, and lower after it (E018).
 
 ## Wealth
 

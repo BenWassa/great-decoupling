@@ -29,5 +29,7 @@
 | R3-M105 | 2026-12-31 | Floating-point tails on Fed wealth values (22.799999999999997) saved as 22.8. Penn World Table values rounded to five decimals |
 | R3-M106 | 2026-12-31 | Network download command removed from `reproduce.py`. The check is fully offline |
 | R3-M107 | 2026-12-31 | Statements that decisions #1 and #2 were open, and that no data could be retrieved, removed |
+| R3-M108 | 2026-12-31 | **Finding changed after review.** E018 said investment did not fall. It used gross figures only. Net series added. The answer now depends on the measure |
+| R3-M109 | 2026-12-31 | **Finding narrowed after review.** E024 said the labor share fell clearly after 2000 only in the US. That held for one source and one start year. All start years since 1980 and two more sources added |
 
 No series was joined, bridged, interpolated or rebased. Real minimum wages use 2025 = 1 for both price indexes.

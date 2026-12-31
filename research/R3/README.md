@@ -2,7 +2,7 @@
 
 How did economic returns and bargaining institutions change over time? United States first, from the earliest year each source allows. This pack describes. It does not say why, and it does not treat "surplus capture" as shown.
 
-**Status:** evidence complete for this pass, waiting for independent review ([#11](https://github.com/BenWassa/great-decoupling/issues/11)). Data vintage December 2026.
+**Status:** the December 31, 2026 gate review asked for changes. They are made and listed in [review-response.md](review-response.md). Waiting for a second review ([#11](https://github.com/BenWassa/great-decoupling/issues/11)). Data vintage December 2026.
 
 ## Start here
 
@@ -12,16 +12,18 @@ How did economic returns and bargaining institutions change over time? United St
 4. [uncertainty.md](uncertainty.md): gaps, size of uncertainty, rejected measures
 5. [measurement-change-log.md](measurement-change-log.md): breaks, revisions, and errors we fixed
 6. [institutions.md](institutions.md): dated chronology
-7. [source-inventory.csv](source-inventory.csv): 56 sources, each marked reviewed, contested, unreachable or out of scope
+7. [source-inventory.csv](source-inventory.csv): 68 sources, each marked reviewed, contested, unreachable or out of scope
 8. [VALIDATION.md](VALIDATION.md): how to run the checks, and their output
 
 ## The short version
 
-- Labor's share of income fell after 2000 under all 18 definitions. Before 2000 it fell, held or rose depending on the definition.
-- Top 1% income shares rose after 1979. The after-tax rise is 6.5 points or 1.9 points, and that fight is not settled.
-- Payouts to shareholders take far more of profits than before the 1980s. Investment did not fall relative to GDP.
+- Labor's share of income fell after 2000 under all 18 definitions. The trend is significant in every one that reaches 2025, but a stricter test (average yearly change) reaches the 5% level for only two of those 16. Before 2000 the share fell, held or rose depending on the definition.
+- Top 1% income shares rose after 1979. The after-tax rise is 6.5 points or 1.9 points, depending on the source. The dispute is not settled.
+- Net payouts to shareholders were 34% of after-tax profits in 1946-1981 and 89% in 1983-2025 (nonfinancial corporations).
+- Business investment depends on gross or net. From 1960-1981 to 1983-2025 gross nonresidential investment rose from 11.85% to 13.06% of GDP. Net of depreciation it fell from 4.19% to 3.03%. The net fall holds for every dividing year tested, but not from every start year.
 - The Fed's top 1% wealth share was revised down by 3.4 points in December 2026 and now sits below 2016.
-- 1973 is not the best break year in any labor share series.
+- 1973 is not the best-fitting break year in any labor share series. This compares how well each year fits. It is not a statistical test for a break.
+- The US was not the only rich country where labor's share fell. To 2019 its fall was the largest of six from starts in 1997 to 2008 in one source, but not from 1980, and not in OECD figures from the late 1990s.
 
 ## Data
 
@@ -32,17 +34,18 @@ How did economic returns and bargaining institutions change over time? United St
 | Income concentration | WID, Auten-Splinter (two editions), CBO, Census | 1913-2025, by source | `income_*.csv` |
 | Wealth | Fed accounts (two vintages), SCF, WID, SZZ | 1913-2025, by source | `wealth_*.csv` |
 | CEO pay | EPI realized and granted, Frydman-Saks | 1936-2025, by source | `ceo_pay_*.csv` |
-| Payouts and investment | BEA, Fed, S&P 500 | 1946-2025 | `corporate_payout*.csv` |
+| Payouts | BEA, Fed, S&P 500 | 1946-2025 | `corporate_payout*.csv` |
+| Investment, gross and net | BEA nonresidential, BEA business, nonfinancial corporate | 1929-2025, 1960-2025, 1946-2025 | `investment_*.csv` |
 | Institutions | Unions, strikes, minimum wage, top tax rates | 1930-2026, by source | `institutions_annual.csv` |
-| Peers | Canada, France, Germany, Japan, UK | Selected years | `peer_context.csv` |
+| Peers | Canada, France, Germany, Japan, UK. Labor share from three sources | Penn World Table from every start year since 1980; others selected years | `peer_*.csv` |
 
 Raw extracts are in `data/raw/` with a manifest and a second-check log. `data/verified-observations.csv` is the October 2026 snapshot, kept unchanged.
 
-## What the last review asked for
+## What the October 2026 review asked for
 
 | Complaint | Fixed in |
 | --- | --- |
-| Only 40 anchor values | 101 raw files. Annual or quarterly series behind every trend finding |
+| Only 40 anchor values | 110 raw files. Annual or quarterly series behind every trend finding |
 | No continuous series | `labor_share_annual.csv` and the files above. Every year from 1929 for national accounts |
 | No self-employment reconciliation | Four rules plus two bounds: E003, and R3-D004 in [definitions-methods.md](definitions-methods.md) |
 | No gross and net denominators | Gross and net for the economy, corporations and nonfinancial corporations: E001, E004. Shares proven to add to 100: E006 |

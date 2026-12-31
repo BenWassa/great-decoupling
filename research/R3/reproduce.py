@@ -770,13 +770,16 @@ def investment_starts(inv):
             for a in range(max(1946, min(s)), end - 9):
                 ys = list(range(a, end + 1))
                 b, se, _, _ = ols_hac(ys, [s[y] for y in ys])
-                out.append((k, a, end, avg3(s, end, -1) - avg3(s, a, 1), 10 * b, 10 * se, p_two_sided(b / se)))
+                m, se2 = mean_hac([s[y] - s[y - 1] for y in ys[1:]])
+                out.append((k, a, end, avg3(s, end, -1) - avg3(s, a, 1), 10 * b, 10 * se, p_two_sided(b / se),
+                            p_two_sided(m / se2)))
     return out
 
 
 def t_investment_starts(inv):
-    return table(["measure", "start", "end", "change_pp_gdp_3yr_means", "trend_pp_per_decade", "hac_se", "p_value"],
-                 [[*x[:3], r(x[3]), r(x[4]), r(x[5]), r(x[6], 4)] for x in investment_starts(inv)])
+    return table(["measure", "start", "end", "change_pp_gdp_3yr_means", "trend_pp_per_decade", "hac_se", "p_value",
+                  "p_mean_change"],
+                 [[*x[:3], r(x[3]), r(x[4]), r(x[5]), r(x[6], 4), r(x[7], 4)] for x in investment_starts(inv)])
 
 
 def t_investment_splits(inv):
@@ -804,10 +807,11 @@ def t_investment_summary(inv):
             fell = [z[1] for z in x if z[3] < 0]
             body.append([k, end, x[0][1], x[-1][1], len(x), len(fell),
                          sum(z[4] < 0 and z[6] < 0.05 for z in x), sum(z[4] > 0 and z[6] < 0.05 for z in x),
+                         sum(z[7] < 0.05 for z in x),
                          *([len(dif), sum(z[0] < 0 for z in dif), r(min(dif)[0]), r(max(dif)[0])]
                            if end == LAST else [""] * 4)])
     return table(["measure", "end", "start_from", "start_to", "start_years_tested", "end_below_start",
-                  "trend_down_p05", "trend_up_p05", "splits_tested", "splits_lower_after",
+                  "trend_down_p05", "trend_up_p05", "mean_change_either_way_p05", "splits_tested", "splits_lower_after",
                   "lowest_split_difference_pp", "highest_split_difference_pp"], body)
 
 

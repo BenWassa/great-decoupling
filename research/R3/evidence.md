@@ -22,18 +22,18 @@ United States unless stated. Data vintage: December 2026. Every number comes fro
 | E010 | CBO's top 1% share was higher in 2000 and 2007 than in 2019 | Verified | Cuts against |
 | E011 | Census inequality rose within each unbroken stretch, slower over time | Verified | Mixed |
 | E012 | Top 1% wealth share: up 6 points since 1989, most of it before 1998 | Verified | Mixed |
-| E013 | One revision erased the "record" wealth share | Verified | Cuts against |
+| E013 | One revision cut the latest top 1% wealth share by 3.4 points | Verified | Cuts against |
 | E014 | CEO pay ratio: far above 1965 or 1989, below 2000 | Verified, contested | Mixed |
 | E015 | CEO pay ratio level ranges from 219 to 325 by source | Needs verification | Mixed |
 | E016 | Net payouts to shareholders rose from about 34% to 89% of profits | Verified | Supports |
 | E017 | Gross buybacks overstate cash leaving firms, net understates turnover | Verified, 1997-2016 | Mixed |
-| E018 | Investment did not fall as a share of GDP | Verified | Cuts against |
+| E018 | Business investment before depreciation held or rose against GDP; after depreciation it fell | Verified | Depends on the measure |
 | E019 | Union membership fell by more than half | Verified | Supports |
 | E020 | Large strikes became rare, with a small recent pickup | Verified | Supports |
 | E021 | The federal minimum wage is worth about half its 1968 value, or two thirds | Verified | Mixed |
 | E022 | Top statutory rates fell far more than the rate the top 1% paid | Verified | Cuts against |
 | E023 | Unions and labor share do not move together reliably | Verified | Cuts against |
-| E024 | Other rich countries do not show one common pattern | Verified, context | Cuts against |
+| E024 | Labor shares also fell in other rich countries; whether the US fell most depends on start year and source | Verified, context | Depends on the measure |
 
 ## Labor share
 
@@ -98,7 +98,7 @@ Columns in the tables below are percent of the stated denominator, annual. No de
 - **Effect, 1948-2025:** employee compensation fell 1.6 points of gross income but **rose** 1.5 points of net income. The nonfinancial corporate share fell 6.5 points gross and 1.7 points net.
 - **Effect, 2000-2025:** smaller. -5.7 gross and -5.5 net.
 - **Source:** BEA-NIPA; `gdi_shares.csv`, `nonfinancial_corporate_shares.csv`. **Status:** verified.
-- **Limit:** depreciation is estimated by BEA from assumed service lives, not observed.
+- **Limit:** depreciation is estimated by BEA from assumed service lives, not observed. The same rise is what separates gross from net investment (E018).
 
 ### R3-E005. 1973 is not the best break year in any series
 
@@ -154,7 +154,7 @@ Percent of gross domestic income. Rows are published components and add to 100.
 - **Start year:** The late 1970s and early 1980s are near the low point in every series. From 1962 the rise is 6.2 (WID) or 3.1 (Auten-Splinter). From 2000 it is 1.7 or 0.9.
 - **Source:** WID, AS-2024, AS-2025, TPC-CBO; `income_concentration.csv`, `income_top1_all_start_years.csv`. **Status:** verified as published; contested. **Limit:** all three rest on imputations for income not on tax returns. Auten-Splinter 2020-2022 are preliminary. WID repeats its last value for later years; those repeats were dropped.
 
-### R3-E009. After tax, the rise is large or small depending on who is right
+### R3-E009. After tax, the rise is large or small depending on the source
 
 | Top 1% share, after tax and transfers | 1962 | 1979 | 2019 | 2022 | 1979-2019 |
 | --- | --- | --- | --- | --- | --- |
@@ -162,7 +162,7 @@ Percent of gross domestic income. Rows are published components and add to 100.
 | Auten and Splinter, 2025 update | 8.6 | 7.3 | 9.2 | 10.3 | +1.9 |
 | Auten and Splinter, published 2024 | 8.6 | 7.4 | 8.8 | n/a | +1.4 |
 
-- **Statement:** the two camps differ by 5.9 points in 2019. That is larger than the change either one reports for 2000 to 2019.
+- **Statement:** the two research teams differ by 5.9 points in 2019. That is larger than the change either one reports for 2000 to 2019.
 - **Flip:** in the published Auten-Splinter series the 2019 share is at or below the value in 1963 to 1966. In WID it is above every year from 1960 to 2009.
 - **CBO:** its report states 7% (1979) and 13% (2023) after transfers and taxes: a rise of about 6 points, nearer to WID.
 - **Status:** verified as published; contested. The dispute is worked through in [competing-measures.md](competing-measures.md#top-incomes). **Limit:** "after tax" means different things. The two national-income series allocate all government spending; CBO does not.
@@ -199,7 +199,7 @@ Percent of gross domestic income. Rows are published components and add to 100.
 - **Unit:** percent of household net worth (WID: adults). **Source:** FED-DFA, WID, FED-SCF; `wealth_shares.csv`.
 - **Status:** verified. **Limit:** wealth is a stock. It is not the income that labor did not get. Fed values between surveys are modelled. No standard errors for the 2025 survey could be read.
 
-### R3-E013. One revision erased the record
+### R3-E013. One revision cut the latest top 1% wealth share by 3.4 points
 
 - **Statement:** the September 2026 release put the top 1% at 32.5% for 2026Q2. The December 2026 release puts the same quarter at 29.1%, a cut of 3.4 points. The current level is below 2016.
 - **Source:** FED-DFA; October snapshot in `data/verified-observations.csv` against the current file; `wealth_dfa_vintage_revisions.csv`.
@@ -271,11 +271,26 @@ Percent of gross domestic income. Rows are published components and add to 100.
 - **Source:** SP-BB, FED-EFA, FED-Z1; `corporate_payouts.csv`. **Status:** verified for the years shown. The Fed file does not print its unit; four quarters add to the known net figure in 1997-1999, which fixes it.
 - **Limit:** the 2017 vintage differs from the current net series by up to 1.1 points (2007). S&P data has no 2020Q1-2022Q2 quarters here; annual totals fill those years.
 
-### R3-E018. Investment did not fall as a share of GDP
+### R3-E018. Business investment: the answer depends on gross or net
 
-- **Statement:** nonfinancial corporate capital expenditure averaged 9.4% of GDP in 1960-1981 and 9.8% in 1983-2025. As a share of the sector's value added: 17.3% and 19.0%.
-- **Sensitivity:** gross spending. Depreciation also rose (E004), so net investment looks weaker. Peak years were 1981 and 1984 (about 11.5% of GDP).
-- **Source:** FED-Z1; `corporate_payout_periods.csv`. **Status:** verified. **Limit:** does not show what investment would have been otherwise.
+![Business investment before and after depreciation](exhibits/investment-gross-net.svg)
+
+| Percent of GDP, period average | 1946-1981 | 1960-1981 | 1983-2025 | 1983-2000 | 2001-2019 | 2020-2025 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Private nonresidential fixed investment, **gross** | 11.16 | 11.85 | 13.06 | 12.95 | 12.97 | 13.64 |
+| Same, **net** of depreciation | 3.95 | 4.19 | 3.03 | 3.56 | 2.64 | 2.68 |
+| Private business investment, all types and inventories, **gross** | n/a | 13.12 | 13.21 | 13.52 | 12.84 | 13.48 |
+| Same, **net** | n/a | 5.26 | 3.24 | 4.02 | 2.64 | 2.80 |
+| Nonfinancial corporate capital spending, **gross** | 8.66 | 9.35 | 9.77 | 9.86 | 9.58 | 10.11 |
+| Same, **net** | 3.50 | 3.71 | 2.50 | 2.98 | 2.12 | 2.31 |
+
+- **Statement:** from 1960-1981 to 1983-2025 gross investment held or rose against GDP in all three measures, and net investment fell in all three: 4.19% to 3.03%, 5.26% to 3.24% and 3.71% to 2.50%. Depreciation of nonresidential capital rose from 7.66% to 10.03%.
+- **Dividing year:** net investment averages less after every dividing year tested (61, 47 and 61 years). The size moves a lot. For nonresidential net it runs from 0.04 points (split after 1963) to 1.2. For business net it runs from 1.2 to 2.1. Gross business investment is also lower after 21 of 47 dividing years, by at most 0.34 points.
+- **Start year, to 2025:** nonresidential net ends lower from 50 of 70 start years business net from 42 of 56 and corporate net from 52 of 70. The others start near a low: for nonresidential net 1958-1959, 1989-1993, 2001-2004 and 2007-2015. Ending in 2019 gives 51 of 64, 40 of 50 and 49 of 64.
+- **Test:** the downward trend in nonresidential net is significant at 5% from 40 of 70 start years. The stricter test, the average yearly change, is never significant, gross or net, from any start year.
+- **What each covers:** see [R3-D020 to D022](definitions-methods.md#definitions). Business investment is **not** the same as nonresidential: it appears to include rental housing and inventories and leaves out nonprofits. That difference accounts for its larger fall.
+- **Source:** BEA-NIPA, FED-Z1; `investment_periods.csv`, `investment_all_start_years.csv`, `investment_split_years.csv`, `investment_start_year_summary.csv`. Unit: current dollars over current dollars, no deflator. **Status:** verified by accounting identity.
+- **Limit:** BEA estimates depreciation from assumed service lives. Current-dollar shares do not show the volume of new capital. The corporate net row is Fed spending less BEA depreciation, so it mixes two accounts. None of this shows why net investment fell.
 
 ## Institutions
 
@@ -338,25 +353,40 @@ Percent of gross domestic income. Rows are published components and add to 100.
 | Top tax rate and WID top 1% | 1948-2022 | -0.57 | -0.27 |
 
 - **Statement:** the union and labor share correlation is negative over 1948-2003 and positive over 1980-2025. Two trending series can correlate strongly by chance.
-- **Source:** `institution_correlations.csv`. **Status:** verified arithmetic. **Limit:** this neither supports nor rules out a causal role. It shows that charts of the two lines are not evidence of one.
+- **Source:** `institution_correlations.csv`. **Status:** verified arithmetic. **Limit:** this neither supports nor rules out a causal role. It shows that charts of the two lines are not evidence of one. Farber et al., with controls, report a positive link ([R3-C002](competing-measures.md#related-work-on-profits-markups-investment-and-unions)).
 
 ## Peers
 
-### R3-E024. No common pattern
+### R3-E024. Labor shares in other rich countries: start year and source decide the ranking
 
-| | US | Canada | France | Germany | UK | Japan |
+| Change in labor share, points | US | Canada | France | Germany | UK | Japan |
 | --- | --- | --- | --- | --- | --- | --- |
-| Labor share of GDP, 1980 (Penn World Table) | 62.4 | 66.8 | 71.5 | 69.1 | 61.0 | 61.0 |
-| 2000 | 63.7 | 65.4 | 64.0 | 66.2 | 59.8 | 57.4 |
-| 2019 | 59.2 | 65.9 | 64.2 | 65.6 | 60.8 | 57.4 |
-| Change 2000-2019 | -4.5 | +0.5 | +0.2 | -0.6 | +1.0 | 0.0 |
+| Penn World Table, 1980-2019 | -3.25 | -0.91 | -7.37 | -3.48 | -0.23 | -3.58 |
+| 1990-2019 | -2.34 | -5.16 | -0.07 | 0.50 | 1.70 | 0.95 |
+| 1995-2019 | -1.55 | -2.42 | -0.23 | -1.45 | 5.33 | -1.52 |
+| 2000-2019 | -4.53 | 0.49 | 0.16 | -0.60 | 0.97 | 0.02 |
+| 2000-2022 | -6.10 | -2.57 | 0.31 | -2.44 | 0.19 | 1.36 |
+| 2005-2019 | -1.37 | 2.94 | 0.14 | 3.93 | 0.68 | 2.77 |
+| OECD 2017, whole economy, late 1990s to 2012-2014 | -4.0 | -5.3 | 0.9 | -1.6 | 0.4 | -6.1 |
+| Penn World Table over the OECD's periods | -4.0 | -2.9 | -0.2 | -3.2 | 3.3 | -2.9 |
+| Employees only / national income, 2005-2021 (JILPT) | -1.8 | 0.6 | 1.7 | 3.1 | 2.0 | 4.1 |
+| Employees only / gross national income, 2005-2021 (JILPT) | -1.1 | 0.7 | -0.4 | 1.8 | 0.9 | 0.3 |
+
+- **Statement:** in the Penn World Table the US had the largest fall to 2019 from 14 of 30 start years: 1987, 1988 and 1997 to 2008. From 1980 to 1985 the fall was larger in France and in Japan. Most of France's fall came before 1990.
+- **Second source:** the OECD figures put Japan (-6.1) and Canada (-5.3) ahead of the US (-4.0). Without housing it is Canada -5.9, Japan -5.6 and the US -3.7. Over the same years the two sources agree on the US and differ by 3.2 points on Japan, 2.9 on the UK, 2.4 on Canada and 1.6 on Germany.
+- **Third source:** employee pay over national income fell only in the US from 2005 to 2021. Over gross national income it also fell in France. This source leaves out the self-employed and has no value before 2005.
+- **End year:** to 2022 the US fall is the largest from 1999 to 2008 and 2011 only, and Canada and Germany also fell from 2000, by about 2.5 points.
+
+| Other measures | US | Canada | France | Germany | UK | Japan |
+| --- | --- | --- | --- | --- | --- | --- |
 | Top 1% pretax, 1982 (WID) | 11.0 | 7.0 | 7.0 | 9.2 | 6.9 | n/a |
 | 2019 | 19.0 | 10.4 | 11.4 | 13.1 | 12.7 | n/a |
 | Union membership, 2000 | 13.4 | 30.1 | 10.8 | 22.0 | 29.8 | 21.5 |
 | 2019 | 10.3 | 27.8 | 10.1 | 15.1 | 23.6 | 16.7 |
 
-- **Statement:** after 2000 the labor share fell in the US and was roughly flat in the other five. The top 1% share rose in all five with data. Union membership fell in all six.
-- **Source:** PWT-11, WID, JILPT; `peer_context.csv`. **Status:** verified as published. **Limit:** context only. Self-employment rules, housing and union definitions differ by country. Early values held flat by the producer were dropped. Canada's 2023 jump (62.8 to 65.9) is unexplained, so 2022 and 2023 are not used in the statement.
+- The top 1% share rose in all five countries with data. Union membership fell in all six.
+- **Source:** PWT-11, OECD-WP1373, JILPT-LS, WID, JILPT; `peer_labor_share_start_years.csv`, `peer_labor_share_sources.csv`, `peer_context.csv`. **Status:** verified as published.
+- **Limit:** context only. OECD periods differ by country (US from 1998, Canada from 1997 to 2012) and use three-year averages. Self-employment rules, housing and union definitions differ by country. Early values held flat by the producer were dropped. Canada's 2023 jump (62.8 to 65.9) is unexplained, so 2023 is not used.
 
 ## Findings that support a decoupling story
 
@@ -375,6 +405,9 @@ Percent of gross domestic income. Rows are published components and add to 100.
 - CBO's top 1% share was lower in 2019 than in 2000 or 2007 (E010).
 - The Fed's top 1% wealth share is below its 2016 peak after the latest revision (E013).
 - CEO pay ratios are below 2000 (E014).
-- Corporate investment did not fall relative to GDP (E018).
 - The top 1% paid a similar average federal rate in 2023 as in 1979; the largest falls were lower down (E022).
-- Unions shrank in all six countries, but the labor share fell clearly after 2000 only in the US (E024).
+
+## Findings that depend on the measure
+
+- Gross business investment held or rose against GDP. Net of depreciation it fell, for every dividing year tested but not from every start year (E018).
+- Labor shares also fell in France, Germany, Japan and Canada over some periods. The US had the largest fall from starts in 1997 to 2008 in one source, but not from 1980, and not in the OECD's figures from the late 1990s (E024).
