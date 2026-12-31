@@ -2,7 +2,7 @@
 
 **Question:** what diverged from what, when, and under which definitions? United States, 1947 to 2025, with limited peer context. Data as of December 31, 2026.
 
-**Status:** full-series evidence pack. An independent review on December 31, 2026 asked for revisions. A second review the same day asked for more, mainly that both break tests be reported here. Both sets of changes are listed in [review-response.md](review-response.md). A third check is still to come. The pack describes measurements. It does not say why anything happened, who is responsible, or what to do.
+**Status:** full-series evidence pack. An independent review on December 31, 2026 asked for revisions. A second review the same day asked for more, mainly that both break tests be reported here. Both sets of changes are listed in [review-response.md](review-response.md). A third review the same day passed the pack. All three reviewers were AI agents. The pack describes measurements. It does not say why anything happened, who is responsible, or what to do.
 
 ## Answer in brief
 
