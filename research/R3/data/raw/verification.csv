@@ -10,7 +10,7 @@ ceo_ratio_other_sources.csv,Second fetch asking for exact quotes,4 of 4 values,0
 crs_rl32553_a1.csv,"Second fetch with a different prompt (27 values saved in second_captures.csv, tested by script)",27 values,0,1930-1947 rows print two figures without clear columns. Assigned by arithmetic; 1930-1938 kept only as percent of employed,2026-12-31
 crs_rtw_states.csv,"Second fetch with a different prompt, every row",24 states,0,none needed,2026-12-31
 dol_minimum_wage.csv,"Second fetch with a different prompt (23 values saved in second_captures.csv, tested by script)",23 values,0,"A cell for another worker group ($1.00, Feb 1970) looks like a page error. That column is not used",2026-12-31
-epi_ceo_fig_a.csv,Second fetch 1973-1995; 1978 compared with EPI Table 1,23 years; 1 mismatch,1,"1978 granted ratio: Figure A prints 24.8, Table 1 prints 22.8. 22.8 fits the constant granted/realized factor. Raw kept as printed; 1978 granted start is not used in a finding",2026-12-31
+epi_ceo_fig_a.csv,"Second fetch 1973-1995; 1978 compared with EPI Table 1; 16 years, both columns, read from a different EPI page (saved in second_captures.csv, tested by script)",23 years and 32 values; 1 mismatch,1,"1978 granted ratio: Figure A prints 24.8, Table 1 prints 22.8. 22.8 fits the constant granted/realized factor. Raw kept as printed; 1978 granted start is not used in a finding",2026-12-31
 epi_ceo_top01_fig_e.csv,"Second fetch with a different prompt (11 values saved in second_captures.csv, tested by script)",11 values,0,none needed,2026-12-31
 epi_unionstats_all_1973_2019.csv,"Overlap with unionstats.com 1980, 1981, 1983; rates recomputed from counts",10 years,0,none needed,2026-12-31
 fed_scf_top1_wealth.csv,"Second fetch with a different prompt (22 values saved in second_captures.csv, tested by script)",22 values,0,none needed,2026-12-31
@@ -35,6 +35,9 @@ fred_A453RC1A027NBEA.csv,Accounting identity: corporate gross value added = sum 
 fred_A455RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value added = sum of six components; compensation share also matches the BLS index PRS88003173 to within 0.15 percent,"97 years, 1929-2025",0,none needed,2026-12-31
 fred_A460RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value added = sum of six components; compensation share also matches the BLS index PRS88003173 to within 0.15 percent,"97 years, 1929-2025",0,none needed,2026-12-31
 fred_A463RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value added = sum of six components; compensation share also matches the BLS index PRS88003173 to within 0.15 percent,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A557RC1A027NBEA.csv,"Accounting identity, tested by script: A557RC1 (net private) = W790RC1 (business) + W791RC1 (households and institutions), to $0.001 billion","66 years, 1960-2025; 1929-1959 read once and not used",0,none needed,2026-12-31
+fred_A593RC1A027NBEA.csv,"Accounting identity, tested by script: PNFIA = A593RC1 (net) + A753RC1 (depreciation), to $0.001 billion","97 years, 1929-2025",0,none needed,2026-12-31
+fred_A753RC1A027NBEA.csv,"Accounting identity, tested by script: PNFIA = A593RC1 (net) + A753RC1 (depreciation), to $0.001 billion","97 years, 1929-2025",0,none needed,2026-12-31
 fred_B029RC1A027NBEA.csv,Accounting identity: private operating surplus = net interest + transfers + proprietors + rental + corporate profits,"97 years, 1929-2025",0,none needed,2026-12-31
 fred_B456RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value added = sum of six components; compensation share also matches the BLS index PRS88003173 to within 0.15 percent,"97 years, 1929-2025",0,none needed,2026-12-31
 fred_B465RC1A027NBEA.csv,Accounting identity: nonfinancial profits = tax + net dividends + undistributed,"97 years, 1929-2025",0,none needed,2026-12-31
@@ -58,6 +61,7 @@ fred_LABSHPJPA156NRUG.csv,"Second fetch with a different prompt (11 values saved
 fred_LABSHPUSA156NRUG.csv,"Second fetch with a different prompt (15 values saved in second_captures.csv, tested by script)",15 values,0,none needed,2026-12-31
 fred_NCBCEBA027N.csv,Mean of four quarterly annual rates must equal the annual series,"48 years, 1978-2025",0,none needed,2026-12-31
 fred_NCBCEBQ027S.csv,Mean of four quarterly annual rates must equal the annual series,"48 years, 1978-2025",0,none needed,2026-12-31
+fred_PNFIA.csv,"Accounting identity, tested by script: PNFIA = A593RC1 (net) + A753RC1 (depreciation), to $0.001 billion","97 years, 1929-2025",0,none needed,2026-12-31
 fred_PRS85006173.csv,Compared with BLS percent level (TED table): constant ratio through 2021Q3,"299 quarters, 1947Q1-2021Q3",0,none needed,2026-12-31
 fred_PRS88003173.csv,Compared with BEA nonfinancial corporate compensation / value added: constant ratio,"79 years, 1947-2025",0,none needed,2026-12-31
 fred_W151RC1A027NBEA.csv,"Second fetch with a different prompt (20 values saved in second_captures.csv, tested by script)",20 values,0,none needed,2026-12-31
@@ -70,15 +74,20 @@ fred_W325RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value
 fred_W327RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value added = sum of six components; compensation share also matches the BLS index PRS88003173 to within 0.15 percent,"97 years, 1929-2025",0,none needed,2026-12-31
 fred_W332RC1A027NBEA.csv,Accounting identity: nonfinancial profits = tax + net dividends + undistributed,"97 years, 1929-2025",0,none needed,2026-12-31
 fred_W504RC1A027NBEA.csv,"Second fetch with a different prompt (20 values saved in second_captures.csv, tested by script)",20 values,0,none needed,2026-12-31
+fred_W790RC1A027NBEA.csv,"Accounting identity, tested by script: A557RC1 (net private) = W790RC1 (business) + W791RC1 (households and institutions), to $0.001 billion","66 years, 1960-2025",0,none needed,2026-12-31
+fred_W791RC1A027NBEA.csv,"Accounting identity, tested by script: A557RC1 (net private) = W790RC1 (business) + W791RC1 (households and institutions), to $0.001 billion","66 years, 1960-2025",0,none needed,2026-12-31
+fred_W987RC1A027NBEA.csv,"Second fetch with a different prompt (20 values in second_captures.csv, tested by script). Also gross less net gives depreciation that rises every year and stays within 3 percent of A753RC1",20 values; 66 years,0,none needed,2026-12-31
 fred_WFRBSB50215.csv,Four wealth groups must sum to 100 within 0.15,"149 quarters, 1989Q3-2026Q3",0,none needed,2026-12-31
 fred_WFRBSN09161.csv,Four wealth groups must sum to 100 within 0.15,"149 quarters, 1989Q3-2026Q3",0,none needed,2026-12-31
 fred_WFRBSN40188.csv,Four wealth groups must sum to 100 within 0.15,"149 quarters, 1989Q3-2026Q3",0,none needed,2026-12-31
 fred_WFRBST01134.csv,"Four wealth groups must sum to 100 within 0.15; Second fetch with a different prompt (9 values saved in second_captures.csv, tested by script)","149 quarters, 1989Q3-2026Q3",0,none needed,2026-12-31
 fred_WFRBSTP1300.csv,"Second fetch with a different prompt (15 values saved in second_captures.csv, tested by script)",15 values,0,none needed,2026-12-31
 frydman_saks_fig1.csv,"Second fetch with a different prompt (17 values saved in second_captures.csv, tested by script)",17 values,0,none needed,2026-12-31
+jilpt_labour_share.csv,"2026 edition against 2024 edition: US and Canada agree to 0.1 point for 2005 to 2020, tested by script. The other four differ by up to 3.4 points (France, 2022) because of revisions",82 values,0,2026 edition used,2026-12-31
 jilpt_union_density.csv,"Second fetch with a different prompt (25 values saved in second_captures.csv, tested by script)",25 values,0,none needed,2026-12-31
 jilpt_union_density_databook2026.csv,"USA column equals the separate English table; Japan and Canada read once; Second fetch with a different prompt (8 values saved in second_captures.csv, tested by script)",8 of 24 values,0,none needed,2026-12-31
 minneapolisfed_cpi_u.csv,Compared with 12-month means of FRED CPIAUCNS,"1938-1947, 2024, 2025 (11 months, October missing)",0,none needed,2026-12-31
+oecd2017_labour_share_table1.csv,"Second fetch of six countries, four columns. Printed G7 averages recomputed from the seven countries, tested by script. Periods read twice",24 values; 4 averages,0,none needed,2026-12-31
 psz2026_table2.csv,Second fetch asking for the table as CSV; and size x difference in shares reproduces every printed gap,"66 values, 11 rows",0,none needed,2026-12-31
 spdji_buybacks_annual.csv,Four quarters sum to the calendar year within 0.03 (buybacks and dividends),all years with four quarters in the files,0,none needed,2026-12-31
 spdji_buybacks_quarterly.csv,Four quarters sum to the calendar year within 0.03 (buybacks and dividends),all years with four quarters in the files,0,none needed,2026-12-31
