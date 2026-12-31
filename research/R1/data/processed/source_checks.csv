@@ -1,0 +1,23 @@
+check,points,max_abs_difference,tolerance,unit
+NFB unit labor cost = compensation / productivity (quarterly),319,0.0022,0.0300,index points
+NFB labor share = unit labor cost / output price (quarterly),319,0.0070,0.0120,index points
+Implied BLS consumer deflator: business sector vs nonfarm (quarterly),319,0.0185,0.0500,percent
+"Compensation = wages + supplements (annual, BEA)",97,0.0010,0.0025,billion dollars
+PCE price index: annual table vs mean of 12 months,67,0.0006,0.0011,index points
+CPI-U: mean of 12 SA months vs BLS published NSA annual average,74,0.0917,0.1200,index points
+"BLS implied consumer deflator vs published CPI-U-RS, 1978-2019, rebased to 2017",42,0.2573,0.3500,percent
+"CPS real weekly median = nominal / CPI-U annual, within dollar rounding (1979-2020)",42,0.6992,1.0000,1982-84 dollars
+NIPA employee hours: all vs domestic industries,75,1.4108,1.6000,percent
+ECEC total = wages + benefits,19,0.0100,0.0151,dollars
+"EPI net productivity: chart page vs older EPI table, cumulative from 1979",46,1.8448,3.0000,percentage points (vintages differ)
+"EPI net productivity vs own real NDP per employee hour, 1948-2022, annual log rate",1,0.1939,0.2500,pp per year (hours concepts differ)
+"Census full-time medians, 2013usd: printed ratio = women / men",54,0.0005,0.0007,ratio
+"Census full-time medians, 2020usd: printed ratio = women / men",61,0.0005,0.0007,ratio
+"Census full-time medians, 2021usd: printed ratio = women / men",62,0.0005,0.0007,ratio
+"Census full-time medians, 2022usd: printed ratio = women / men",63,0.0006,0.0007,ratio
+"Census 2020-dollar table vs 2021-dollar table, both sexes, 1960-2019, rebased to 1973",120,0.0035,0.0050,percent
+"Census P60-249 vs 2021-dollar table, both sexes, 1960-2012, rebased to 1973",106,0.0900,0.1100,percent
+"Census 2022-dollar vs 2021-dollar table: men and women imply the same price factor, 1960-2021",62,0.0271,0.0350,percent
+"Census own-year dollars two ways: 2022-dollar table x Census index vs P60-249 x CPI-U-RS, 1978-2012",70,0.3904,0.4000,percent (nearly constant offset)
+"FRED quarters vs BLS release Table 2, 2024 Q1 to 2026 Q3 (printed to 0.1)",55,0.0480,0.0501,index points
+"Mean of quarters vs BLS printed annual level, 2024 and 2025",10,0.2017,0.2500,index points (BLS annual hours are not a quarter mean)

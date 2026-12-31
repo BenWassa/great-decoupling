@@ -1,0 +1,23 @@
+line,version,start,end,growth_pct,log_pct_pa
+net productivity,EPI table,1948,1973,110.4769,2.9768
+net productivity,EPI table,1973,2019,74.0197,1.2043
+net productivity,EPI table,1979,2018,66.1770,1.3023
+net productivity,EPI table,1979,2022,77.6905,1.3369
+net productivity,nominal NDP per employee hour / spliced CPI,1948,1973,87.9646,2.5243
+net productivity,nominal NDP per employee hour / spliced CPI,1973,2019,73.4809,1.1976
+net productivity,nominal NDP per employee hour / spliced CPI,1979,2018,65.3897,1.2901
+net productivity,nominal NDP per employee hour / spliced CPI,1979,2022,75.7799,1.3118
+net productivity,nominal NDP per employee hour / NDP price,1948,1973,74.8181,2.2343
+net productivity,nominal NDP per employee hour / NDP price,1973,2019,82.0426,1.3023
+net productivity,nominal NDP per employee hour / NDP price,1979,2018,69.8902,1.3589
+net productivity,nominal NDP per employee hour / NDP price,1979,2022,80.3384,1.3713
+typical compensation,EPI table,1948,1973,89.6219,2.5594
+typical compensation,EPI table,1973,2019,24.5244,0.4768
+typical compensation,EPI table,1979,2018,21.8158,0.5060
+typical compensation,EPI table,1979,2022,25.9403,0.5364
+typical compensation,wage x BEA benefit ratio / spliced CPI,1973,2019,24.6557,0.4791
+typical compensation,wage x BEA benefit ratio / spliced CPI,1979,2018,21.8746,0.5072
+typical compensation,wage x BEA benefit ratio / spliced CPI,1979,2022,25.9487,0.5365
+typical compensation,wage x BEA benefit ratio / BLS consumer,1973,2019,15.7156,0.3173
+typical compensation,wage x BEA benefit ratio / BLS consumer,1979,2018,15.8749,0.3778
+typical compensation,wage x BEA benefit ratio / BLS consumer,1979,2022,18.2269,0.3894

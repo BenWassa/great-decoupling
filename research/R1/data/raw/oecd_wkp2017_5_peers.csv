@@ -1,0 +1,7 @@
+country,median_comp_period,median_comp_gva_deflator_pct_pa,median_comp_cpi_pct_pa,median_comp_hfce_deflator_pct_pa,labour_share_period,labour_share_change_total_economy_pp
+Canada,1997-2013,0.2,0.4,0.8,1997-2012,-5.3
+France,1995-2012,1.0,0.8,1.1,1995-2013,0.9
+Germany,1995-2013,0.5,-0.3,0.0,1995-2014,-1.6
+Japan,1995-2013,0.3,-0.6,0.0,1995-2014,-6.1
+United Kingdom,1995-2013,1.1,1.3,1.6,1997-2014,0.4
+United States,1998-2013,0.2,0.0,0.4,1998-2014,-4.0
