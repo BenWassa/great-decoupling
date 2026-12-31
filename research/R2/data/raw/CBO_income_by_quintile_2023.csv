@@ -1,0 +1,6 @@
+group,before_transfers_and_taxes_kusd,means_tested_transfers_pct,federal_taxes_pct,net_effect_pct,after_transfers_and_taxes_kusd
+lowest,28,70.7,-0.5,70.2,48
+second,63,15.7,-9.5,6.2,67
+middle,99,5.6,-13.4,-7.7,91
+fourth,149,2.0,-17.3,-15.3,126
+highest,409,0.4,-26.0,-25.5,305
