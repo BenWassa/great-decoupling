@@ -533,3 +533,55 @@ feds2017_gross_equity.csv,quarter,2016:Q2,gross_issuance_pct_gdp,0.64,second fet
 feds2017_gross_equity.csv,quarter,2016:Q2,gross_retirements_pct_gdp,1.52,second fetch
 feds2017_gross_equity.csv,quarter,2016:Q4,gross_issuance_pct_gdp,0.66,second fetch
 feds2017_gross_equity.csv,quarter,2016:Q4,gross_retirements_pct_gdp,1.09,second fetch
+fred_W987RC1A027NBEA.csv,year,1961,value,61.500,second fetch
+fred_W987RC1A027NBEA.csv,year,1965,value,97.547,second fetch
+fred_W987RC1A027NBEA.csv,year,1969,value,135.085,second fetch
+fred_W987RC1A027NBEA.csv,year,1973,value,200.247,second fetch
+fred_W987RC1A027NBEA.csv,year,1979,value,409.301,second fetch
+fred_W987RC1A027NBEA.csv,year,1981,value,513.870,second fetch
+fred_W987RC1A027NBEA.csv,year,1984,value,641.699,second fetch
+fred_W987RC1A027NBEA.csv,year,1990,value,755.111,second fetch
+fred_W987RC1A027NBEA.csv,year,1996,value,1081.019,second fetch
+fred_W987RC1A027NBEA.csv,year,2000,value,1541.438,second fetch
+fred_W987RC1A027NBEA.csv,year,2003,value,1378.988,second fetch
+fred_W987RC1A027NBEA.csv,year,2007,value,1952.990,second fetch
+fred_W987RC1A027NBEA.csv,year,2009,value,1462.109,second fetch
+fred_W987RC1A027NBEA.csv,year,2012,value,2096.987,second fetch
+fred_W987RC1A027NBEA.csv,year,2016,value,2474.781,second fetch
+fred_W987RC1A027NBEA.csv,year,2019,value,2958.260,second fetch
+fred_W987RC1A027NBEA.csv,year,2020,value,2754.846,second fetch
+fred_W987RC1A027NBEA.csv,year,2022,value,3610.199,second fetch
+fred_W987RC1A027NBEA.csv,year,2024,value,4025.704,second fetch
+fred_W987RC1A027NBEA.csv,year,2025,value,4248.236,second fetch
+epi_ceo_fig_a.csv,year,1965,realized,20.6,different page: EPI blog
+epi_ceo_fig_a.csv,year,1965,granted,15.3,different page: EPI blog
+epi_ceo_fig_a.csv,year,1978,realized,30.7,different page: EPI blog
+epi_ceo_fig_a.csv,year,1978,granted,24.8,different page: EPI blog
+epi_ceo_fig_a.csv,year,1989,realized,60.1,different page: EPI blog
+epi_ceo_fig_a.csv,year,1989,granted,44.6,different page: EPI blog
+epi_ceo_fig_a.csv,year,1995,realized,117.1,different page: EPI blog
+epi_ceo_fig_a.csv,year,1995,granted,130.1,different page: EPI blog
+epi_ceo_fig_a.csv,year,2000,realized,379.6,different page: EPI blog
+epi_ceo_fig_a.csv,year,2000,granted,393,different page: EPI blog
+epi_ceo_fig_a.csv,year,2003,realized,228.5,different page: EPI blog
+epi_ceo_fig_a.csv,year,2003,granted,226.4,different page: EPI blog
+epi_ceo_fig_a.csv,year,2007,realized,328.1,different page: EPI blog
+epi_ceo_fig_a.csv,year,2007,granted,241.8,different page: EPI blog
+epi_ceo_fig_a.csv,year,2009,realized,166.3,different page: EPI blog
+epi_ceo_fig_a.csv,year,2009,granted,181.1,different page: EPI blog
+epi_ceo_fig_a.csv,year,2013,realized,317.2,different page: EPI blog
+epi_ceo_fig_a.csv,year,2013,granted,210.0,different page: EPI blog
+epi_ceo_fig_a.csv,year,2016,realized,269.3,different page: EPI blog
+epi_ceo_fig_a.csv,year,2016,granted,219.5,different page: EPI blog
+epi_ceo_fig_a.csv,year,2019,realized,311.7,different page: EPI blog
+epi_ceo_fig_a.csv,year,2019,granted,229.3,different page: EPI blog
+epi_ceo_fig_a.csv,year,2020,realized,355.9,different page: EPI blog
+epi_ceo_fig_a.csv,year,2020,granted,212.5,different page: EPI blog
+epi_ceo_fig_a.csv,year,2021,realized,407.8,different page: EPI blog
+epi_ceo_fig_a.csv,year,2021,granted,272.8,different page: EPI blog
+epi_ceo_fig_a.csv,year,2023,realized,265.9,different page: EPI blog
+epi_ceo_fig_a.csv,year,2023,granted,196.8,different page: EPI blog
+epi_ceo_fig_a.csv,year,2024,realized,290.2,different page: EPI blog
+epi_ceo_fig_a.csv,year,2024,granted,212.5,different page: EPI blog
+epi_ceo_fig_a.csv,year,2025,realized,324.7,different page: EPI blog
+epi_ceo_fig_a.csv,year,2025,granted,246.9,different page: EPI blog

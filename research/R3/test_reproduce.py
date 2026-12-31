@@ -48,6 +48,10 @@ class Formulas(unittest.TestCase):
         runs = R.straight_line_runs(ser)
         self.assertEqual((runs[0][0], runs[0][1]), (2000, 2005))
 
+    def test_mean_over_needs_every_year(self):
+        self.assertAlmostEqual(R.mean_over({1: 1.0, 2: 2.0, 3: 6.0}, 1, 3), 3.0)
+        self.assertIsNone(R.mean_over({1: 1.0, 3: 6.0}, 1, 3))
+
 
 class Statistics(unittest.TestCase):
     def test_slope_of_a_line(self):
@@ -114,6 +118,42 @@ class Golden(unittest.TestCase):
                 ("institutions_annual.csv", {"year": "1983"}, "union_cps_all", 20.1),
                 ("peer_context.csv", {"country": "CAN", "measure": "pwt_labor_share", "year": "2022"}, "value", 62.82)):
             self.assertAlmostEqual(golden(name, key, col), want, places=2, msg=f"{name} {key} {col}")
+
+    def test_pinned_ceo_wealth_and_top_shares(self):
+        """CEO ratios were read on two EPI pages. The rest pin the current extracts. A changed value fails
+        here even if hashes and outputs are refreshed together."""
+        for year, realized, granted in ((1965, 20.6, 15.3), (1989, 60.1, 44.6), (2000, 379.6, 393.0),
+                                        (2007, 328.1, 241.8), (2019, 311.7, 229.3), (2021, 407.8, 272.8),
+                                        (2025, 324.7, 246.9)):
+            self.assertAlmostEqual(golden("ceo_pay_ratios.csv", {"year": str(year)}, "epi_realized"), realized)
+            self.assertAlmostEqual(golden("ceo_pay_ratios.csv", {"year": str(year)}, "epi_granted"), granted)
+        for year, col, want in ((1998, "dfa_top1", 27.32), (2016, "dfa_top1", 30.55), (2025, "dfa_top1", 28.23),
+                                (2016, "wid_top1", 35.50), (2016, "scf_bulletin_top1", 39.0)):
+            self.assertAlmostEqual(golden("wealth_shares.csv", {"year": str(year)}, col), want, msg=f"{year} {col}")
+        for year, col, want in ((2019, "wid_top1_pretax", 19.04), (1979, "as25_top1_pretax", 9.4),
+                                (2019, "as25_top1_pretax", 14.3), (2019, "cbo_top1_before", 15.9),
+                                (2019, "wid_top1_posttax", 15.11)):
+            self.assertAlmostEqual(golden("income_concentration.csv", {"year": str(year)}, col), want,
+                                   places=2, msg=f"{year} {col}")
+
+    def test_investment_gross_against_net(self):
+        early, late = {"from": "1960", "to": "1981"}, {"from": "1983", "to": "2025"}
+        for col, a, b in (("nonres_gross", 11.85, 13.06), ("nonres_net", 4.19, 3.03),
+                          ("business_gross", 13.12, 13.21), ("business_net", 5.26, 3.24),
+                          ("nfc_gross", 9.35, 9.77), ("nfc_net", 3.71, 2.50)):
+            for key, want in ((early, a), (late, b)):
+                self.assertAlmostEqual(golden("investment_periods.csv", key, col + "_pct_gdp"), want, msg=col)
+        self.assertAlmostEqual(golden("investment_annual.csv", {"year": "2025"}, "nonres_net"),
+                               100 * (4365.920 - 3388.365) / R.fred("GDPA")[2025], places=2)
+
+    def test_peer_labor_share(self):
+        for start, usa, fra, jpn in (("1980", -3.25, -7.37, -3.58), ("2000", -4.53, 0.16, 0.02)):
+            key = {"end": "2019", "start": start}
+            for col, want in (("usa", usa), ("fra", fra), ("jpn", jpn)):
+                self.assertAlmostEqual(golden("peer_labor_share_start_years.csv", key, col + "_change_pp"), want)
+        for c, want in (("USA", -4.0), ("CAN", -5.3), ("JPN", -6.1)):
+            key = {"source": "OECD 2017", "measure": "total_economy", "country": c}
+            self.assertAlmostEqual(golden("peer_labor_share_sources.csv", key, "change_pp"), want)
 
     def test_shares_sum_to_100(self):
         for name in ("gdi_shares.csv", "ndi_shares.csv", "nonfinancial_corporate_shares.csv"):

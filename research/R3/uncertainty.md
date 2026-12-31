@@ -15,16 +15,19 @@
 | R3-U009 | CEO pay before 1992 | Six benchmark years | All others | Annual changes before 1992 are not data |
 | R3-U010 | Union survey | 1973-2025 | 1982; October 2025 | Small |
 | R3-U011 | Right-to-work laws | Enacted to 2012 | Later changes from an official page | Chronology stops in 2012 |
-| R3-U012 | Peers | See E024 | OECD labor share and coverage; Japan top shares for a common period | Context only |
+| R3-U012 | Peers | Three labor share sources, see E024 | A yearly OECD series; OECD changes after 2014; Japan top shares for a common period | Context only. The sources disagree on Japan and Canada |
+| R3-U013 | Net business investment, BEA | 1960-2025 | Before 1960 on FRED; BEA's own table note on coverage | Nonresidential net covers 1929-2025 |
 
 ## Size of uncertainty
 
 | Estimate | Known size | Kind |
 | --- | --- | --- |
 | Labor share level | Between self-employment bounds: 14 points in 1948, 7 in 2025 | Definition |
-| Top 1% after-tax share, 2019 | 5.9 points between the two camps | Assignment of income not on tax returns |
+| Top 1% after-tax share, 2019 | 5.9 points between the two research teams | Assignment of income not on tax returns |
 | Fed top 1% wealth share | 3.4 points between two releases of one quarter | Revision |
 | CEO ratio, 2025 | 219 to 325 | Sample and valuation |
+| Net investment, fall from 1960-1981 to 1983-2025 | 1.2 to 2.0 points of GDP across three measures | Definition |
+| Peer labor share, same country and years | 1.6 to 3.2 points between two sources (Germany, Canada, UK, Japan) | Source |
 | BLS labor share, 2025 | 0.3 points between two releases | Revision |
 | Net equity issuance, 2007 | 1.1 points of GDP between 2017 and 2026 vintages | Revision |
 | Census Gini | Published standard errors not captured | Sampling: unknown here |
@@ -34,6 +37,7 @@
 - 26 yearly points after 2000. Newey-West errors are too small in samples like this. The 1% results in E001 should be read with the stricter test beside them.
 - Start years overlap. Counting how many are significant describes the data. It is not a set of separate tests.
 - The bend scan always returns a best year. No corrected critical values were applied.
+- The same holds for net investment: trends from many start years, but no significant average yearly change from any (E018).
 - National accounts have no sampling error published. None is implied.
 
 ## Rejected measures
@@ -54,4 +58,5 @@
 The full list with reasons is the `evidence_status` column of [source-inventory.csv](source-inventory.csv).
 
 - **Unreachable here, need a browser or file download:** CBO data workbook; Census P60-289 share tables (.xlsx); BEA distribution of personal income file; Fed equity issuance file (.csv, live); S&P buyback history (.xlsx); OECD ICTWSS; BEA interactive tables; WID's own site; PSZ data appendix.
+- **Read only in part:** papers marked in the `evidence_status` column. Most were read through an automated page reader, some as abstracts or drafts. Numbers taken from them are *reported*, not checked by us.
 - **Out of scope for this pass:** household and tax microdata, ExecuComp (licensed), firm filings, state-level labor law.

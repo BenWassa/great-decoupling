@@ -722,6 +722,99 @@ def t_payout_periods(p):
     return table(["from", "to", "n_years"] + keys, body)
 
 
+# ---------------------------------------------------------------- investment, gross and net
+
+INVEST = {  # key: (label, gross series, net series). Net = gross less BEA depreciation.
+    "nonres": ("Private nonresidential fixed investment (BEA)", "PNFIA", "A593RC1A027NBEA"),
+    "business": ("Private domestic business investment, with inventories and rental housing (BEA)",
+                 "W987RC1A027NBEA", "W790RC1A027NBEA"),
+}
+PERIODS = ((1946, 1981), (1960, 1981), (1970, 1981), (1983, 2000), (1983, LAST), (2001, 2019), (2020, LAST),
+           (2007, LAST))
+
+
+def load_investment(d):
+    """Percent of GDP. The third pair mixes two accounts: Fed capital expenditures less BEA depreciation."""
+    out = {}
+    for k, (_, g, n) in INVEST.items():
+        g, n = fred(g), fred(n)
+        ys = [y for y in g if y <= LAST]
+        out[f"{k}_gross"] = {y: pct(g[y], d["gdp"][y]) for y in ys}
+        out[f"{k}_depreciation"] = {y: pct(g[y] - n[y], d["gdp"][y]) for y in ys}
+        out[f"{k}_net"] = {y: pct(n[y], d["gdp"][y]) for y in ys}
+    capex = annual("fred_BOGZ1FA105050005A", scale=0.001)
+    ys = range(1946, LAST + 1)
+    out["nfc_gross"] = {y: pct(capex[y], d["gdp"][y]) for y in ys}
+    out["nfc_depreciation"] = {y: pct(d["n_cfc"][y], d["gdp"][y]) for y in ys}
+    out["nfc_net"] = {y: pct(capex[y] - d["n_cfc"][y], d["gdp"][y]) for y in ys}
+    return out
+
+
+def mean_over(ser, a, b):
+    v = [ser.get(y) for y in range(a, b + 1)]
+    return None if None in v else sum(v) / len(v)
+
+
+def t_investment_periods(inv):
+    return table(["from", "to"] + [k + "_pct_gdp" for k in inv],
+                 [[a, b] + [r(mean_over(s, a, b), 2) for s in inv.values()] for a, b in PERIODS])
+
+
+def investment_starts(inv):
+    """Every start year from 1946 (or the first year) to ten years before the end."""
+    out = []
+    for k, s in inv.items():
+        if k.endswith("depreciation"):
+            continue
+        for end in (2019, LAST):
+            for a in range(max(1946, min(s)), end - 9):
+                ys = list(range(a, end + 1))
+                b, se, _, _ = ols_hac(ys, [s[y] for y in ys])
+                m, se2 = mean_hac([s[y] - s[y - 1] for y in ys[1:]])
+                out.append((k, a, end, avg3(s, end, -1) - avg3(s, a, 1), 10 * b, 10 * se, p_two_sided(b / se),
+                            p_two_sided(m / se2)))
+    return out
+
+
+def t_investment_starts(inv):
+    return table(["measure", "start", "end", "change_pp_gdp_3yr_means", "trend_pp_per_decade", "hac_se", "p_value",
+                  "p_mean_change"],
+                 [[*x[:3], r(x[3]), r(x[4]), r(x[5]), r(x[6], 4), r(x[7], 4)] for x in investment_starts(inv)])
+
+
+def t_investment_splits(inv):
+    """Average before and after every possible dividing year. No year is assumed."""
+    body = []
+    for k, s in inv.items():
+        first = max(1946, min(s))
+        for cut in range(first + 9, LAST - 9):
+            a, b = mean_over(s, first, cut), mean_over(s, cut + 1, LAST)
+            body.append([k, first, cut, LAST, r(a), r(b), r(b - a)])
+    return table(["measure", "from", "last_year_before_split", "to", "mean_before", "mean_after", "difference_pp_gdp"], body)
+
+
+def t_investment_summary(inv):
+    """How many start years and dividing years give a fall."""
+    st = investment_starts(inv)
+    body = []
+    for k, s in inv.items():
+        if k.endswith("depreciation"):
+            continue
+        first = max(1946, min(s))
+        dif = [(mean_over(s, c + 1, LAST) - mean_over(s, first, c), c) for c in range(first + 9, LAST - 9)]
+        for end in (2019, LAST):
+            x = [z for z in st if z[0] == k and z[2] == end]
+            fell = [z[1] for z in x if z[3] < 0]
+            body.append([k, end, x[0][1], x[-1][1], len(x), len(fell),
+                         sum(z[4] < 0 and z[6] < 0.05 for z in x), sum(z[4] > 0 and z[6] < 0.05 for z in x),
+                         sum(z[7] < 0.05 for z in x),
+                         *([len(dif), sum(z[0] < 0 for z in dif), r(min(dif)[0]), r(max(dif)[0])]
+                           if end == LAST else [""] * 4)])
+    return table(["measure", "end", "start_from", "start_to", "start_years_tested", "end_below_start",
+                  "trend_down_p05", "trend_up_p05", "mean_change_either_way_p05", "splits_tested", "splits_lower_after",
+                  "lowest_split_difference_pp", "highest_split_difference_pp"], body)
+
+
 # ---------------------------------------------------------------- institutions
 
 def yearly_wage(steps, year):
@@ -829,6 +922,51 @@ def t_peers():
     return table(["country", "measure", "year", "value", "first_usable_year"], body)
 
 
+def pwt_shares():
+    out = {}
+    for c, (pwt, _) in PEERS.items():
+        ls = fred(f"LABSHP{pwt}156NRUG", 100)
+        out[c] = {y: v for y, v in ls.items() if y >= usable_start(ls)}
+    return out
+
+
+def t_peer_starts():
+    """Penn World Table change from every start year since 1980, the first year usable for all six."""
+    s, body = pwt_shares(), []
+    for end in (2019, 2022):
+        for a in range(1980, end - 9):
+            c = {k: v[end] - v[a] for k, v in s.items()}
+            body.append([end, a] + [r(c[k], 2) for k in PEERS] + [1 + sum(v < c["USA"] for v in c.values())])
+    return table(["end", "start"] + [k.lower() + "_change_pp" for k in PEERS] + ["us_rank_1_is_largest_fall"], body)
+
+
+OECD_NAMES = {"USA": "United States", "CAN": "Canada", "FRA": "France", "DEU": "Germany", "GBR": "United Kingdom",
+              "JPN": "Japan"}
+
+
+def t_peer_sources():
+    """The same six countries in three published sources. Definitions differ, so levels are not compared."""
+    oecd = {x["country"]: x for x in rows("oecd2017_labour_share_table1")}
+    s, body = pwt_shares(), []
+    jil = {(x["measure"], x["country"], x["year"]): float(x["value"])
+           for x in rows("jilpt_labour_share") if x["edition"] == "2026"}
+    for c, name in OECD_NAMES.items():
+        x = oecd[name]
+        a, b = (int(v) for v in x["period"].split("-"))
+        for k in ("total_economy", "excl_housing", "excl_primary", "excl_nonmarket"):
+            body.append(["OECD 2017", k, c, a, b, "3-year means", r(float(x[k]), 1)])
+        body.append(["Penn World Table", "whole economy, same period as OECD", c, a, b, "3-year means",
+                     r(avg3(s[c], b, -1) - avg3(s[c], a, 1), 1)])
+        for m in ("comp_gni", "comp_ni_factor_cost"):
+            for b in (2019, 2021):
+                body.append(["JILPT 2026", m + " (employees only)", c, 2005, b, "single years",
+                             r(jil[(m, c, str(b))] - jil[(m, c, "2005")], 1)])
+        for b in (2019, 2021):
+            body.append(["Penn World Table", "whole economy, same years as JILPT", c, 2005, b, "single years",
+                         r(s[c][b] - s[c][2005], 1)])
+    return table(["source", "measure", "country", "start", "end", "basis", "change_pp"], body)
+
+
 # ---------------------------------------------------------------- charts (static SVG)
 
 INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
@@ -886,7 +1024,7 @@ def svg(w, h, body, title, note):
             f'<text x="24" y="{h - 12}" fill="{MUTED}" font-size="11">{esc(note)}</text>\n</svg>\n')
 
 
-def charts(s, inc, wealth, ceo, pay):
+def charts(s, inc, wealth, ceo, pay, inv):
     f = {}
     f["labor-share-definitions.svg"] = svg(860, 512, panel([
         ("Nonfinancial corporate, net value added", s["nfc_nva"], 0),
@@ -929,6 +1067,13 @@ def charts(s, inc, wealth, ceo, pay):
         1946, 2025, -6, 14, 2, 60, 70, 740, 270, "%", "Percent of GDP, nonfinancial corporations"),
         "Net payouts and investment of nonfinancial corporations, 1946 to 2025",
         "Sources: BEA and Federal Reserve Z.1 via FRED. File: corporate_payouts.csv")
+    f["investment-gross-net.svg"] = svg(860, 440, panel([
+        ("Gross private nonresidential fixed investment", inv["nonres_gross"], 0),
+        ("Depreciation of that capital", inv["nonres_depreciation"], 1),
+        ("Net private nonresidential fixed investment (gross less depreciation)", inv["nonres_net"], 2)],
+        1946, 2025, 0, 16, 2, 60, 70, 740, 270, "%", "Percent of GDP"),
+        "Business investment before and after depreciation, United States, 1946 to 2025",
+        "Source: BEA via FRED (vintage 2026-09-30). File: investment_annual.csv")
     return f
 
 
@@ -938,7 +1083,7 @@ def build():
     d = load_nipa()
     s = labor_shares(d)
     inc, wl, ceo = load_income(), load_wealth(), load_ceo()
-    pay, inst = load_payouts(d), load_institutions()
+    pay, inst, inv = load_payouts(d), load_institutions(), load_investment(d)
     yrs = range(1929, LAST + 1)
     ndi_parts = [p for p in GDI_PARTS if p[0] != "consumption_of_fixed_capital"]
     nfc = lambda p, y: d[p[1]][y]
@@ -965,12 +1110,19 @@ def build():
         "ceo_pay_interpolated_runs.csv": t_ceo_runs(ceo),
         "corporate_payouts.csv": t_payouts(pay),
         "corporate_payout_periods.csv": t_payout_periods(pay),
+        "investment_annual.csv": t_wide(inv, range(1929, LAST + 1)),
+        "investment_periods.csv": t_investment_periods(inv),
+        "investment_all_start_years.csv": t_investment_starts(inv),
+        "investment_split_years.csv": t_investment_splits(inv),
+        "investment_start_year_summary.csv": t_investment_summary(inv),
         "institutions_annual.csv": t_wide(inst, range(1930, 2027)),
         "institution_correlations.csv": t_correlations(s, inst, inc),
         "peer_context.csv": t_peers(),
+        "peer_labor_share_start_years.csv": t_peer_starts(),
+        "peer_labor_share_sources.csv": t_peer_sources(),
     }
     return {**{OUT / k: v for k, v in f.items()},
-            **{EXH / k: v for k, v in charts(s, inc, wl, ceo, pay).items()}}
+            **{EXH / k: v for k, v in charts(s, inc, wl, ceo, pay, inv).items()}}
 
 
 def sha(path):
@@ -1043,6 +1195,25 @@ def check_identities():
     worst = max(abs(v) for _, i in nipa_identities(d) for v in i.values())
     if worst > 0.0045:
         raise AuditError(f"national accounts identity off by {worst}")
+    g, n, c = (fred(k) for k in ("PNFIA", "A593RC1A027NBEA", "A753RC1A027NBEA"))
+    worst = max(worst, max(abs(g[y] - n[y] - c[y]) for y in g))
+    p, b, h = (fred(k) for k in ("A557RC1A027NBEA", "W790RC1A027NBEA", "W791RC1A027NBEA"))
+    worst = max(worst, max(abs(p[y] - b[y] - h[y]) for y in b))
+    if worst > 0.0045:
+        raise AuditError(f"investment identity off by {worst}")
+    g = fred("W987RC1A027NBEA")  # gross less net is depreciation: it must rise and track the nonresidential figure
+    dep = {y: g[y] - b[y] for y in b}
+    if any(dep[y] <= dep[y - 1] for y in dep if y > 1960) or any(abs(dep[y] / c[y] - 1) > 0.035 for y in dep):
+        raise AuditError("gross and net business investment do not fit together")
+    t = {x["country"]: x for x in rows("oecd2017_labour_share_table1")}
+    for k in ("total_economy", "excl_housing", "excl_primary", "excl_nonmarket"):
+        if abs(sum(float(t[x][k]) for x in (*OECD_NAMES.values(), "Italy")) / 7 - float(t["G7"][k])) > 0.0501:
+            raise AuditError(f"OECD G7 average {k}")
+    ed = {(x["edition"], x["measure"], x["country"], x["year"]): float(x["value"]) for x in rows("jilpt_labour_share")}
+    for (e, m, c, y), v in ed.items():
+        if e == "2024" and c in ("USA", "CAN") and y <= "2020" and ("2026", m, c, y) in ed:
+            if abs(v - ed[("2026", m, c, y)]) > 0.101:
+                raise AuditError(f"JILPT editions differ {m} {c} {y}")
     for y, v in d["nos_total"].items():
         if abs(v - d["nos_private"][y] - d["gov_surplus"][y]) > 0.0015:
             raise AuditError(f"operating surplus identity {y}")
