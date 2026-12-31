@@ -70,7 +70,7 @@ We checked PSZ's arithmetic: size times the difference in shares gives each prin
 | Self-employment imputation; import exposure | Elsby, Hobijn, Sahin 2013 | BLS headline and payroll share, 1948-2012 | About a third of the headline fall comes from how the self-employed are treated. Import exposure could account for 3.3 of the 3.9 point fall in the payroll share. Unions "not a major cause" | E003 agrees that rules change the early trend. Not tested: imports |
 | Cheaper investment goods | Karabarbounis, Neiman 2014 | Corporate share, many countries, since the early 1980s | About half of the global fall, with an elasticity of 1.25 | E024: from 1980 to 2019 the share fell in all six countries here, by little in the UK and Canada. After 2000 the peers were flat in one source, not in another |
 | Superstar firms | Autor, Dorn, Katz, Patterson, Van Reenen 2020 | US Economic Census since 1982, plus other countries | The fall is mostly a shift of sales to firms with low labor shares, not a fall inside firms | Not testable with aggregates |
-| Intellectual property counted as investment | Koh, Santaeulalia-Llopis, Zheng 2020 | US accounts, 90 years | The fall is entirely explained by this accounting change | E004: depreciation did rise. Net shares still fell after 2000 |
+| Intellectual property counted as investment | Koh, Santaeulalia-Llopis, Zheng 2020 | US accounts, 90 years | The fall is entirely explained by this accounting change | E004: depreciation did rise. Net shares still fell after 2000, by about as much as gross |
 | Owners taking pay as profit | Smith, Yagan, Zidar, Zwick 2022 | Corporate sector, 1978-2017 | Undoing the shift to pass-throughs removes one third of the fall | Our corporate shares do not adjust for this |
 | Definition of the corporate sector; housing | Gutierrez, Piton 2020 | Non-housing shares, major economies | Fell in the US, mainly manufacturing. Stable in other major economies once measured alike | E024: the Penn World Table agrees after 2000. The OECD's non-housing figures do not: Canada -5.9, Japan -5.6, US -3.7 |
 | Housing | Rognlie 2015 | Net capital share, seven economies, since 1948 | The long-run rise is all housing. Outside housing it fell to the 1970s, then recovered | E001: without the household sector the US net labor share still fell 7.0 points after 2000. Data runs ten years past the paper |
@@ -139,5 +139,5 @@ These measure different things and cannot be added up.
 | WID | 28.9 | 35.5 | +6.7 |
 | Series labelled SZZ by Fed staff (Smith, Zidar, Zwick), to 2014 | 24.5 | 28.8 | +4.3 |
 
-- Sources agree on a rise of about 4 to 9 points and disagree on the level by up to 10.
+- Sources agree on a rise of about 4 to 9 points and disagree on the level by up to about 8 in the same year (2016: 30.6 against 39).
 - Since 2016 the Fed series has fallen by about 2 points, WID by about 1 (to 2023).

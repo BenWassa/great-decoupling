@@ -52,12 +52,16 @@ GDI = compensation + (production taxes - subsidies) + proprietors' income + corp
 - `--check` fails if any residual is above $0.0045 billion. The largest is $0.004 billion.
 - 1929-1958: BEA does not publish the government enterprise surplus. It is set to zero and the residual stays inside rounding.
 
+## Prices
+
+**2025 CPI-U, one rule for the project.** BLS did not collect October 2025. Its official 2025 average uses [the other 11 months](https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm). A result that uses that average says so beside the number. A pack may leave 2025 out, if it says that this is a choice. **Here it is used and flagged:** it touches the CPI-U column of the real minimum wage (E021), where 2025 is the base year. The saved value (321.9) matches the mean of the 11 published months.
+
 ## Statistics
 
 - **Windows:** end values, and three-year averages at each end to soften single years (`labor_share_changes.csv`).
 - **All start years:** 1947 to ten years before the end (`labor_share_all_start_years.csv`).
 - **Trend test 1:** least squares on a time trend, Newey-West standard errors, short and long lags.
-- **Trend test 2:** mean of yearly changes with Newey-West errors. This stays valid if the series is a random walk. It is far less likely to call a trend significant.
+- **Trend test 2:** mean of yearly changes with Newey-West errors. The p-value is given with normal and with small-sample (Student's t) tables, because 25 changes are few. This stays valid if the series is a random walk. It is far less likely to call a trend significant.
 - **Bend scan:** one continuous bend tried at each year. Reported as fit, not as a test.
 - **Dividing years (investment):** average before against average after each possible year, leaving ten years at each end.
 - **Correlations:** levels and yearly changes, side by side.

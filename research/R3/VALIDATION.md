@@ -52,13 +52,20 @@ test_rule_corporate (Formulas) ... ok
 test_rule_economy_is_the_fixed_point (Formulas)
 Giving proprietors the labor share of the rest must return that same share. ... ok
 test_straight_line_detection (Formulas) ... ok
+test_closing_statements_on_labor_shares (Golden)
+The sentences on 1948-2000, on starts in 1970 and 1980, and on postwar lows. ... ok
 test_compensation_share_2025 (Golden) ... ok
 test_headlines (Golden) ... ok
 test_investment_gross_against_net (Golden) ... ok
 test_peer_labor_share (Golden) ... ok
 test_pinned_ceo_wealth_and_top_shares (Golden)
 CEO ratios were read on two EPI pages. The rest pin the current extracts. A changed value fails ... ok
+test_pinned_ceo_years_quoted_in_the_text (Golden)
+Every other CEO year quoted in E014, E015 and R3-C003, and a total for each series, so that a changed ... ok
+test_pinned_jilpt_labor_shares (Golden)
+The 2005, 2019 and 2021 levels behind E024, the six changes it prints, and a total for the whole table. ... ok
 test_shares_sum_to_100 (Golden) ... ok
+test_stricter_test_reaches_five_percent_for_one_or_two (Golden) ... ok
 test_correlation (Statistics) ... ok
 test_hac_is_wider_when_errors_persist (Statistics) ... ok
 test_kink_scan_finds_a_built_in_kink (Statistics) ... ok
@@ -67,14 +74,14 @@ test_slope_of_a_line (Statistics) ... ok
 test_zero_lags_is_white (Statistics) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in under 1s
+Ran 28 tests in under 1s
 
 OK
 ```
 
 GitHub Actions also passed on the version before this one, on December 31, 2026 ([run 52917019064](https://github.com/BenWassa/great-decoupling/actions/runs/52917019064)).
 
-**Damage test.** In a copy outside the repository, the 2000 CEO ratio was changed from 379.6 to 397.6 and hashes and outputs were refreshed. Both the check and the tests now fail. One changed digit in gross investment fails the identity check.
+**Damage test.** In a copy outside the repository, the 2000 CEO ratio was changed from 379.6 to 397.6 and hashes and outputs were refreshed. Both the check and the tests now fail. One changed digit in gross investment fails the identity check. After the second review the same was done to the 2015 CEO ratio (319.8 to 318.9) and to JILPT's 2021 US share (66.8 to 68.6). The tests fail for both. The check alone does not catch either, because no second copy or identity covers them.
 
 ## How the raw data was checked
 
