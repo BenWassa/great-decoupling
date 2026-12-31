@@ -681,15 +681,15 @@ R1-E024,break_tests_growth.csv,104,"series=gap from 1960: NFB productivity - mea
 R1-E024,break_tests_growth.csv,104,"series=gap from 1960: NFB productivity - mean comp, BLS consumer & sample=1960-2025 & trim=10%",p_ar1_bootstrap,0.8470
 R1-E024,break_tests_growth.csv,107,"series=gap from 1960: NFB productivity - mean comp, PCE & sample=1960-2025 & trim=10%",best_year,1982
 R1-E024,break_tests_growth.csv,107,"series=gap from 1960: NFB productivity - mean comp, PCE & sample=1960-2025 & trim=10%",p_ar1_bootstrap,0.8315
-R1-E024,multiple_testing.csv,2,"series=gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",n_tests,25
-R1-E024,multiple_testing.csv,2,"series=gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",p_holm,1.0000
-R1-E024,multiple_testing.csv,2,"series=gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",q_benjamini_hochberg,0.4325
-R1-E024,multiple_testing.csv,27,series=component: typical comp (EPI),n_tests,14
-R1-E024,multiple_testing.csv,27,series=component: typical comp (EPI),p_holm,0.0560
-R1-E024,multiple_testing.csv,27,series=component: typical comp (EPI),q_benjamini_hochberg,0.0315
-R1-E024,multiple_testing.csv,28,"series=component: median FT men, CPI-U-RS (P60-249)",n_tests,14
-R1-E024,multiple_testing.csv,28,"series=component: median FT men, CPI-U-RS (P60-249)",p_holm,0.0585
-R1-E024,multiple_testing.csv,28,"series=component: median FT men, CPI-U-RS (P60-249)",q_benjamini_hochberg,0.0315
+R1-E024,multiple_testing.csv,2,"test=growth shift & series=gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",n_tests,25
+R1-E024,multiple_testing.csv,2,"test=growth shift & series=gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",p_holm,1.0000
+R1-E024,multiple_testing.csv,2,"test=growth shift & series=gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",q_benjamini_hochberg,0.4325
+R1-E024,multiple_testing.csv,27,test=growth shift & series=component: typical comp (EPI),n_tests,14
+R1-E024,multiple_testing.csv,27,test=growth shift & series=component: typical comp (EPI),p_holm,0.0560
+R1-E024,multiple_testing.csv,27,test=growth shift & series=component: typical comp (EPI),q_benjamini_hochberg,0.0315
+R1-E024,multiple_testing.csv,28,"test=growth shift & series=component: median FT men, CPI-U-RS (P60-249)",n_tests,14
+R1-E024,multiple_testing.csv,28,"test=growth shift & series=component: median FT men, CPI-U-RS (P60-249)",p_holm,0.0585
+R1-E024,multiple_testing.csv,28,"test=growth shift & series=component: median FT men, CPI-U-RS (P60-249)",q_benjamini_hochberg,0.0315
 R1-E014,break_profiles.csv,1091,"series=gap: NFB productivity - median FT men, C-CPI-U & candidate_year=1973",mean_growth_to_year,0.19
 R1-E014,break_profiles.csv,1091,"series=gap: NFB productivity - median FT men, C-CPI-U & candidate_year=1973",mean_growth_after_year,1.77
 R1-E014,break_profiles.csv,1516,"series=gap: NFB productivity - median FT women, C-CPI-U & candidate_year=1973",mean_growth_to_year,0.72
@@ -731,3 +731,74 @@ R1-E022,growth_grid.csv,4135,productivity=total_econ_net_epi & pay=mean_comp_nfb
 R1-E022,growth_grid.csv,4135,productivity=total_econ_net_epi & pay=mean_comp_nfb & deflator=c_cpi_u_ext & start=1973 & end=2019,productivity_growth_pct,74.0
 R1-E011,annual_series.csv,78,year=2023,nominal_ssa_mean_annual,63932.64
 R1-E011,annual_series.csv,78,year=2023,nominal_ssa_median_annual,43222.81
+R1-E017,break_tests_level_hinge.csv,14,"series=gap: NFB productivity - prod/nonsup wage, BLS consumer & sample=1964-2025",best_year,2008
+R1-E017,break_tests_level_hinge.csv,14,"series=gap: NFB productivity - prod/nonsup wage, BLS consumer & sample=1964-2025",p_ar1_bootstrap,0.0650
+R1-E017,break_tests_level_hinge.csv,14,"series=gap: NFB productivity - prod/nonsup wage, BLS consumer & sample=1964-2025",p_random_walk_null,0.0820
+R1-E017,break_tests_level_hinge.csv,16,"series=gap: NFB productivity - prod/nonsup wage, PCE & sample=1964-2025",best_year,2008
+R1-E017,break_tests_level_hinge.csv,16,"series=gap: NFB productivity - prod/nonsup wage, PCE & sample=1964-2025",p_ar1_bootstrap,0.0945
+R1-E017,break_tests_level_hinge.csv,16,"series=gap: NFB productivity - prod/nonsup wage, PCE & sample=1964-2025",p_random_walk_null,0.0970
+R1-E016,break_tests_level_hinge.csv,18,"series=gap: NFB productivity - median hourly wage, C-CPI-U & sample=1979-2025",best_year,2012
+R1-E016,break_tests_level_hinge.csv,18,"series=gap: NFB productivity - median hourly wage, C-CPI-U & sample=1979-2025",p_ar1_bootstrap,0.0260
+R1-E016,break_tests_level_hinge.csv,18,"series=gap: NFB productivity - median hourly wage, C-CPI-U & sample=1979-2025",p_random_walk_null,0.0625
+R1-E016,break_tests_level_hinge.csv,20,"series=gap: NFB productivity - median hourly wage, PCE & sample=1979-2025",best_year,2013
+R1-E016,break_tests_level_hinge.csv,20,"series=gap: NFB productivity - median hourly wage, PCE & sample=1979-2025",p_ar1_bootstrap,0.0400
+R1-E016,break_tests_level_hinge.csv,20,"series=gap: NFB productivity - median hourly wage, PCE & sample=1979-2025",p_random_walk_null,0.1155
+R1-E016,break_tests_level_hinge.csv,22,"series=gap: NFB productivity - median weekly FT, BLS consumer & sample=1979-2025",best_year,2012
+R1-E016,break_tests_level_hinge.csv,22,"series=gap: NFB productivity - median weekly FT, BLS consumer & sample=1979-2025",p_ar1_bootstrap,0.2570
+R1-E016,break_tests_level_hinge.csv,22,"series=gap: NFB productivity - median weekly FT, BLS consumer & sample=1979-2025",p_random_walk_null,0.4480
+R1-E017,break_tests_level_hinge.csv,53,"series=gap: NFB productivity - median FT women, CPI-U-RS (P60-249) & sample=1960-2013",best_year,1997
+R1-E017,break_tests_level_hinge.csv,53,"series=gap: NFB productivity - median FT women, CPI-U-RS (P60-249) & sample=1960-2013",p_ar1_bootstrap,0.0150
+R1-E017,break_tests_level_hinge.csv,53,"series=gap: NFB productivity - median FT women, CPI-U-RS (P60-249) & sample=1960-2013",p_random_walk_null,0.0480
+R1-E017,break_tests_level_hinge.csv,54,"series=gap: NFB productivity - median FT women, CPI-U-RS (2021 table) & sample=1960-2021",best_year,1990
+R1-E017,break_tests_level_hinge.csv,54,"series=gap: NFB productivity - median FT women, CPI-U-RS (2021 table) & sample=1960-2021",p_ar1_bootstrap,0.1380
+R1-E017,break_tests_level_hinge.csv,54,"series=gap: NFB productivity - median FT women, CPI-U-RS (2021 table) & sample=1960-2021",p_random_walk_null,0.3215
+R1-E017,break_tests_level_hinge.csv,56,"series=gap: NFB productivity - median FT women, C-CPI-U & sample=1960-2022",best_year,1989
+R1-E017,break_tests_level_hinge.csv,56,"series=gap: NFB productivity - median FT women, C-CPI-U & sample=1960-2022",p_ar1_bootstrap,0.2515
+R1-E017,break_tests_level_hinge.csv,56,"series=gap: NFB productivity - median FT women, C-CPI-U & sample=1960-2022",p_random_walk_null,0.5205
+R1-E017,break_tests_level_hinge.csv,58,"series=gap: NFB productivity - median FT women, PCE & sample=1960-2022",best_year,1990
+R1-E017,break_tests_level_hinge.csv,58,"series=gap: NFB productivity - median FT women, PCE & sample=1960-2022",p_ar1_bootstrap,0.2225
+R1-E017,break_tests_level_hinge.csv,58,"series=gap: NFB productivity - median FT women, PCE & sample=1960-2022",p_random_walk_null,0.4965
+R1-E017,break_tests_level_hinge.csv,60,"series=gap: NFB productivity - median FT women, output price & sample=1960-2022",best_year,1997
+R1-E017,break_tests_level_hinge.csv,60,"series=gap: NFB productivity - median FT women, output price & sample=1960-2022",p_ar1_bootstrap,0.1920
+R1-E017,break_tests_level_hinge.csv,60,"series=gap: NFB productivity - median FT women, output price & sample=1960-2022",p_random_walk_null,0.4650
+R1-E017,break_tests_level_hinge.csv,62,"series=gap: NFB productivity - median FT women, C-CPI-U, joined & sample=1960-2025",best_year,1989
+R1-E017,break_tests_level_hinge.csv,62,"series=gap: NFB productivity - median FT women, C-CPI-U, joined & sample=1960-2025",p_ar1_bootstrap,0.2250
+R1-E017,break_tests_level_hinge.csv,62,"series=gap: NFB productivity - median FT women, C-CPI-U, joined & sample=1960-2025",p_random_walk_null,0.5285
+R1-E017,break_tests_level_hinge.csv,68,"series=gap from 1960: NFB productivity - mean comp, BLS consumer & sample=1960-2025",best_year,1988
+R1-E017,break_tests_level_hinge.csv,68,"series=gap from 1960: NFB productivity - mean comp, BLS consumer & sample=1960-2025",p_ar1_bootstrap,0.1895
+R1-E017,break_tests_level_hinge.csv,68,"series=gap from 1960: NFB productivity - mean comp, BLS consumer & sample=1960-2025",p_random_walk_null,0.3850
+R1-E017,break_tests_level_hinge.csv,70,"series=gap from 1960: NFB productivity - mean comp, PCE & sample=1960-2025",best_year,1981
+R1-E017,break_tests_level_hinge.csv,70,"series=gap from 1960: NFB productivity - mean comp, PCE & sample=1960-2025",p_ar1_bootstrap,0.2125
+R1-E017,break_tests_level_hinge.csv,70,"series=gap from 1960: NFB productivity - mean comp, PCE & sample=1960-2025",p_random_walk_null,0.4695
+R1-E017,break_tests_level_hinge.csv,9,"series=gap: NFB productivity - mean comp, CPI-U & sample=1947-2019",best_year,1969
+R1-E017,break_tests_level_hinge.csv,9,"series=gap: NFB productivity - mean comp, CPI-U & sample=1947-2019",p_ar1_bootstrap,0.0040
+R1-E017,break_tests_level_hinge.csv,9,"series=gap: NFB productivity - mean comp, CPI-U & sample=1947-2019",p_random_walk_null,0.0280
+R1-E015,break_tests_level_hinge.csv,24,series=component: NFB productivity & sample=1947-2025,best_year,1967
+R1-E015,break_tests_level_hinge.csv,24,series=component: NFB productivity & sample=1947-2025,p_ar1_bootstrap,0.1240
+R1-E015,break_tests_level_hinge.csv,24,series=component: NFB productivity & sample=1947-2025,p_random_walk_null,0.3895
+R1-E015,break_tests_level_hinge.csv,30,"series=component: mean comp, PCE & sample=1947-2025",best_year,1969
+R1-E015,break_tests_level_hinge.csv,30,"series=component: mean comp, PCE & sample=1947-2025",p_ar1_bootstrap,0.0020
+R1-E015,break_tests_level_hinge.csv,30,"series=component: mean comp, PCE & sample=1947-2025",p_random_walk_null,0.0270
+R1-E015,break_tests_level_hinge.csv,32,"series=component: mean comp, BLS consumer & sample=1947-2025",best_year,1968
+R1-E015,break_tests_level_hinge.csv,32,"series=component: mean comp, BLS consumer & sample=1947-2025",p_ar1_bootstrap,0.0005
+R1-E015,break_tests_level_hinge.csv,32,"series=component: mean comp, BLS consumer & sample=1947-2025",p_random_walk_null,0.0060
+R1-E017,multiple_testing.csv,41,"test=slope change & null=gap returns to trend & series=gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",n_tests,25
+R1-E017,multiple_testing.csv,41,"test=slope change & null=gap returns to trend & series=gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",p_holm,0.1625
+R1-E017,multiple_testing.csv,41,"test=slope change & null=gap returns to trend & series=gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",q_benjamini_hochberg,0.0906
+R1-E017,multiple_testing.csv,80,"test=slope change & null=gap wanders & series=gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",n_tests,25
+R1-E017,multiple_testing.csv,80,"test=slope change & null=gap wanders & series=gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",p_holm,0.6250
+R1-E017,multiple_testing.csv,80,"test=slope change & null=gap wanders & series=gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",q_benjamini_hochberg,0.3170
+R1-E018,comovement.csv,8,pay=mean_comp_nfb & deflator=bls_consumer & sample=1973-2019 & growth_window_years=1,slope,0.60
+R1-E018,comovement.csv,8,pay=mean_comp_nfb & deflator=bls_consumer & sample=1973-2019 & growth_window_years=1,ci95_low,0.29
+R1-E018,comovement.csv,16,pay=mean_comp_nfb & deflator=pce & sample=1973-2019 & growth_window_years=1,slope,0.56
+R1-E018,comovement.csv,16,pay=mean_comp_nfb & deflator=pce & sample=1973-2019 & growth_window_years=1,ci95_low,0.22
+R1-E018,comovement.csv,24,pay=mean_comp_nfb & deflator=nfb_output & sample=1973-2019 & growth_window_years=1,slope,0.60
+R1-E018,comovement.csv,24,pay=mean_comp_nfb & deflator=nfb_output & sample=1973-2019 & growth_window_years=1,ci95_low,0.25
+R1-E018,comovement.csv,54,pay=median_weekly_ft_cps & deflator=bls_consumer & sample=1979-2019 & growth_window_years=1,slope,0.33
+R1-E018,comovement.csv,54,pay=median_weekly_ft_cps & deflator=bls_consumer & sample=1979-2019 & growth_window_years=1,ci95_low,-0.03
+R1-E018,comovement.csv,48,pay=median_hourly_wage_epi & deflator=pce & sample=1979-2019 & growth_window_years=1,slope,0.36
+R1-E018,comovement.csv,48,pay=median_hourly_wage_epi & deflator=pce & sample=1979-2019 & growth_window_years=1,ci95_low,0.02
+R1-E018,comovement.csv,42,pay=median_hourly_wage_epi & deflator=c_cpi_u_ext & sample=1979-2019 & growth_window_years=1,slope,0.40
+R1-E018,comovement.csv,42,pay=median_hourly_wage_epi & deflator=c_cpi_u_ext & sample=1979-2019 & growth_window_years=1,ci95_low,0.09
+R1-E019,peer_uk_us.csv,22,country=United Kingdom & start=2000 & end=2025 & deflator=GDP deflator,gap_log_pp_pa,-0.04
+R1-E019,peer_uk_us.csv,23,country=United Kingdom & start=2000 & end=2025 & deflator=CPI,gap_log_pp_pa,0.01

@@ -18,7 +18,7 @@
 
 ## Changes after the independent review of December 31, 2026
 
-See [review-response.md](review-response.md). In short: Census medians from 1960 added, the 1973 finding split by sex, EPI's deflator corrected, a multiple-testing table added, and rows that set EPI's net productivity against pay at other prices removed.
+See [review-response.md](review-response.md). First review, in short: Census medians from 1960 added, the 1973 finding split by sex, EPI's deflator corrected, a multiple-testing table added, and rows that set EPI's net productivity against pay at other prices removed. Second review: the slope test reported beside the growth test, the multiple-testing table extended to it, the 2025 CPI-U choice stated. No raw file changed.
 
 ## First changes to this pack on December 31, 2026
 

@@ -31,7 +31,7 @@ Follows `data/methodology.md`. "Typical worker" always means the median of a sta
 | ID | Index | What it answers | Coverage and handling |
 | --- | --- | --- | --- |
 | R1-D014 | BLS consumer deflator (`bls_consumer`) | Buying power, as BLS computes it for real compensation | Implied: nominal / real NFB compensation. Matches CPI-U-RS from 1978 within 0.3% |
-| R1-D015 | CPI-U | Buying power, as first published | Overstates inflation before the 1980s method changes relative to current methods. No 2025 annual mean because October 2025 does not exist |
+| R1-D015 | CPI-U | Buying power, as first published | Overstates inflation before the 1980s method changes relative to current methods. BLS did not collect October 2025. It [prints a 2025 average from the other 11 months](https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm). This pack leaves 2025 out by choice, because its rule drops any year with a missing month, and shows CPI-U to 2024 |
 | R1-D016 | Extended chained CPI (`c_cpi_u_ext`) | Buying power, allowing for substitution | Census splice: C-CPI-U from 2000, CPI-U-RS and CPI-U-X1 before. The splice is Census's, not ours |
 | R1-D017 | PCE price index | Consumption prices including what employers and government pay for households | BEA, annual |
 | R1-D018 | NFB output price (`nfb_output`) | What the labor costs the producer | Same sector as D001 and D006 |
