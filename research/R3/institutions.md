@@ -1,22 +1,33 @@
-# R3 — Descriptive institutional timeline
-The event date and outcome measurement date are separate. Legal dates do not establish effects on wages, labor shares, capital gains, union membership or corporate payout policy.
+# R3 chronology of rules and institutions
 
-| Date | Source-grounded event | Scope and limitation |
-|---|---|---|
-| 1935 | National Labor Relations Act established NLRB and collective-bargaining framework. [NLRB](https://www.nlrb.gov/about-nlrb/who-we-are/our-history) | Some groups of workers excluded; not a union density measure. |
-| 1947 | Taft–Hartley amendments altered NLRA rules; state right-to-work provisions permitted. [NLRB](https://www.nlrb.gov/about-nlrb/who-we-are/our-history) | State adoption dates/coverage vary; avoid one national treatment coefficient. |
-| 1959 | Landrum–Griffin labor management reporting and disclosure law. [DOL](https://www.dol.gov/agencies/olms/laws) | Reporting/governance not equivalent to collective bargaining prevalence. |
-| 1979 | Starting year of CBO currently published distributional household-income historic series. [CBO](https://www.cbo.gov/publication/62792) | Statistical-series beginning, not economic breakpoint. |
-| 1981–1988 | Top federal individual statutory income rate reductions: top ordinary rate 70% before 1982, 50% in 1982 and 28% in 1988, with transitional schedules. [IRS historical SOI](https://www.irs.gov/pub/irs-soi/indincdi.pdf) | Rates apply above taxable brackets; not actual average tax paid. |
-| 1983 | Comparable CPS/BLS union member series begins at 20.1% of wage/salary employed. [BLS](https://www.bls.gov/news.release/union2.htm) | Earlier historical union data require separate methodology. |
-| 1986–1988 | Tax Reform Act of 1986 changed brackets, tax base and incentives for income reporting. [IRS SOI](https://www.irs.gov/pub/irs-soi/indincdi.pdf) | Income shifting and tax-return coverage can affect measured AGI; no effect estimated. |
-| 1993 | Federal top individual marginal ordinary rate 39.6%. [IRS](https://www.irs.gov/instructions/i8621) | Tax schedule, not observed effective rate. |
-| 2003 | Top ordinary rate 35%; 2013 restored 39.6% through 2017. [IRS](https://www.irs.gov/instructions/i8621) | Thresholds and filing status matter. |
-| 2010 | IRS SOI top percentile tabulation underwent population/positive-AGI definition revision. [IRS](https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-rates-and-tax-shares) | Measurement break distinct from enacted statute. |
-| 2015 | SEC Item 402(u) CEO/employee compensation ratio disclosure finalized; first covered fiscal years begin 2017. [SEC](https://www.sec.gov/rules-regulations/2015/08/pay-ratio-disclosure) | Issuers differ in median methodology. |
-| 2018 | Tax Cuts and Jobs Act corporate statutory income tax 21%, top individual 37% on applicable years. [IRS corporate guidance](https://www.irs.gov/irm/part21/irm_21-007-004r); [IRS schedules](https://www.irs.gov/instructions/i8621) | Corporate and personal effective taxes distinct; provisions expire on different schedules. |
-| 2023 | Federal 1% excise on covered corporate stock repurchases generally effective for eligible transactions after Dec 31 2022. [IRS](https://www.irs.gov/newsroom/irs-provides-guidance-on-stock-repurchase-excise-tax) | Applies to excise-defined **net** repurchases and exceptions, not S&P gross-quarter benchmark. |
-| 2025 | CPS union data exclude October due to federal government shutdown; switched to 2022 Census industry classification effective Jan2025 without revising historical industry tables. [BLS](https://www.bls.gov/news.release/union2.htm) | Industry sector year-over-year comparisons have coverage/classification limits. |
-| 2025 | BEA distributional personal-income experimental nowcast (2024 provisional). [BEA](https://www.bea.gov/data/special-topics/distribution-of-personal-income) | Methodological time point, not observed microdata from 2025. |
+Dates only. A date next to a chart is not evidence of an effect. Yearly values are in `data/processed/institutions_annual.csv`.
 
-**Not yet documented sufficiently to code as exogenous policy changes:** state right-to-work law adoption/effective dates, buyback Rule 10b-18 safe harbor (1982) and modifications, agency enforcement capacity, sector collective-bargaining exceptions, antitrust and securities regulation, foreign shareholder taxation, estate and capital-gains schedules. These are candidate institutional covariates; do not describe them as causal explanations on the basis of this chronology alone.
+**Checked** = read for this pack on December 31, 2026 (source in the row). **October** = carried from the October 2026 review, link kept, not read again.
+
+| Date | Event | Source | Read |
+| --- | --- | --- | --- |
+| 1935 | National Labor Relations Act: right to organize and bargain, National Labor Relations Board | [NLRB](https://www.nlrb.gov/about-nlrb/who-we-are/our-history) | Checked |
+| 1938 | Fair Labor Standards Act: federal minimum wage, $0.25 from October 24 | [DOL](https://www.dol.gov/agencies/whd/minimum-wage/history/chart) | Checked |
+| 1943-1958 | Eighteen states pass right-to-work laws, eleven of them in 1947 | [CRS](https://www.everycrsreport.com/reports/R42575.html) | Checked |
+| 1944-1945 | Top individual tax rate peaks at 94% | Tax Policy Center, `tpc_individual_top_rate.csv` | Checked |
+| 1947 | Taft-Hartley Act amends labor law and lets states ban union-security terms | [NLRB](https://www.nlrb.gov/about-nlrb/who-we-are/our-history) | Checked |
+| 1959 | Landrum-Griffin Act: union reporting and governance | [NLRB](https://www.nlrb.gov/about-nlrb/who-we-are/our-history) | Checked |
+| 1961, 1966 | Minimum wage coverage extended to more workers | [DOL](https://www.dol.gov/agencies/whd/minimum-wage/history/chart) | Checked |
+| 1964-1965 | Top individual rate 91% to 77% to 70% | `tpc_individual_top_rate.csv` | Checked |
+| 1968 | Minimum wage reaches its real peak ($1.60 from February 1) | `institutions_annual.csv` | Checked |
+| 1981-1990 | Minimum wage stays at $3.35 | DOL | Checked |
+| 1982 | SEC adopts Rule 10b-18, a voluntary safe harbor for buybacks. Amended November 10, 2003 | [SEC](https://www.sec.gov/divisions/marketreg/r10b18faq0504.htm) | Checked |
+| 1982-1988 | Top individual rate 70% to 50% (1982), 38.5% (1987), 28% (1988) | `tpc_individual_top_rate.csv` | Checked |
+| 1986-1988 | Tax Reform Act of 1986. Top corporate rate 46% to 34%. Business income shifts to pass-through firms | `tpc_corporate_top_rate.csv`; [Smith et al.](https://www.nber.org/papers/w29400) | Checked |
+| 1993 | Top individual rate 39.6%; top corporate rate 35% | Tax Policy Center | Checked |
+| 2003 | Top individual rate 35% | Tax Policy Center | Checked |
+| 2009 | Minimum wage $7.25 from July 24. Unchanged since | DOL | Checked |
+| 2012 | Indiana and Michigan pass right-to-work laws (24 states). Later changes, including Michigan's repeal, not read from an official page | CRS | Checked to 2012 |
+| 2013 | Top individual rate 39.6% | Tax Policy Center | Checked |
+| 2015 | SEC requires CEO to median-employee pay ratios, from fiscal 2017 | [SEC](https://www.sec.gov/rules-regulations/2015/08/pay-ratio-disclosure) | October |
+| 2018 | Top corporate rate 21%; top individual rate 37% | Tax Policy Center | Checked |
+| 2023 | 1% federal excise tax on net buybacks | [IRS](https://www.irs.gov/newsroom/irs-provides-guidance-on-stock-repurchase-excise-tax) | October |
+
+**Threshold caveat.** The top rate starts at very different incomes over time. It is not what high earners paid. See R3-E022.
+
+**Not covered:** state minimum wages, enforcement, antitrust, trade agreements, capital gains and estate tax schedules, public-sector bargaining laws.

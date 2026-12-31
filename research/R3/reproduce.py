@@ -547,22 +547,36 @@ def dispute(inc):
     names = ["Partnership excess depreciation", "S-corporation excess depreciation", "Underreported income",
              "Pension retirement income", "Corporate retained earnings", "Consumption taxes",
              "Government consumption (aftertax)", "Government deficit (aftertax)"]
+    t2 = rows("psz2026_table2")
+    item = [x for x in t2 if "combined" not in x["item"] and x["item"] not in ("Residual", "Total gap")]
+    total = {(x["panel"], x["item"]): x for x in t2}
     body, sums = [], [0.0, 0.0, 0.0]
-    for n in names:
+    for n, x in zip(names, item, strict=True):
         p = it[(f"{n} PSZ estimate", "PSZ2026", "2019")]
         one = it.get((f"{n} AS estimate", "AS2026", "2019"))
         lo = one if one is not None else it[(f"{n} AS low", "AS2026", "2019")]
         hi = one if one is not None else it[(f"{n} AS high", "AS2026", "2019")]
         sums = [sums[0] + p, sums[1] + lo, sums[2] + hi]
-        body.append([n, r(p, 2), r(lo, 2), r(hi, 2)])
-    body.append(["Sum of the eight components", r(sums[0], 2), r(sums[1], 2), r(sums[2], 2)])
+        body.append([n, x["pct_national_income"], x["as_top1_share_of_item"], x["psz_top1_share_of_item"],
+                     r(p, 2), x["trend_gap_1979_2019_pp"], r(lo, 2), r(hi, 2)])
+    e = total[("posttax", "Eight items combined")]
+    body.append(["Eight components, PSZ printed total; reply summed", e["pct_national_income"],
+                 e["as_top1_share_of_item"], e["psz_top1_share_of_item"], e["gap_2019_pp"],
+                 e["trend_gap_1979_2019_pp"], r(sums[1], 2), r(sums[2], 2)])
+    for panel in ("pretax", "posttax"):
+        g = total[(panel, "Total gap")]
+        body.append([f"Total gap in {panel} share, PSZ less AS 2024 (PSZ 2026)", "", "", "", g["gap_2019_pp"],
+                     g["trend_gap_1979_2019_pp"], "", ""])
     for label, a, b in (
-            ("Published gap 2019 pretax (WID less AS 2024)", "wid_top1_pretax", "as24_top1_pretax"),
-            ("Published gap 2019 pretax (WID less AS 2025 update)", "wid_top1_pretax", "as25_top1_pretax"),
-            ("Published gap 2019 aftertax (WID less AS 2024)", "wid_top1_posttax", "as24_top1_aftertax"),
-            ("Published gap 2019 aftertax (WID less AS 2025 update)", "wid_top1_posttax", "as25_top1_aftertax")):
-        body.append([label, r(inc[a][2019] - inc[b][2019], 2), "", ""])
-    return table(["component_2019", "psz_effect_on_AS_top1_pp", "as_reply_low_pp", "as_reply_high_pp"], body)
+            ("Series gap pretax (WID less AS 2024)", "wid_top1_pretax", "as24_top1_pretax"),
+            ("Series gap pretax (WID less AS 2025 update)", "wid_top1_pretax", "as25_top1_pretax"),
+            ("Series gap aftertax (WID less AS 2024)", "wid_top1_posttax", "as24_top1_aftertax"),
+            ("Series gap aftertax (WID less AS 2025 update)", "wid_top1_posttax", "as25_top1_aftertax")):
+        body.append([label, "", "", "", r(inc[a][2019] - inc[b][2019], 2),
+                     r(inc[a][2019] - inc[b][2019] - inc[a][1979] + inc[b][1979], 2), "", ""])
+    return table(["component_2019", "size_pct_national_income", "as_top1_share_of_item_pct",
+                  "psz_top1_share_of_item_pct", "psz_effect_on_as_top1_pp",
+                  "psz_effect_on_1979_2019_rise_pp", "as_reply_low_pp", "as_reply_high_pp"], body)
 
 
 # ---------------------------------------------------------------- wealth
@@ -736,7 +750,7 @@ def load_institutions():
             corp[y] = float(x["top_rate"])
     u = {k: annual(f"unionstats_{k}", c) for k, c in
          (("all", "pct_members"), ("private", "pct_members"), ("public", "pct_members"))}
-    cov = annual("unionstats_all", "pct_covered")
+    cov = {**annual("epi_unionstats_all_1973_2019", "pct_covered"), **annual("unionstats_all", "pct_covered")}
     early = annual("epi_unionstats_all_1973_2019", "pct_members")
     crs = annual("crs_rl32553_a1", "pct_nonag")
     crse = annual("crs_rl32553_a1", "pct_employed")
@@ -1061,6 +1075,13 @@ def check_identities():
     for y, v in q_to_annual(q).items():
         if abs(v - n[y]) > 1:
             raise AuditError(f"net equity issuance {y}")
+    # PSZ 2026 Table 2: size x difference in top 1 percent share = contribution to the gap
+    for x in rows("psz2026_table2"):
+        if x["pct_national_income"]:
+            v = float(x["pct_national_income"]) * (float(x["psz_top1_share_of_item"])
+                                                   - float(x["as_top1_share_of_item"])) / 100
+            if abs(v - float(x["gap_2019_pp"])) > 0.08:
+                raise AuditError(f"PSZ Table 2 {x['item']}")
     # Fed 2017 gross equity file: quarterly flow over annual-rate GDP, so four quarters sum to a year
     p = {x["year"]: x for x in load_payouts(d)}
     for y in (1997, 1998, 1999):

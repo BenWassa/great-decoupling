@@ -1,59 +1,124 @@
-# R3 — Competing measures, counterevidence, rejected joins
-**Snapshot:** 2026-10-24. Descriptive methodological register; no causal adjudication.
+# R3 contested findings
 
-## Comparability disputes
+Both sides are kept. Nothing here picks a winner. Numbers from papers are the authors' own and are marked *reported*. Numbers with an ID come from [evidence.md](evidence.md).
 
-### Labor share
-BLS nonfarm-business labor share includes imputed proprietor labor, while BEA NIPA national income reports employee compensation separately from proprietor income. Gross sector output, GDI and *net* national income all have different denominators. The BLS sector excludes important government and nonprofit activities. Consequently a labor-share decline does not map dollar-for-dollar into distributable profits or shareholder dividends. [BLS estimation](https://www.bls.gov/opub/mlr/2017/article/estimating-the-us-labor-share.htm) · [BEA NIPA](https://apps.bea.gov/iTable/?categories=survey&isuri=1&reqid=19&step=2).
+| ID | Dispute | State |
+| --- | --- | --- |
+| [R3-C001](#top-incomes) | How much did the top 1% share rise? | Open. Direction agreed, size not |
+| [R3-C002](#why-the-labor-share-moved) | Why did the labor share fall? | Open. At least eight explanations |
+| [R3-C003](#executive-pay) | How far has CEO pay pulled away? | Open. Depends on valuation and sample |
+| [R3-C004](#payouts) | Do buybacks drain firms? | Open. Gross and net disagree |
+| [R3-C005](#wealth) | How concentrated is wealth? | Open. Depends on source and vintage |
 
-Sensitivity still needed: proprietor labor imputation (employee-equivalent wage vs alternative allocation), fixed industry shares versus compositional change, corporate vs noncorporate sector, net vs gross denominator, healthcare/pension benefits inclusion, and alternative windows. Neither 1973 nor another breakpoint has been established by a prespecified test.
+## Top incomes
 
-### Income concentration: four competing populations
-**CBO** estimates income of *households*, including capital gains and social insurance in before-transfers/taxes income; after-transfers/taxes subtracts federal taxes and adds means-tested transfers. [CBO](https://www.cbo.gov/publication/62792). **IRS SOI** ranks *tax returns* by AGI; joint filers are one return, income reporting changes across law changes, and the agency notes a 2010 percentile-method change. [IRS SOI](https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-rates-and-tax-shares). **BEA distributional personal income** allocates NIPA personal income to size-adjusted households; 2024 is provisional and 2025 is experimental nowcast. [BEA](https://www.bea.gov/data/special-topics/distribution-of-personal-income). **Census** CPS ASEC cash income excludes substantial noncash amounts and has sampling/population-control uncertainty; Census reports 2024–2025 Gini change is not statistically significant. [Census](https://www.census.gov/library/publications/2026/demo/p60-289.html).
+**R3-C001.** Piketty, Saez and Zucman (PSZ) against Auten and Splinter (AS). Both start from the same tax returns and spread the whole of national income over people. About 58% of national income is on tax returns (PSZ 2026, reported). The fight is over the rest.
 
-**Distributional national accounts scholarly dispute.** Piketty–Saez–Zucman estimate incomes after allocating all national income to adults, including untaxed income; Auten–Splinter use competing allocations of non-taxed business income, pension accruals, taxes and transfers. They report meaningfully different top-income paths, particularly after taxes and transfers. These are primary research models, **not federal statistical series**. Compare both with sensitivity and model-data documents; do not select one without reconciliation. [PSZ 2020](https://www.aeaweb.org/articles?id=10.1257/jep.34.4.3); [Auten–Splinter JPE 2024](https://www.journals.uchicago.edu/doi/10.1086/728741); [PSZ 2024 reply](https://gabriel-zucman.eu/files/PSZ2024.pdf). An authors' 2019 comparison reports illustrative differing 2014 top-percentile shares under separate conventions; treating those as three independent observations of one identical quantity would be a methodological error. [Auten–Splinter 2019](https://www.aeaweb.org/articles?id=10.1257/pandp.20191038).
+### What each side finds
 
-### Wealth stocks and high executive pay
-Federal Reserve DFA models market-valued quarterly **net worth** from Financial Accounts and SCF survey distribution; 2025 SCF is sampled **families** with weights and multiple imputations. Income percentiles differ from wealth percentiles; net worth differs from total assets and gross financial assets. Apparent annual capital gains do not necessarily enter national-account income. [Fed DFA](https://www.federalreserve.gov/releases/z1/dataviz/dfa/) · [2025 SCF](https://www.federalreserve.gov/econres/scfindex.htm).
+| Top 1% share | 1979 | 2019 | Rise |
+| --- | --- | --- | --- |
+| PSZ, before tax | 10.9 | 19.0 | +8.2 |
+| AS 2024, before tax | 9.4 | 13.8 | +4.4 |
+| AS 2025 update, before tax | 9.4 | 14.3 | +4.9 |
+| PSZ, after tax | 8.6 | 15.1 | +6.5 |
+| AS 2024, after tax | 7.4 | 8.8 | +1.4 |
+| AS 2025 update, after tax | 7.3 | 9.2 | +1.9 |
 
-SEC Item 402(u) reports a registrant's CEO-to-median-company-employee compensation ratio, fiscal 2017 onward, with choices about estimation and employee population. EPI historically estimates ratios for selected large public companies using production/nonsupervisory comparator workers and separately reports option-granted versus realized equity. EPI is a **nongovernmental reconstruction**. One company's pay ratio is not the national CEO median nor the EPI ratio. [SEC rule](https://www.sec.gov/rules-regulations/2015/08/pay-ratio-disclosure) · [EPI dataset](https://www.epi.org/publication/ceo-pay/).
+Full series: `income_concentration.csv`. Rise from every start year: `income_top1_all_start_years.csv`.
 
-### Payouts, taxes, union coverage
-S&P Dow Jones' S&P 500 cash **gross** repurchases/dividends do not equal Fed Financial Accounts net equity issuance or dividends of the US nonfinancial corporate sector; they cover different universes, with gross/net and stock/flow differences. Dividend claims can belong to pensions, institutions or foreigners. [S&P origination](https://press.spglobal.com/2025-12-18-S-P-500-Q3-2025-Buybacks-Post-Modest-6-2-Gain-to-249-0-Billion-After-Declining-20-1-Amidst-Uncertainty-in-Q2-Q4-2025-Expenditures-Expected-to-Post-Similar-Growth%2C-As-2025-Anticipates-a-Record-1-Trillion) · [Fed F.103](https://www.federalreserve.gov/releases/z1/20260319/html/f103.htm).
+### Where the gap comes from
 
-BLS union *membership* excludes nonmembers under union contracts who are included in the representation/coverage measure; CPS 1983 is not a universal comparable pre-1983 series. [BLS](https://www.bls.gov/news.release/union2.htm). A *top statutory marginal* tax rate is not the *average effective tax rate* or the **share of all federal tax** paid by a group. In CBO's distinct measure, top 1%'s share of all federal taxes rose from 14% in 1979 to 26% in 2023. [CBO](https://www.cbo.gov/publication/62792).
+PSZ (August 2026) list eight choices and what each adds to AS's 2019 share. AS (September 2026) reply with their own estimate of each. `income_top1_dispute_2019.csv`.
 
-## Rejected-measure register
-| Ref | Tempting shortcut | Status and reason |
-|---|---|---|
-| RJ01 | FRED PRS85006173 index quoted as percent labor share | REJECT: 2017=100 index, not share level |
-| RJ02 | 100% minus BLS share interpreted as top households' profits | REJECT: mixed income, fixed capital consumption and sector denominators |
-| RJ03 | BLS sector output share joined to BEA employee national-income share | REJECT equivalent-series claim: sectors and imputation differ |
-| RJ04 | CBO household top-1 share appended to IRS AGI tax-return share | REJECT: statistical unit and income concept differ |
-| RJ05 | CBO 1979 endpoint joined to PSZ national-income 2018 endpoint | REJECT: adult model vs households |
-| RJ06 | BEA 2025 experimental nowcast treated as observed IRS top incomes | REJECT: modelled extrapolation |
-| RJ07 | Top-1% assets share labelled net-worth share | REJECT: assets exclude liabilities |
-| RJ08 | Unrealized stock appreciation labelled corporate annual profit distributed | REJECT: asset valuation stock vs income flow |
-| RJ09 | Fed negative net equity issuance used as gross stock buybacks | REJECT: issuance/redemption and merger components |
-| RJ10 | S&P dividends summed with F.103 dividends | REJECT: overlapping populations and definitions |
-| RJ11 | Quarterly SAAR Fed corporate dividends treated as actual quarterly amount | REJECT: annualized rate |
-| RJ12 | EPI CEO ratio labelled SEC registrant median-employee ratio | REJECT: different numerator samples/denominators |
-| RJ13 | One SEC pay ratio generalized to all US CEOs | REJECT: selection bias |
-| RJ14 | Union member density equated to union contract coverage | REJECT: covered nonmembers |
-| RJ15 | Statutory top income tax rate presented as effective paid tax rate | REJECT: tax base/bracket/tax categories |
-| RJ16 | Historical 1973 breakpoint accepted without alternative dates or tests | REJECT pending formal tests |
-| RJ17 | Buybacks + dividends called extractable 'surplus' | REJECT: financing and counterfactual costs undefined |
-| RJ18 | Co-moving union and capital shares as evidence union decline caused labor share movement | REJECT: confounding and simultaneity |
+| Income that must be assigned | % of national income | To top 1%, AS | To top 1%, PSZ | PSZ: adds to 2019 share | PSZ: adds to 1979-2019 rise | AS reply |
+| --- | --- | --- | --- | --- | --- | --- |
+| Partnership excess depreciation | 2.2 | 11% | 65% | +1.2 | +1.1 | +0.16 |
+| S corporation untaxed income | 1.7 | 28% | 56% | +0.5 | +0.5 | -0.11 |
+| Underreported income | 4.6 | 11% | 28% | +0.8 | +0.2 | 0.0 |
+| Pension fund income | 6.7 | 6% | 10% | +0.3 | +0.3 | 0.0 to +0.1 |
+| Corporate retained earnings | 3.1 | 28% | 33% | +0.2 | +0.4 | -0.05 to 0.0 |
+| Consumption taxes | 6.6 | 7% | 19% | +0.8 | +0.5 | 0.0 |
+| Government services (after tax) | 15.7 | 6% | 15% | +1.5 | +0.8 | -0.40 to +0.15 |
+| Government deficit (after tax) | -3.6 | 18% | 15% | +0.1 | +0.2 | 0.0 |
+| **All eight (PSZ printed total)** | 37.1 | 9% | 23% | **+5.2** | **+3.8** | **-0.4 to +0.3** |
+| **Whole after-tax gap** | | | | **6.3** | **5.2** | |
 
-## Concrete counterobservations and untested alternatives
-1. CBO pretax and posttax top 1% shares move differently and year-to-year gains are **non-monotonic** (capital gains and fiscal intervention sensitive). The 2022 and 2023 CBO reports are different revisions, not drop-in annual neighbours.
-2. Gross labor shares may move with depreciation and the cost of new equipment; labor-intensive to capital-intensive industry mix may shift without equal change **within** every industry.
-3. Changing incorporation, pass-through entity status, owner-manager payments and tax law can reclassify one person's income between employee wages, proprietors, corporate profits and gains.
-4. Company-level buybacks could finance retirement of shares, employee-stock dilution, or mergers; S&P is a nonrepresentative set of large listed firms.
-5. Pensions, retirement vehicles, nonprofits and international shareholders receive different fractions of the distributions. Ultimate beneficial ownership is not identified by issuer-level payout statements.
-6. Rising compensation **benefits** can mitigate a cash-wage-only comparison; this belongs to R1's independent worker-compensation definitions, not a presumed reconciliation in R3.
-7. Technology, market power, sector shift, demographics, trade, monopsony, union-bargaining changes, globalization and taxes are possible explanations; these results have no identifying counterfactual.
-8. Different tax-rate schedules coexist with greater top-percentile **share of total federal taxes**, contradicting a simple one-metric description of falling tax burden. It does not decide whether effective rates increased or fell.
+We checked PSZ's arithmetic: size times the difference in shares gives each printed gap to within rounding.
 
-## Unresolved empirical work
-Compute primary NIPA/BLS gross-vs-net/sector shares; weighted SCF 1989–2025 confidence intervals; CBO historical supplements under fixed vintage; independent SEC sample and EPI option-valuation reconciliation; Z.1 cash flows versus F.223 securities flows and issuer statements; geography/sector composition of CPS representation; BEA/IRS aftertax measure crosswalk. Distinguish evidence published by authors from numbers independently re-estimated. No statistical breakpoint or causal model is run here.
+### The arguments
+
+- **Business depreciation.** PSZ: it belongs to partners in line with their partnership income, two thirds of it at the top. AS: tax data linked to the ultimate owners shows an effect one eighth that size.
+- **Hidden income.** PSZ: spread it in line with reported business income, because audits rarely reach partnerships. AS: random audits find most of it lower down. PSZ agree this moves the level more than the trend.
+- **Consumption taxes.** PSZ: they should not lower measured pretax inequality. AS: PSZ add them back by income but take them off by spending, which does not match.
+- **Government services.** PSZ: in proportion to income after tax. AS: partly an equal amount per person. This is the largest single item and has no market price to settle it.
+
+### What can and cannot be said
+
+- Both sides show a rise from 1979 to 2019 before and after tax.
+- Three quarters of the gap in the after-tax rise comes from the eight choices. The rest (1.4 points) is not explained in the exchange.
+- The September 2026 reply has not been peer reviewed. The AS 2020-2022 values are preliminary.
+- CBO, which ranks households and counts capital gains, reports a rise of about 7 points before and 6 after (1979 to 2023, rounded). It is not a referee: it leaves out most of the disputed income.
+- **What would settle more of it:** linked partnership ownership data released for others to use, and audits of partnerships.
+
+## Why the labor share moved
+
+**R3-C002.** Explanations in the named literature. All results are *reported* by the authors. They overlap, use different periods and cannot be added up.
+
+| Explanation | Study | Measure and period | Reported result | How our data bears on it |
+| --- | --- | --- | --- | --- |
+| Self-employment imputation; import exposure | Elsby, Hobijn, Sahin 2013 | BLS headline and payroll share, 1948-2012 | About a third of the headline fall comes from how the self-employed are treated. Import exposure could account for 3.3 of the 3.9 point fall in the payroll share. Unions "not a major cause" | E003 agrees that rules change the early trend. Not tested: imports |
+| Cheaper investment goods | Karabarbounis, Neiman 2014 | Corporate share, many countries, since the early 1980s | About half of the global fall, with an elasticity of 1.25 | E024: levels in five peers were flat after 2000 |
+| Superstar firms | Autor, Dorn, Katz, Patterson, Van Reenen 2020 | US Economic Census since 1982, plus other countries | The fall is mostly a shift of sales to firms with low labor shares, not a fall inside firms | Not testable with aggregates |
+| Intellectual property counted as investment | Koh, Santaeulalia-Llopis, Zheng 2020 | US accounts, 90 years | The fall is entirely explained by this accounting change | E004: depreciation did rise. Net shares still fell after 2000 |
+| Owners taking pay as profit | Smith, Yagan, Zidar, Zwick 2022 | Corporate sector, 1978-2017 | Undoing the shift to pass-throughs removes one third of the fall | Our corporate shares do not adjust for this |
+| Definition of the corporate sector; housing | Gutierrez, Piton 2020 | Non-housing shares, major economies | Fell in the US, mainly manufacturing. Stable in other major economies once measured alike | E024 is consistent |
+| Housing | Rognlie 2015 | Net capital share, seven economies, since 1948 | The long-run rise is all housing. Outside housing it fell to the 1970s, then recovered | E001: without the household sector the US net labor share still fell 7.0 points after 2000. Data runs ten years past the paper |
+| Worker power | Stansbury, Summers 2020 | US industries and states, 1980s on | Lower worker power goes with lower pay and higher profit shares. Better fit than rising market power | E019 and E023: unions fell; co-movement is weak |
+
+- **Sources:** addresses and depth of reading (abstract, summary or full paper) are in [source-inventory.csv](source-inventory.csv) under LIT-.
+- **Direct conflicts:** Elsby et al. discount unions; Stansbury and Summers put worker power first. Karabarbounis and Neiman describe a global fall; Gutierrez and Piton find it is a US one after harmonizing.
+- **Timing matters:** most of these papers end before 2018. The largest corporate declines in our data are measured to 2025.
+
+## Executive pay
+
+**R3-C003.**
+
+| Choice | Effect on the ratio |
+| --- | --- |
+| Options valued when exercised or when granted | 2025: 325 or 247. 2000 to 2025: -14% or -37% |
+| Average or median across firms | EPI average 325; Equilar median 219 |
+| Worker compared with | Production workers in the same industries (EPI), median US worker (AFL-CIO), own firm's median employee (SEC rule) |
+| Which firms | Top 350 by sales, S&P 500, or about 100 of the largest |
+| Start year | 1965 is near the low point. In the Frydman-Saks series 1936 was more than twice as high as 1971 |
+
+- Realized pay follows the stock market by design: 407.8 in 2021, 265.9 in 2023.
+- Frydman and Saks say the 1936-2005 record challenges the common explanations: firm size, managers' power and incentives.
+- EPI is a think tank that argues for workers, and AFL-CIO is a union federation. EPI's tables are the only annual source from 1965 that we could read.
+
+## Payouts
+
+**R3-C004.**
+
+- **Gross:** S&P 500 firms spent $943 billion on buybacks in 2024, 3.2% of GDP.
+- **Net:** all nonfinancial corporations retired 1.4% of GDP more stock than they issued that year.
+- **Both are right about different things.** Gross counts money paid to sellers. Net takes off new shares sold to investors or given to staff. Neither says what the money would have been used for.
+- **Fed gross data** (1997-2016): retirements 4.1% of GDP, new issues 2.2%. Retirements include cash mergers.
+- **1982 rule:** SEC Rule 10b-18 is a voluntary safe harbor adopted in 1982 and amended in 2003. Net retirement jumped in 1984, but it was positive again in 1991-1993. A before and after comparison cannot isolate the rule (E016).
+- **Investment** as a share of GDP was no lower after 1983 (E018).
+
+## Wealth
+
+**R3-C005.**
+
+| Top 1% share | 1989 | 2016 | Rise |
+| --- | --- | --- | --- |
+| Fed accounts, December 2026 vintage (annual average; 1990 for first year) | 22.8 | 30.6 | +7.8 |
+| Fed accounts, as published in 2020 | 23.9 | 31.7 | +7.8 |
+| Survey, published basis | 30 | 39 | +9 |
+| Survey, with pensions added | 26 | 34 | +8 |
+| WID | 28.9 | 35.5 | +6.7 |
+| Series labelled SZZ by Fed staff (Smith, Zidar, Zwick), to 2014 | 24.5 | 28.8 | +4.3 |
+
+- Sources agree on a rise of about 4 to 9 points and disagree on the level by up to 10.
+- Since 2016 the Fed series has fallen by about 2 points, WID by about 1 (to 2023).

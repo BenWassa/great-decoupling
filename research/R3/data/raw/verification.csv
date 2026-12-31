@@ -79,6 +79,7 @@ frydman_saks_fig1.csv,"Second fetch with a different prompt (17 values saved in 
 jilpt_union_density.csv,"Second fetch with a different prompt (25 values saved in second_captures.csv, tested by script)",25 values,0,none needed,2026-12-31
 jilpt_union_density_databook2026.csv,"USA column equals the separate English table; Japan and Canada read once; Second fetch with a different prompt (8 values saved in second_captures.csv, tested by script)",8 of 24 values,0,none needed,2026-12-31
 minneapolisfed_cpi_u.csv,Compared with 12-month means of FRED CPIAUCNS,"1938-1947, 2024, 2025 (11 months, October missing)",0,none needed,2026-12-31
+psz2026_table2.csv,Second fetch asking for the table as CSV; and size x difference in shares reproduces every printed gap,"66 values, 11 rows",0,none needed,2026-12-31
 spdji_buybacks_annual.csv,Four quarters sum to the calendar year within 0.03 (buybacks and dividends),all years with four quarters in the files,0,none needed,2026-12-31
 spdji_buybacks_quarterly.csv,Four quarters sum to the calendar year within 0.03 (buybacks and dividends),all years with four quarters in the files,0,none needed,2026-12-31
 top1_dispute_published.csv,Levels compared with AS Table A1 and WID; component figures re-read in the source text,"levels 10 of 10; components read twice, no independent table",0,none needed,2026-12-31

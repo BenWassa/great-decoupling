@@ -1,43 +1,53 @@
-# R3 — US distribution and institutions: independent evidence pack
-**Evidence snapshot:** 2026-10-24. **Owner:** issue [#10](https://github.com/BenWassa/great-decoupling/issues/10). **Status:** research-only; not a Claim Ledger, causal model, synthesis or publication-ready interpretation.
+# R3: distribution and surplus
 
-## Scope and decision boundaries
-US-centered descriptive inventory (pending [#1](https://github.com/BenWassa/great-decoupling/issues/1)); longest *comparable* period available separately for each measure, never a presumed 1973 break. No single 'middle class' definition (pending [#2](https://github.com/BenWassa/great-decoupling/issues/2)). R3 measures (i) the **functional** distribution of production income among compensation and other components, (ii) **personal** income flows, (iii) ownership of wealth **stocks**, (iv) listed-company CEO compensation and capital distributions, and (v) relevant descriptive institutional changes. These are non-equivalent populations.
+How did economic returns and bargaining institutions change over time? United States first, from the earliest year each source allows. This pack describes. It does not say why, and it does not treat "surplus capture" as shown.
 
-**Research question in [researchplan.md](../researchplan.md):** Where did economic surplus flow if not to typical workers? That wording does **not** establish that there is a single measurable 'surplus', that all residual income belongs to shareholders, or that its location has been causally identified. R3 documents alternative measurements, not an answer to a causal question.
+**Status:** evidence complete for this pass, waiting for independent review ([#11](https://github.com/BenWassa/great-decoupling/issues/11)). Data vintage December 2026.
 
-## Contents and reading order
-1. [evidence.md](evidence.md) — source-linked evidence by domain, periods, boundaries and counterobservations.
-2. [source-inventory.csv](source-inventory.csv) — machine-readable provenance: original publisher vs derived estimates; exact geography, populations, denominators, units, periods, extraction paths, revision/rights and confidence status.
-3. [definitions-methods.md](definitions-methods.md) — operations, data separation, equations, decisions, extraction recipe and prohibited joins.
-4. [competing-measures.md](competing-measures.md) — live methodological disputes, rejected measures, counterevidence, missing tests.
-5. [institutions.md](institutions.md) — descriptive policy and labor-history chronology with original government citations.
-6. [data/verified-observations.csv](data/verified-observations.csv) — deliberately small, dated transcription of official **published** values, not an interpolated time series.
-7. [reproduce.py](reproduce.py) — standard-library data validation and explicitly optional Federal Reserve/FRED refreshed-series download; [VALIDATION.md](VALIDATION.md) — limitations, validation and outstanding work.
+## Start here
 
-## Six independently reviewed domains
-| Domain | Principal original production system | Reference periods | Key distinction |
-|---|---|---|---|
-| Labor share | BLS productivity program; BEA NIPA | 1947–2026 Q2; BEA annual | Nonfarm-business imputed proprietor labor vs total-economy employee compensation |
-| Income distribution | CBO historical tax+survey income; BEA distribution of personal income; Census CPS; IRS SOI | CBO 1979–2023; BEA 2000–2024 and 2025 experimental nowcast | Household vs tax unit; pre- vs post-transfers/taxes; realized gains |
-| Wealth distribution | Fed Distributional Financial Accounts; SCF | 1989 Q3–2026 Q2 DFA; 1989–2025 SCF | Net worth stock vs annual income flow; modeled quarter vs sampled survey |
-| Executive pay | SEC corporate proxy reports; EPI constructed long-run series (secondary) | SEC company-by-company 2017+ pay ratios; EPI 1965–2025 | Grant-date vs realized option awards; differing worker denominators |
-| Corporate payouts | Fed Z.1 F.103 and F.223; S&P Dow Jones Indices company statements | Z.1 annual/quarterly; Q3 2024–Q3 2025 benchmark | Gross repurchases vs net issuance; net dividends vs index cash dividends |
-| Bargaining and tax institutions | BLS CPS unions; NLRB; IRS; CBO | CPS 1983–2025; laws by effective date | Membership vs contract coverage; statutory vs realized/effective rates |
+1. [evidence.md](evidence.md): 24 findings with numbers, sensitivity and limits, then what supports and what cuts against a decoupling story
+2. [competing-measures.md](competing-measures.md): the disputes, with both sides' numbers
+3. [definitions-methods.md](definitions-methods.md): formulas, the accounting identity, tests, comparisons not allowed
+4. [uncertainty.md](uncertainty.md): gaps, size of uncertainty, rejected measures
+5. [measurement-change-log.md](measurement-change-log.md): breaks, revisions, and errors we fixed
+6. [institutions.md](institutions.md): dated chronology
+7. [source-inventory.csv](source-inventory.csv): 56 sources, each marked reviewed, contested, unreachable or out of scope
+8. [VALIDATION.md](VALIDATION.md): how to run the checks, and their output
 
-## Evidence statuses
-- **Corroborated published figures**: transcribed values directly visible in original government or data-producer release, with period and units; see observation CSV. **Not independently replicated from raw microdata.**
-- **Reviewed methodology**: official statistical documents read, series constraints recorded; data may require archived vintages and additional microdata for hostile-reading readiness.
-- **Contested / provisional**: scholarly distributional national accounts, revisions of tax-return data, BEA 2024 provisional or 2025 nowcast; kept distinct.
-- **Not reviewed fully**: thousands of individual firm 10-K/proxy observations, Census/SCF public microdata weighted estimates, cross-border look-through ownership. These are documented gaps, not silently counted as validated.
+## The short version
 
-## Central non-identity
-A decline in a **particular sector's gross labor share** does not establish that an equal dollar amount was received as dividends by a defined set of wealthy households. Gross nonlabor output includes depreciation, taxes, mixed proprietors' income and other components depending on denominator. Capital gains are valuation changes, not national-account current production. Buybacks trade shares for cash and do not mechanically equal current profit or add to GDP. Workers may also own securities directly or via pension funds. See [definitions-methods.md](definitions-methods.md).
+- Labor's share of income fell after 2000 under all 18 definitions. Before 2000 it fell, held or rose depending on the definition.
+- Top 1% income shares rose after 1979. The after-tax rise is 6.5 points or 1.9 points, and that fight is not settled.
+- Payouts to shareholders take far more of profits than before the 1980s. Investment did not fall relative to GDP.
+- The Fed's top 1% wealth share was revised down by 3.4 points in December 2026 and now sits below 2016.
+- 1973 is not the best break year in any labor share series.
 
-## External source hierarchy and citation conventions
-Original government tables, disclosure filings and originating statistical producers take priority; independently authored economic papers are recorded with their competing models; stakeholder/think-tank reconstructions receive their own status, not government-source status. Every observation records a source ID. Hyperlinks to official releases are primary citations in the inventory. Retrieval date: 2026-10-24 unless noted. Dataset revision timestamps are not archival locks: regenerate to compare current vintages, never overwrite frozen observations without logging.
+## Data
 
-## Coordination and limits
-Issue [#7](https://github.com/BenWassa/great-decoupling/issues/7) controls future **shared** format templates. This R3-local inventory provides the requested fields without editing its files; adjust this subtree to match its eventual schema in a subsequent R3-only change. Issues #1–#2 remain open; neither geographic cross-country comparisons nor a 'typical worker' cutoff is selected here.
+| Topic | Series | Range | Processed file |
+| --- | --- | --- | --- |
+| Labor share | 18 definitions | 1929-2025 (BLS from 1947, Penn World Table 1950-2023, rule D 1998-2022) | `labor_share_*.csv` |
+| Income components, adding to 100% | 11 of GDI, 10 of net, 8 of nonfinancial corporate | 1929-2025 | `gdi_shares.csv`, `ndi_shares.csv`, `nonfinancial_corporate_shares.csv` |
+| Income concentration | WID, Auten-Splinter (two editions), CBO, Census | 1913-2025, by source | `income_*.csv` |
+| Wealth | Fed accounts (two vintages), SCF, WID, SZZ | 1913-2025, by source | `wealth_*.csv` |
+| CEO pay | EPI realized and granted, Frydman-Saks | 1936-2025, by source | `ceo_pay_*.csv` |
+| Payouts and investment | BEA, Fed, S&P 500 | 1946-2025 | `corporate_payout*.csv` |
+| Institutions | Unions, strikes, minimum wage, top tax rates | 1930-2026, by source | `institutions_annual.csv` |
+| Peers | Canada, France, Germany, Japan, UK | Selected years | `peer_context.csv` |
 
-**No claim ledger. No causal attribution, moral conclusion, proposed policy, or inference about anyone's motives.**
+Raw extracts are in `data/raw/` with a manifest and a second-check log. `data/verified-observations.csv` is the October 2026 snapshot, kept unchanged.
+
+## What the last review asked for
+
+| Complaint | Fixed in |
+| --- | --- |
+| Only 40 anchor values | 101 raw files. Annual or quarterly series behind every trend finding |
+| No continuous series | `labor_share_annual.csv` and the files above. Every year from 1929 for national accounts |
+| No self-employment reconciliation | Four rules plus two bounds: E003, and R3-D004 in [definitions-methods.md](definitions-methods.md) |
+| No gross and net denominators | Gross and net for the economy, corporations and nonfinancial corporations: E001, E004. Shares proven to add to 100: E006 |
+| Top-income dispute not worked through | Eight-item breakdown with both sides' numbers: [R3-C001](competing-measures.md#top-incomes), E008, E009 |
+
+## Rights
+
+US government data is public. EPI, S&P, unionstats, WID, Penn World Table and authors' tables are short factual extracts with citation. **S&P buyback tables and possibly others need a rights check before the site republishes them.**
