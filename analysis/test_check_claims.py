@@ -145,6 +145,15 @@ class Parts(unittest.TestCase):
                                   "R2-E032", "R2-E033", "R3-E005", "R3-E015", "R3-E023"})
         self.assertFalse(allowed & barred)
 
+    def test_a11_holds_at_every_split_year_it_names(self):
+        path = cc.REPO / "research/R1/data/processed/break_profiles.csv"
+        for deflator in ("PCE", "BLS consumer"):
+            rows = {int(r["candidate_year"]): r for r in cc.read_csv(path)
+                    if r["series"] == f"gap: NFB productivity - mean comp, {deflator}"}
+            for year in range(1957, 2001):
+                self.assertGreater(float(rows[year]["mean_growth_after_year"]),
+                                   float(rows[year]["mean_growth_to_year"]), (deflator, year))
+
     def test_panel_for_each_cited_claim(self):
         text = build_proof_panels.build()
         brief = (cc.ANALYSIS / "brief.md").read_text(encoding="utf-8")

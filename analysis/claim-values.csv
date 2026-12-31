@@ -59,12 +59,21 @@ A09,4,value,0.31,largest p-value,research/R1/data/processed/multiple_testing.csv
 A09,5,value,5,"slope test, gap returns to trend: versions that pass",research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap returns to trend & family=gap & series~FT men & p_value<=0.05,,count,0
 A09,6,value,6,versions tested,research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap returns to trend & family=gap & series~FT men,,count,0
 A09,7,value,1,"slope test, gap wanders: versions that pass",research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap wanders & family=gap & series~FT men & p_value<=0.05,,count,0
+A09,8,year,1978,latest best year among the 5,research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap returns to trend & family=gap & series~FT men & p_value<=0.05,best_year,max,0
 A10,1,value,0.7,"average pay, lowest slope",research/R1/data/processed/comovement.csv,productivity=nfb_gross & pay=mean_comp_nfb & sample=1973-2025 & growth_window_years=1,slope,min,1
 A10,2,value,0.8,"average pay, highest slope",research/R1/data/processed/comovement.csv,productivity=nfb_gross & pay=mean_comp_nfb & sample=1973-2025 & growth_window_years=1,slope,max,1
 A10,3,value,0.5,"median hourly wage, lowest slope",research/R1/data/processed/comovement.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & sample=1979-2025 & growth_window_years=1,slope,min,1
 A10,4,value,0.6,"median hourly wage, highest slope",research/R1/data/processed/comovement.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & sample=1979-2025 & growth_window_years=1,slope,max,1
 A10,5,value,0.6,"average pay to 2019, lowest slope",research/R1/data/processed/comovement.csv,productivity=nfb_gross & pay=mean_comp_nfb & sample=1973-2019 & growth_window_years=1,slope,min,1
 A10,6,value,0.4,"median hourly wage to 2019, lowest slope",research/R1/data/processed/comovement.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & sample=1979-2019 & growth_window_years=1,slope,min,1
+A11,1,value,0.05,"gap growth, 1947 to 1973, PCE",research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, PCE & candidate_year=1973",mean_growth_to_year,a,2
+A11,2,value,0.10,"gap growth, 1947 to 1973, output prices",research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, output price & candidate_year=1973",mean_growth_to_year,a,2
+A11,3,value,0.22,"gap growth, 1947 to 1973, BLS consumer prices",research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, BLS consumer & candidate_year=1973",mean_growth_to_year,a,2
+A11,4,value,0.56,"gap growth, 1973 to 2025, PCE",research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, PCE & candidate_year=1973",mean_growth_after_year,a,2
+A11,5,value,0.30,"gap growth, 1973 to 2025, output prices",research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, output price & candidate_year=1973",mean_growth_after_year,a,2
+A11,6,value,0.87,"gap growth, 1973 to 2025, BLS consumer prices",research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, BLS consumer & candidate_year=1973",mean_growth_after_year,a,2
+A11,7,year,1957,first split year compared,research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, PCE & candidate_year>=1957 & candidate_year<=2000",candidate_year,min,0
+A11,8,year,2000,last split year compared,research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, PCE & candidate_year>=1957 & candidate_year<=2000",candidate_year,max,0
 B01,1,value,41,Census price index,research/R2/data/processed/income_panel.csv,year=1984 ;; year=2025,hh_median_real2025_census,(b/a-1)*100,0
 B01,2,value,26,CPI-U,research/R2/data/processed/income_panel.csv,year=1984 ;; year=2025,hh_median_real2025_cpiu,(b/a-1)*100,0
 B01,3,value,49,PCE prices,research/R2/data/processed/income_panel.csv,year=1984 ;; year=2025,hh_median_real2025_pce,(b/a-1)*100,0
@@ -316,8 +325,8 @@ ALL,19,label,hours above 35,Census definition of full time,,,,,
 ALL,20,label,about 100 firms,the Frydman and Saks sample,,,,,
 ALL,21,label,bottom 20%,group name,,,,,
 ALL,22,label,Figures 1 and 24,source location,,,,,
-BRIEF,1,value,35,claims in the ledger,analysis/claim-ledger.csv,claim_id !~ X,,count,0
-BRIEF,2,value,13,claims that support,analysis/claim-ledger.csv,claim_id !~ X & direction=supports,,count,0
-BRIEF,3,value,9,claims that cut against,analysis/claim-ledger.csv,claim_id !~ X & direction=cuts_against,,count,0
-BRIEF,4,value,12,claims that depend on the measure,analysis/claim-ledger.csv,claim_id !~ X & direction=depends,,count,0
-BRIEF,5,value,1,claim that is context,analysis/claim-ledger.csv,claim_id !~ X & direction=context,,count,0
+BRIEF,1,value,36,claims in the ledger,analysis/claim-ledger.csv,claim_id !~ X,,count,0
+BRIEF,2,value,12,claims that support,analysis/claim-ledger.csv,claim_id !~ X & direction=supports,,count,0
+BRIEF,3,value,7,claims that cut against,analysis/claim-ledger.csv,claim_id !~ X & direction=cuts_against,,count,0
+BRIEF,4,value,13,claims that depend on the measure,analysis/claim-ledger.csv,claim_id !~ X & direction=depends,,count,0
+BRIEF,5,value,4,claim that is context,analysis/claim-ledger.csv,claim_id !~ X & direction=context,,count,0

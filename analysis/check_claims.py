@@ -37,7 +37,7 @@ STATUSES = {"proposed", "validated", "rejected", "superseded"}
 VERDICTS = {"supported", "supported with a limit", "contradicted", "not supported",
             "cannot be checked here"}
 KINDS = {"value", "year", "compare", "quoted", "label"}
-MAIN_RANGE = (25, 35)
+MAIN_RANGE = (25, 36)
 
 # Words that state a size without a number. They must be written as a mapped number instead.
 SIZE_WORDS = re.compile(
