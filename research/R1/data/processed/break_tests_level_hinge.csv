@@ -1,0 +1,37 @@
+series,sample,best_year,sup_f,rho_null,p_ar1_bootstrap,p_random_walk_null,f_1973
+"gap: NFB productivity - mean comp, output price",1947-2025,2000,107.5174,0.8705,0.0475,0.2915,29.8776
+"gap: NFB productivity - mean comp, output price",1947-2019,2000,104.1441,0.8532,0.0315,0.2760,20.8514
+"gap: NFB productivity - mean comp, PCE",1947-2025,1978,173.2059,0.9065,0.0290,0.1775,165.5313
+"gap: NFB productivity - mean comp, PCE",1947-2019,1980,204.7251,0.9083,0.0160,0.1180,172.2999
+"gap: NFB productivity - mean comp, BLS consumer",1947-2025,1970,226.7772,0.9324,0.0330,0.1130,218.0637
+"gap: NFB productivity - mean comp, BLS consumer",1947-2019,1970,204.5883,0.9318,0.0355,0.1200,199.6470
+"gap: NFB productivity - mean comp, CPI-U",1947-2024,1968,312.6353,0.9292,0.0080,0.0550,245.9393
+"gap: NFB productivity - mean comp, CPI-U",1947-2019,1969,392.6346,0.9311,0.0040,0.0280,323.4033
+"gap: business productivity - mean comp, BLS consumer",1947-2025,1970,203.0722,0.9330,0.0485,0.1430,198.1088
+"gap: business productivity - mean comp, BLS consumer",1947-2019,1972,194.7129,0.9332,0.0400,0.1275,193.6205
+gap: net productivity - typical comp (EPI),1948-2025,1957,24.9281,0.8090,0.3100,0.7330,12.8096
+gap: net productivity - typical comp (EPI),1948-2019,1958,35.5139,0.7997,0.1845,0.6155,25.8840
+"gap: NFB productivity - prod/nonsup wage, BLS consumer",1964-2025,2008,210.3209,0.9724,0.0650,0.0820,1.6589
+"gap: NFB productivity - prod/nonsup wage, BLS consumer",1964-2019,2010,103.1887,0.9728,0.1945,0.2105,0.0117
+"gap: NFB productivity - prod/nonsup wage, PCE",1964-2025,2008,183.2367,0.9826,0.0945,0.0970,0.6671
+"gap: NFB productivity - prod/nonsup wage, PCE",1964-2019,2010,73.3545,0.9760,0.2795,0.2955,0.2685
+"gap: NFB productivity - median hourly wage, C-CPI-U",1979-2025,2012,191.3899,0.9329,0.0260,0.0625,
+"gap: NFB productivity - median hourly wage, C-CPI-U",1979-2019,2012,85.3814,0.9459,0.1465,0.1925,
+"gap: NFB productivity - median hourly wage, PCE",1979-2025,2013,132.9386,0.9085,0.0400,0.1155,
+"gap: NFB productivity - median hourly wage, PCE",1979-2019,2012,39.2082,0.8779,0.2420,0.3925,
+"gap: NFB productivity - median weekly FT, BLS consumer",1979-2025,2012,37.5451,0.8821,0.2570,0.4480,
+"gap: NFB productivity - median weekly FT, BLS consumer",1979-2019,2012,18.8473,0.9007,0.5260,0.6065,
+component: NFB productivity,1947-2025,1967,84.3256,0.8972,0.1240,0.3895,62.5721
+component: NFB productivity,1947-2019,1967,72.1399,0.9108,0.1875,0.3945,52.6299
+component: total factor productivity,1948-2025,1968,231.8642,0.8923,0.0060,0.1065,174.5544
+component: total factor productivity,1948-2019,1968,218.6434,0.8994,0.0130,0.1060,168.4834
+"component: mean comp, output price",1947-2025,1970,179.7822,0.9262,0.0500,0.1545,163.2943
+"component: mean comp, output price",1947-2019,1969,157.8539,0.9422,0.0880,0.1735,138.2261
+"component: mean comp, PCE",1947-2025,1969,448.6267,0.9230,0.0020,0.0270,352.9440
+"component: mean comp, PCE",1947-2019,1969,437.2005,0.9337,0.0040,0.0250,351.0629
+"component: mean comp, BLS consumer",1947-2025,1968,779.3034,0.9313,0.0005,0.0060,452.0745
+"component: mean comp, BLS consumer",1947-2019,1968,756.7908,0.9399,0.0015,0.0015,425.0621
+component: typical comp (EPI),1948-2025,1966,300.8858,0.9150,0.0065,0.0555,188.0795
+component: typical comp (EPI),1948-2019,1967,368.3435,0.9179,0.0030,0.0365,238.0406
+"component: prod/nonsup wage, PCE",1964-2025,1995,135.1273,0.9887,0.1620,0.1805,1.0705
+"component: prod/nonsup wage, PCE",1964-2019,1994,78.2695,0.9752,0.2680,0.2760,0.0069
