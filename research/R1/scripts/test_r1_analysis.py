@@ -130,6 +130,23 @@ class Golden(unittest.TestCase):
         m = r1.real(self.d, "median_hourly_wage_epi", "c_cpi_u_ext")
         self.assertAlmostEqual(r1.growth(m, 1979, 2025), 30.0, places=6)
 
+    def test_quoted_numbers_match_processed_tables(self):
+        tables = {}
+        n = 0
+        for r in r1.read_csv(r1.HERE / "evidence-values.csv"):
+            t = tables.setdefault(r["processed_file"], r1.read_csv(r1.PROC / r["processed_file"]))
+            row = t[int(r["row"]) - 2]
+            for kv in r["filter"].split(" & "):
+                k, v = kv.split("=", 1)
+                self.assertEqual(row[k], v)
+            dec = len(r["value"].split(".")[1]) if "." in r["value"] else None
+            got = row[r["column"]]
+            if dec is None and "." in got:
+                dec = 0
+            self.assertEqual(got if dec is None else "%.*f" % (dec, float(got)), r["value"])
+            n += 1
+        self.assertGreater(n, 300)
+
     def test_superseded_exhibit_arithmetic(self):
         rows = r1.read_csv(r1.OLD / "observations-q1.csv")
         g = r1.old_growth(rows)["1973"]

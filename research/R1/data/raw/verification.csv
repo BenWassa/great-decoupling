@@ -22,6 +22,6 @@ epi_productivity_pay_quarterly.csv,"Second fetch of all Q2 and Q4 rows, 1948 to 
 epi_net_productivity_blog_1979_2024.csv,"Compared with the chart page series rebased to 1979 (script)",46,0,"Differences up to 1.8 points. Different vintages of the same EPI series, not an error."
 epi_bp406_figureB.csv,"Second fetch of 7 years, three columns",21,0,"Identical."
 census_p60-289_ccpiu_annual.csv,"Printed percent change vs change in the index, by eye; growth 1978 to 1999 vs CPI-U-RS",79,0,"Consistent with one-decimal rounding."
-ons_uk_productivity_ulc_cpi.csv,"Second fetch of output per hour for 6 years with quarters; ULC and CPI scanned for outliers only",6,0,"Identical. ULC and CPI have one fetch only: used for context, not for headline findings."
-ons_L8GG.csv,"Scan of quarterly changes; 2020 Q2 jump is a known government-output price effect",116,0,"One fetch only. Context use."
+ons_uk_productivity_ulc_cpi.csv,"Second fetch: output per hour for 6 years; unit labour costs and CPI for all 29 years, in reverse order",64,0,"Identical."
+ons_L8GG.csv,"Scan of quarterly changes; 2020 Q2 jump is a known government-output price effect",116,0,"One fetch only: a second attempt was refused because the web budget had run out. Annual growth agrees with the direction of UK CPI. Context use."
 oecd_wkp2017_5_peers.csv,"Second fetch of both tables",36,0,"Identical."

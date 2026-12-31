@@ -1,52 +1,74 @@
-# R1 — Productivity and compensation: independent evidence pack
+# R1: Productivity and compensation
 
-**Research run:** R1 only · **State:** research evidence / not a claim ledger · **Reviewed:** 2026-10-24 · **Owner issue:** [#8](https://github.com/BenWassa/great-decoupling/issues/8).
+**Question:** what diverged from what, when, and under which definitions? United States, 1947 to 2025, with limited peer context. Data as of December 31, 2026.
 
-## Question and constraints
+**Status:** full-series evidence pack, ready for independent review. It describes measurements. It does not say why anything happened, who is responsible, or what to do.
 
-What diverged from what, when, and under which operational definitions? This is a **descriptive measurement audit** of U.S. labor productivity, hourly worker compensation, and earnings; it does not explain the causes of an observed difference, make policy recommendations, or join evidence from R2/R3.
+## Answer in brief
 
-Decision [#1](https://github.com/BenWassa/great-decoupling/issues/1) (geography, time coverage, preselected breakpoints) and [#2](https://github.com/BenWassa/great-decoupling/issues/2) (typical worker/middle class) are **pending**. U.S. calculations are exploratory, not an approval of U.S.-only scope; neither 1973 nor a single concept of middle class has been adopted.
+1. **What diverged.** From 1973 to 2025, US nonfarm business output per hour rose 158%. Average pay including benefits rose between 64% and 120%, depending only on the price index. The median hourly wage (from 1979) rose 21% to 39% against 140% for productivity over the same years, using consumer prices. (R1-E001, E003)
+2. **How robust.** For average pay in nonfarm business, a positive gap appears from every start year 1947 to 2010 when the end year is 2025. Its size ranges from 0.2 to 1.1 percentage points a year. (R1-E002)
+3. **When.** The data do not support one clear break year in the gap. 1973 is never the best-supported year for any of the eight gap measures that cover it, and it cannot be ruled out either. What did slow around 1968 to 1973 is pay growth, and with weaker support productivity growth. (R1-E013 to E015)
+4. **Where the answer flips.** Across the whole economy, average pay per employee hour kept close to *net* output per hour from 1973 to 2019 when both are compared using PCE prices for pay: 78% against 82%. (R1-E009)
 
-## Index
+Rates in this pack are average log growth in percentage points (pp) a year unless a cumulative percent is stated.
 
-| File | Purpose |
+## Findings that support a divergence
+
+| ID | Finding | Limit |
+| --- | --- | --- |
+| E001 | 1973 to 2025: productivity +158%; mean compensation +120% (output prices), +93% (PCE), +80% (chained CPI), +64% (BLS consumer deflator). To 2024 with raw CPI-U: +152% and +48% | Mean pay, not typical pay |
+| E003 | 1979 to 2025: median hourly wage +39% (PCE), +30% (chained CPI), +21% (BLS consumer) against productivity +140% | Wages only, no benefits. Research construction by EPI |
+| E004 | The BLS median for full-time workers, a separate official series, gives almost the same gap: 1.50 pp a year against 1.48 for the EPI median (BLS consumer deflator) | Weekly, full-time only |
+| E006 | EPI typical-worker compensation, benefits included, against *net* productivity: gap 0.75 pp a year from 1973, 0.79 from 1979 | Constructed series |
+| E008 | The nonfarm business labor share index fell from 111.6 (2000) to 96.0 (2025) | Proprietors' pay is imputed |
+
+## Findings that cut against a simple decoupling story
+
+| ID | Finding | Limit |
+| --- | --- | --- |
+| E012 | About two thirds of the 1973 to 2025 gap for mean pay under BLS consumer prices is the difference between two price indexes (0.57 of 0.87 pp a year), not a lower share going to labor | From 2000 the price part is under half |
+| E009 | Whole economy, employees only: from 1973, mean compensation per hour grew within 0.04 (to 2019) and 0.06 (to 2022) pp a year of net output per hour, using PCE | Employee hours only. The fall in self-employment raises the employee share |
+| E002 | The end year matters. From 2010 to 2019 the gap for mean pay is about zero under PCE (-0.03) and output prices (-0.06) | Short window |
+| E013 | No statistically supported break in the growth of the gap in any full-sample test that spans 1973 | Test power is low (see uncertainty.md) |
+| E016 | The median-wage gap grew more slowly after 2012, and stopped growing between 2012 and 2019 | The slowdown is not significant with data to 2025 |
+| E011 | In Social Security records the mean-to-median pay ratio peaked at 1.54 in 2012 and was 1.49 in 2025 | Annual pay, so hours matter |
+| E018 | Year to year, pay and productivity growth still move together after 1973: slopes 0.5 to 0.8 | Correlation only. Shared data create some of it |
+| E020 | EPI's own estimate of typical compensation growth for 1979 to 2018 was +11.6% as published in 2021 and is +21.8% in its current table | Consistent with a switch to a chained CPI |
+| E019 | United Kingdom, 1997 to 2025: mean compensation per hour grew faster than output per hour | Different sector and concepts |
+
+## Files
+
+| File | Use |
 | --- | --- |
-| [sources.csv](sources.csv) | Annotated, individually traceable source inventory; primary versus contextual sources, access, limitations, review state |
-| [definitions.md](definitions.md) | Scope, statistical unit, compensation, productivity, deflators and exclusions |
-| [methods.md](methods.md) | Transformations, alignment, validation, benchmark sensitivity and descriptive breakpoint method |
-| [exhibits/observations-q1.csv](exhibits/observations-q1.csv) | Manually checked BLS/FRED quarterly anchor observations (2017=100, Q1 only) |
-| [exhibits/price-checkpoints-q1.csv](exhibits/price-checkpoints-q1.csv) | January–March CPI-U and PCE indexes at verified anchors |
-| [exhibits/sensitivity-q1.csv](exhibits/sensitivity-q1.csv) | Recalculated Q1-to-Q1 growth, including output-price, BLS historical real comp, raw CPI-U and PCE |
-| [exhibits/README.md](exhibits/README.md) | Exhibit provenance, data quality checks, results and interpretation limits |
-| [scripts/r1_analysis.py](scripts/r1_analysis.py) | Stdlib-only offline reproduction and optional online full-series extraction, annual aggregation and break diagnostics |
-| [scripts/test_r1_analysis.py](scripts/test_r1_analysis.py) | Deterministic fixture, missingness and breakpoint tests |
-| [uncertainty.md](uncertainty.md) | Active disagreements, counterevidence, revision risks, rejected comparisons and outstanding reviews |
-| [review-status.md](review-status.md) | Research-plan coverage, completed verification and outstanding gates |
+| [evidence-review.md](evidence-review.md) | Each finding with period, unit, population, deflator, source, sensitivity, status and limit. Contested findings and literature |
+| [evidence-values.csv](evidence-values.csv) | Every quoted number mapped to a processed file, row and column. Checked by a unit test |
+| [definitions.md](definitions.md) | Measures, denominators, deflators, disallowed comparisons |
+| [methods.md](methods.md) | Formulas, break tests, decomposition, reproduction |
+| [source-inventory.md](source-inventory.md) | Major sources: reviewed, unreachable or out of scope |
+| [uncertainty.md](uncertainty.md) | Coverage gaps, uncertainty, rejected measures, open questions |
+| [measurement-change-log.md](measurement-change-log.md) | Vintages, method changes, superseded numbers |
+| [data/raw](data/raw) | 37 extracts, [manifest](data/raw/manifest.csv), [verification log](data/raw/verification.csv) |
+| [data/processed](data/processed) | 13 tables, rebuilt by script only |
+| [exhibits](exhibits) | Three charts. Old Q1 anchor tables are kept in a dated superseded folder |
 
-## Independently checked descriptive observations
+## Reproduce
 
-All figures below are **Q1-to-Q1** and are based on the same five-decimal formulas applied to original BLS indices distributed by FRED; figures are rounded **only for display**. They are *not* annual averages, representative-worker inferences, or breakpoint tests. See exhibits for input values and calculation output.
+```sh
+python3 research/R1/scripts/r1_analysis.py --check
+python3 -m unittest discover -s research/R1/scripts -p 'test_*.py' -v
+```
 
-- **1973 Q1 → 2025 Q1:** Nonfarm-business output/hour increased **151.1%**. BLS real hourly compensation (wages **plus** benefits, historical BLS consumer deflator) increased **62.3%**. Nominal hourly compensation deflated with the **nonfarm-business output price index** increased **120.8%**. Using the **BEA PCE price index** on the same nominal hourly compensation instead gives **91.6%**. These are four different series/price concepts; the percentage-point gaps to output/hour differ materially.
-- **1979 Q1 → 2025 Q1:** Corresponding growth was **134.2%** for productivity, **55.2%** for BLS real compensation, **106.9%** for output-price-deflated compensation, and **78.9%** for PCE-deflated compensation.
-- **2000 Q1 → 2025 Q1:** Productivity **63.1%**, BLS real compensation **24.2%**, output-price-deflated compensation **41.5%**.
-- **2019 Q1 → 2025 Q1:** Productivity **13.5%**, BLS real compensation **5.9%**, output-price-deflated compensation **9.6%**.
+No network and no packages needed. The check takes about 30 seconds and fails if a hash, a row count, a source identity or any committed output differs.
 
-These comparisons are *gross* nonfarm-business labor productivity against **mean** nonfarm-business hourly compensation, not **median** hourly compensation or net productivity. Historical BLS real compensation is **not** reproduced by mechanically dividing nominal compensation by published CPIAUCSL; its CPI-U-RS historical construction makes that an invalid equality test. BLS’s missing-October-2025 CPI notice is documented in [uncertainty.md](uncertainty.md).
+## Against the research plan
 
-### Wage / median countercheck (different units; not a gap estimate)
-
-The official CPS median **usual weekly** real earnings for full-time wage-and-salary workers 16+ are 332 (1979), 334 (2000), 359 (2019), and 374 (2025), in **1982–84 CPI-adjusted dollars**. This is a *weekly median* of a different sample and excludes benefits; it must not be treated as the median hourly compensation of all nonfarm-business workers or subtracted from the productivity index. Original BLS CPS annual series: [LEU0252881600A](https://fred.stlouisfed.org/data/LEU0252881600A).
-
-### Other inspected benchmarks, not converted to claims
-
-BLS [2026 Q2 revised release, Table 2](https://www.bls.gov/news.release/prod2.t02.htm) gives **2025 annual** nonfarm-business indexes: labor productivity 117.8, nominal hourly compensation 144.6, BLS real hourly compensation 109.7, and output price deflator 127.2, all 2017=100. Its 2025 annual growth rates are 2.1%, 4.3%, and 1.6% for productivity, nominal compensation and real compensation. These are a **different aggregation** from the Q1 exhibit.
-
-BLS [total factor productivity](https://www.bls.gov/news.release/prod3.htm) shows 2025 private nonfarm-business total factor productivity growth of 0.8% and labor productivity growth of 2.2%. TFP is not interchangeable with labor productivity and does not answer this R1 pay comparison directly.
-
-## Coverage boundary
-
-**Directly checked:** BLS/FRED historical quarterly series metadata and selected numeric observations (1947–2025), BLS’s published 2025 annual crosscheck, BEA PCE monthly data for selected periods, BLS CPS median usual weekly earnings, benefit coverage, BLS historical deflator methods, several opposing interpretations. **Reproducible, not fully executed here:** online fetch of entire series, full annual start-year grid, statistical changepoint diagnostics; the historical break year remains unestimated. No finding about the statistically preferred breakpoint is asserted.
-
-For the explicit unresolved review gates and evidence status, see [review-status.md](review-status.md).
+| Requirement | State |
+| --- | --- |
+| Definitions of productivity, pay and inflation | Done: definitions.md |
+| Divergence timeline under several definitions | Done: growth_grid.csv, 41 definitions, every start year to 2010 |
+| Benefits, median against mean, deflators, net against gross | Done, with limits stated |
+| 1973 tested without assuming it | Done: 18 series, every trimmed year |
+| Rejected measures and open disagreements | Done: uncertainty.md, evidence-review.md |
+| Peer countries | Partial. UK computed. Canada, France, Germany and Japan only as published by OECD |
+| Independent review | Not yet done |

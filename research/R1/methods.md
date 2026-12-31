@@ -1,66 +1,58 @@
-# R1 methods: reproducibility and statistical boundaries
+# R1 methods
 
-## Data and time resolution
+All steps are in [scripts/r1_analysis.py](scripts/r1_analysis.py). Standard library only.
 
-**Input anchors** are original BLS major-sector indexes distributed by FRED: [OPHNFB](https://fred.stlouisfed.org/data/OPHNFB), [COMPNFB](https://fred.stlouisfed.org/data/COMPNFB), [COMPRNFB](https://fred.stlouisfed.org/data/COMPRNFB), [IPDNBS](https://fred.stlouisfed.org/data/IPDNBS). BLS [2026-09-03 Table 2](https://www.bls.gov/news.release/prod2.t02.htm) crosschecks the latest annual levels. BEA PCEPI and BLS CPIAUCSL are monthly, averaged over three months in a quarter **only when all three months exist**. All BLS quarterly indexes are seasonally adjusted. The frozen extract in `exhibits/` uses **Q1** of each selected year for a clean reproducible, same-season anchor; it must not be described as a full-year comparison.
+## Data handling
 
-Reproducibility modes:
+- **Capture.** The research shell has no route to data sites. Each page was read with a web reader and its values were transcribed to CSV. Hashes therefore protect our extract, not the publisher's file. Every extract has a second check in [verification.csv](data/raw/verification.csv).
+- **Annual values.** Mean of four quarters or twelve months. A year with a missing period is dropped. CPI-U has no 2025 value for that reason. BLS fills October 2025 itself inside its real compensation series.
+- **No splices of ours.** The chained CPI and CPI-U-RS splices were made by Census and BLS.
+- **EPI median.** Published as cumulative real change since 1979. It is multiplied by the chained CPI to recover a nominal index, then deflated by each price index. EPI says it uses an extended chained CPI-U. That it equals the Census splice is our assumption.
 
-```sh
-cd research/R1
-python3 scripts/r1_analysis.py --offline --out exhibits/reproduced
-python3 -m unittest discover -s scripts -p "test_*.py" -v
-# Optional: internet-enabled full history, captures source CSVs, their SHA256 hashes,
-# and writes diagnostics; do not treat a moving data vintage as frozen:
-python3 scripts/r1_analysis.py --full --out exhibits/live
+## Growth grid
+
+For 41 definitions, every start year from 1947 (or the first year available) to 2010, and end years 2019, 2024 and 2025 (2019 and 2022 where BEA hours are used):
+
+- cumulative growth = 100 x (X_end / X_start - 1)
+- annual rate = 100 x ln(X_end / X_start) / years
+- gap = productivity rate - pay rate
+
+Start years overlap, so a count such as "64 of 64 starts" shows stability. It is not 64 independent tests.
+
+## Decomposition
+
+An exact log identity per year (tested to nine decimals):
+
+```
+NFB productivity - real median hourly wage
+  = depreciation                 change in ln(GDP / NDP), nominal, whole economy
+  + labor share net of that      change in ln(productivity x output price / compensation), less depreciation
+  + price wedge                  change in ln(consumer price / output price)
+  + benefits                     change in ln(compensation / wages), whole economy
+  + mean to median and mismatch  change in ln(mean NFB wage / median CPS wage)
 ```
 
-The script uses the Python standard library (no pip/API key). **Offline** runs from frozen original-source checkpoints and reproduces the Q1 exhibit. **Full** explicitly downloads the series CSV files from FRED into `<out>/raw/`, produces file hashes and full-series diagnostics, and requires a working network: it was **not run** in the restricted research environment. Re-run results can differ after BLS benchmark, seasonal, or CPI retroactive revisions. Record retrieval date, SHA hashes, and changed observations when rerunning.
+This has the form of the Bivens and Mishel (2015) and Stansbury and Summers (2017) splits. It is **approximate** in meaning, because three terms borrow economy-wide ratios for the NFB sector and the last one mixes inequality with differences between two data systems: business records against a household survey, all persons against employees, NFB against all sectors, top-coding, and hours reports. For 1991 on, the SSA mean-to-median ratio splits that term into a measured part and an unexplained part.
 
-## Transformations
+## Break tests
 
-Let `P_t` = OPHNFB, `N_t` = COMPNFB, `B_t` = COMPRNFB, `O_t` = IPDNBS, `C_t` = quarterly mean CPIAUCSL, `F_t` = quarterly mean PCEPI.
+**Question 1: did the growth rate of the gap shift?** Annual changes in the log gap, one mean shift, every candidate year after 10% trimming at each end (15% as a check).
 
-Four compensation lenses: `B_t` (BLS historical consumer deflator), `N_t / O_t` (matched output price), `N_t / C_t` (official CPI-U), `N_t / F_t` (PCE). Index scales cancel when comparing ratios of the *same series* across endpoints.
+- Test statistic: largest F over all candidates (sup-F).
+- p-value: 1,999 bootstrap samples under no break, with an AR(1) fitted to the series. A block bootstrap (blocks of five years) is a second version.
+- `p_1973_if_prechosen`: what the p-value would be if 1973 had been fixed in advance. It is shown to make the cost of searching visible.
+- Break-year sets: (a) years whose fit is within a likelihood-ratio cutoff of 7.35 (Hansen 2000), widened for autocorrelation; (b) the middle 95% of refitted dates in a bootstrap. Neither is meaningful when the break itself is not significant.
+- Number of breaks: BIC over 0 to 3 breaks, and a bootstrap test of a second break given the first.
+- Power: how often the test would detect a true shift of 0.5 or 1.0 pp at 1973.
 
-For any series `X`, base `b`, end `e`:
-- Cumulative growth percentage: `100*(X_e/X_b - 1)`.
-- Independently rebased level at time `t`: `100*(X_t/X_b)`.
-- **Gap** in cumulative percentage points: `100*(P_e/P_b - X_e/X_b)`. Percentage-point gap is **not** an estimated value of foregone wages.
-- Annualized log growth: `100*ln(X_e/X_b)/(elapsed years)`; annualized growth difference requires explicit units.
+**Question 2: did the slope of the gap's level change?** One kink in the trend of the log gap, same scan. The gap is very persistent (AR(1) of 0.8 to 0.98 around trend), so p-values are given under two nulls: a trend with AR(1) errors, and a random walk. The random-walk version is the safer one.
 
-**Validate with published BLS real compensation** but do **not** set `COMPRNFB == COMPNFB/CPIAUCSL`: BLS historical real compensation uses R-CPI-U-RS for the older segment. Avoid nominal index-level comparisons between BLS and BEA except through relative-change ratios. Numerators/denominators for product-price and consumer-price adjusted comparisons remain **the same nominal average compensation**.
+A break year *k* means the old regime ends in *k*. Seeds are fixed. The same tests run on productivity and pay separately, to show which side moved.
 
-## Mean–median and benefits
+## Co-movement
 
-- The principal matched-sector calculation measures **average employer cost per hour**, not the median employee's wage.
-- Report BLS CPS median usual **weekly** earnings as a *parallel observation only*. It reflects full-time employment selection, changes in composition, and excludes benefits. No composite ‘median total compensation’ has been calculated by multiplying a CPS median by an ECEC benefits factor: that would be unverified.
-- Cash-only earnings can be computed using CES AHETPI, *but* sector coverage, worker type and frequency differ. Exhibit separate and do not interpret the level difference as solely a benefit effect.
-- The official ECEC June 2026 private-industry split is total $46.89/hour, wages/salaries $32.82 and benefits $14.07; this current cross section is not a longitudinal adjustment.
+Annual growth of real pay on growth of productivity, with Newey-West errors, for one-year and overlapping three-year changes. No controls. Descriptive only. Pay and productivity share the same hours and, in one case, the same deflator, so measurement error alone creates some correlation. Stansbury and Summers control for unemployment. We do not.
 
-## Historical break tests: predeclared, not yet executed on full observations
+## Reproduction
 
-An illustrative descriptive diagnostic works on **annual means of four complete quarterly BLS observations**, not annualized rates or interpolation; use years with complete observations and at least ten years on **both** sides of a break. For each price lens separately and each full historical span allowed by availability:
-
-1. Construct `g_y = ln(P_y) - ln(X_y)`; shifts in index normalization affect only intercept.
-2. Fit ordinary least squares `g_y = a + b*(year-first_year) + error` (no breakpoint).
-3. For every admissible candidate `k`, fit **continuous** broken slope `g_y = a + b*t + d*max(0,year-k) + error`; report RSS, BIC `n*ln(RSS/n)+p*ln(n)` (p=2 baseline; p=3 hinged). Sort by BIC; compare specific 1973, 1979, 1990, 2000, 2008 **if admissible**.
-4. Repeat by 1947/1973/1979/1990/2000 entry dates and with endpoints 2019/2025 where available; report every unavailable test as `NA`, not a zero gap.
-5. Label any minimum-BIC candidate **descriptive fit only**. Serial correlation, multiple testing, data revisions, recession/sector composition effects, and endpoint dependence preclude conventional statistical-significance statements from these fits. A formal structural-break study would require covariance/inference design, model stability checks, and pre-specified sampling decisions.
-
-1973's relevance as a **business-cycle endpoint** is documented by BLS, but this does not make it the econometrically best breakpoint for the pay/productivity gap. Neither decision #1 nor #2 is overridden.
-
-## Source vetting and provenance
-
-Inventory rows use project #7-compatible fields: source ID, title, primary status, original publisher URL/DOI, access date, coverage, unit, price, extraction, licensing, evidence state, methodological caveats and measurement-change log. Other streams and shared templates are **untouched**. Quoted older academic studies are used only to log *contested measurements*, not as substitute observations. OECD comparison is on hold until owner decision #1.
-
-## Validation gates
-
-- Positive levels and nonzero denominators; no silent infinite/missing results.
-- Exact first-of-quarter dates for quarterly series and three **distinct** monthly observations per complete quarter.
-- Never mix Q1 endpoints with annual-average claims.
-- Historical published COMPRNFB and raw CPI calculation are *separate*.
-- Frozen checkpoints and generated CSV checked against source tables; full series and changepoint choice remain open.
-- Changes in base-year normalization do not change growth calculations.
-
-See [uncertainty.md](uncertainty.md) for methodological disagreements and rejection reasons.
+`--build` writes the outputs. `--check` rebuilds in memory and compares. `--offline --out DIR` does the same and writes a copy (used by the repository workflow). `--rehash` is only for a logged capture fix.

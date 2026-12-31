@@ -1,29 +1,52 @@
-# R1 definitions and comparability matrix
+# R1 definitions
 
-Status: provisional research alternatives, **not** approval of decision #1 or #2. Dates/coverage refer to published source ranges observed on **2026-10-24**, and can change on revision.
+Follows `data/methodology.md`. "Typical worker" always means the median of a stated distribution, or EPI's production and nonsupervisory construction where named. BLS hourly compensation is a mean.
 
-| Item | Unit and population | Calculation/price concept | Coverage / use | Disallowed substitution |
+## Productivity
+
+| ID | Measure | Numerator / denominator | Coverage | Note |
 | --- | --- | --- | --- | --- |
-| Labor productivity **OPHNFB** | Index of **real value-added output / hours of all persons**, U.S. nonfarm business (2017=100); not entire GDP | BLS major-sector output/hour; “gross” output concept versus net depreciation-adjusted productivity | Quarterly seasonally adjusted 1947 Q1–2026 Q2 at retrieval; R1 anchor benchmark | Not economy-wide average hourly output; not TFP; not an individual worker’s marginal product |
-| Nominal hourly compensation **COMPNFB** | Aggregate **wages + supplements/benefits + imputed self-employment labor income**, divided by all-person nonfarm-business hours; weighted *mean* (2017=100) | Current-dollar numerator divided by hours; index | Quarterly SA from 1947 Q1; real deflators applied **after** ratio | Not take-home pay, taxable wages, median wage, or the average of individuals’ pay |
-| Real hourly compensation **COMPRNFB** | Same mean nonfarm-business compensation coverage | BLS consumer-price-adjusted historical index (2017=100); BLS uses CPI-U-RS for earlier periods, recent CPI-U | Quarterly SA from 1947 Q1; **consumer purchasing-power lens** | Not necessarily COMP/CPIAUCSL ratio; not cash wages only |
-| Real **product wage** | Same mean compensation | COMPNFB / **IPDNBS**, nonfarm-business value-added output-price index; rebase for trends | Quarterly from 1947; **producer-price lens** matched sector | Not consumer purchasing power; normalization of the price index required for levels |
-| PCE-adjusted compensation | Same mean compensation | COMPNFB / **PCEPI** (BEA, chain-type PCE; household-consumption price basket); monthly index averaged over exact quarter | Monthly PCE starts **1959**, overlapping 1960–2025 for quarter averages | Not CPI-U-RS; do not splice pre-1959 with another PCE measure |
-| CPI-U-adjusted compensation | Same mean compensation | COMPNFB / **CPIAUCSL**, monthly official seasonally adjusted CPI-U averaged within quarter | Monthly begins 1947; source has **missing Oct 2025** | Not same as published BLS COMPRNFB before present; missing data remain missing |
-| R-CPI-U-RS | Research retroactive CPI-U time series | BLS applies most later improvements retroactively; separate versioned XLSX, source notices | Published from 1977/1978 to recent years; retrieval/version-sensitive | No interpolation to 1947; no assumption of error-free backcasting |
-| Median usual **weekly** real earnings **LEU0252881600A** | CPS **full-time wage-and-salary workers, aged 16+**, median earnings per week; **1982–84 CPI-adjusted dollars**, not SA | Annual observation, 1979–2025 | Independent **typical full-time employee** proxy, not matched-hours hourly compensation | Cannot be relabelled “median hourly compensation”; excludes benefits, part time, most self-employment |
-| Average hourly cash earnings **AHETPI** | CES **production and nonsupervisory employees** on private payrolls; mean hourly cash earnings | Nominal dollars/hour, SA monthly (starts 1964); deflate explicitly; annual mean monthly levels | Worker-coverage/wages-only sensitivity | Not median, all-worker mean, or benefits-inclusive |
-| Average hourly earnings **CES0500000003** | CES **all employees** on private payrolls | Nominal cash/hour, SA monthly from 2006 | Modern wider-employee scope only | Cannot backcast to 1973 or equate to compensation |
-| Employee benefits **ECEC** | Cross-sectional **employer cost / hour worked**, private or civilian workforce selected explicitly | Wages vs benefits vs total; current USD per hour, survey-dependent | June 2026 verified; **not** a coherent 1947–2025 time series | Not a historical benefits multiplier for CPS/CES wages |
-| Employment Cost Index (ECI) | Fixed-employment-mix compensation cost index, employed civilians/private sector | Wages and benefits subseries; different weighting from changing-average-pay series | Post-1980 historical coverage depends on component | Not mean/median changes; not sectoral output deflator |
-| Total factor productivity (TFP) | BLS private nonfarm-business **real output / weighted combined inputs of labor and capital** | TFP annual growth | 1987–2025 selected release | Not output/hour of labor or a pay comparator without conversion |
-| **Net** productivity | Gross value added less depreciation / labor hours | NIPA consumption of fixed capital deduction (sector harmonization required) | **Not constructed** in this run | Not OPHNFB; don't label gross series “net” |
-| OECD labour compensation per hour | Total employee compensation divided by employee hours, national-accounts definitions | Comparable OECD price index required, possibly producer-deflated | Contingent on decision #1 | Not identical to BLS all-person U.S. nonfarm-business measures |
+| R1-D001 | Nonfarm business (NFB) output per hour (`nfb_gross`) | Real value added / hours of all persons, including self-employed | 1947 to 2025 | Gross of depreciation. Excludes farms, government, nonprofits and households |
+| R1-D002 | Business output per hour (`business_gross`) | As above, plus farms. Computed as compensation / unit labor cost | 1947 to 2025 | Used so that all parts share one vintage |
+| R1-D003 | Net productivity, total economy (`total_econ_net_epi`) | Net domestic product / hours of all persons | 1948 to 2025 | EPI construction from BLS and BEA data. Not an official series |
+| R1-D004 | GDP and NDP per employee hour | BEA real GDP or NDP / BEA hours of full-time and part-time employees | 1948 to 2022 | Own ratio. Output includes the self-employed, hours do not. Hours series ends in 2022 |
+| R1-D005 | Total factor productivity | Real value added / combined labor and capital input, private NFB | 1948 to 2025 | Not output per hour. Used only in break tests |
 
-**Denominator rules:** The main comparison shares **nonfarm-business hours** for productivity and mean compensation, but one is output per **all-person hour** and the other includes imputed proprietors' labor earnings. CPS median earnings refer to workers/weekly hours, not the matched sector denominator. Employment definitions and composition change.
+## Pay
 
-**Growth vs level:** Since OPHNFB, COMPNFB, COMPRNFB and IPDNBS are index numbers on potentially different units, compare **percentage growth between the same two dates**, or rebase each series to 100 on that date. A difference of **percentage points of cumulative growth** is not dollars/hour or the fraction of GDP not received by workers.
+| ID | Measure | Who and what | Coverage | Not the same as |
+| --- | --- | --- | --- | --- |
+| R1-D006 | Mean hourly compensation, NFB (`mean_comp_nfb`) | All persons. Wages, employer benefits and taxes, imputed proprietor labor income | 1947 to 2025 | Median pay, take-home pay |
+| R1-D007 | Mean hourly wage, NFB, approximate | D006 x economy-wide wage share of compensation (BEA) | 1947 to 2025 | An official NFB wage series |
+| R1-D008 | Production and nonsupervisory wage | Mean, private payroll jobs, about 80% of private employees. Cash wages only | 1964 to 2025 | A median. It excludes higher-paid jobs by definition |
+| R1-D009 | Typical-worker compensation (EPI) | D008 raised by a compensation-to-wage ratio, deflated by EPI | 1948 to 2025 | Observed total compensation of typical workers |
+| R1-D010 | Median hourly wage (EPI, from CPS) | Wage and salary workers, all hours. Wages only | 1979 to 2025 | Median compensation |
+| R1-D011 | Median usual weekly earnings (BLS, CPS) | Full-time wage and salary workers 16+. Wages only | 1979 to 2025 | An hourly rate, or all workers |
+| R1-D012 | Net compensation per worker (SSA) | Everyone with any reported wage in the year. Annual net compensation as SSA defines it | 1991 to 2025, no 2024 median | An hourly rate. Changes in hours move it |
+| R1-D013 | Mean compensation per employee hour, total economy | BEA compensation of employees / BEA employee hours | 1948 to 2022 | D006. No self-employed |
 
-**The “middle class” remains undefined.** A CPS earnings median, a statistical median hourly employee compensation, and a middle-income household category describe different populations and must not be collapsed. Household outcomes belong to R2 and are explicitly out of scope.
+## Price indexes
 
-Primary method references: [BLS MSP calculation](https://www.bls.gov/opub/hom/msp/calculation.htm), [BLS industry-productivity source methods](https://www.bls.gov/opub/hom/opt/data.htm), [BLS CPI retroactive series](https://www.bls.gov/cpi/research-series/r-cpi-u-rs-home.htm), [BLS CPS median series](https://fred.stlouisfed.org/data/LEU0252881600A), [OECD methodology](https://www.oecd.org/en/publications/oecd-compendium-of-productivity-indicators-2024_b96cd88a-en/full-report/component-9.html).
+| ID | Index | What it answers | Coverage and handling |
+| --- | --- | --- | --- |
+| R1-D014 | BLS consumer deflator (`bls_consumer`) | Buying power, as BLS computes it for real compensation | Implied: nominal / real NFB compensation. Matches CPI-U-RS from 1978 within 0.3% |
+| R1-D015 | CPI-U | Buying power, as first published | Overstates inflation before the 1980s method changes relative to current methods. No 2025 annual mean because October 2025 does not exist |
+| R1-D016 | Extended chained CPI (`c_cpi_u_ext`) | Buying power, allowing for substitution | Census splice: C-CPI-U from 2000, CPI-U-RS and CPI-U-X1 before. The splice is Census's, not ours |
+| R1-D017 | PCE price index | Consumption prices including what employers and government pay for households | BEA, annual |
+| R1-D018 | NFB output price (`nfb_output`) | What the labor costs the producer | Same sector as D001 and D006 |
+| R1-D019 | NDP implicit price | Price of net output, total economy | BEA nominal / real NDP |
+
+**Gap** means growth of a productivity measure minus growth of a pay measure between the same two years. **Labor share** is an index of compensation over output value in NFB. By identity it equals the inverse of the output-price gap.
+
+## Disallowed comparisons
+
+| ID | Comparison | Why not |
+| --- | --- | --- |
+| R1-X001 | Nominal pay against real output | Mixes price change into one side only |
+| R1-X002 | Total-economy net productivity (D003) against NFB pay (D006) as proof that pay kept up | Different sectors. NFB output per hour grows faster than the whole economy. Rows are in the grid only to show this |
+| R1-X003 | CPS median x an ECEC benefit share, called median compensation | The benefit share of the median worker is not observed |
+| R1-X004 | Weekly full-time median called an hourly or all-worker figure | Hours and population differ |
+| R1-X005 | SSA annual pay called hourly pay | Hours are unknown |
+| R1-X006 | Output-price pay called buying power | It is a producer measure |
+| R1-X007 | A gap in cumulative percent read as dollars taken from workers | It is a difference of two growth rates |
+| R1-X008 | UK and US gap levels ranked against each other | Whole economy against NFB, different deflators |

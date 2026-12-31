@@ -1,52 +1,51 @@
-# R1 uncertainty, disagreements and rejected comparisons
+# R1 uncertainty, rejected measures and open questions
 
-Evidence statuses: **checked** = original table or agency methods independently opened; **calculated/checkpoint** = deterministic arithmetic from transcribed checkpoints; **not yet established** = requires new full-series extraction or validation. No claim adjudication.
+## Coverage
 
-## Disagreements explicitly retained
-
-| ID | Measurement dispute | Evidence / what follows | Status and unresolved check |
+| ID | Gap | Effect | Handling |
 | --- | --- | --- | --- |
-| U01 | **Median vs mean.** | BLS mean nonfarm-business comp counts wage+benefit cost and imputed proprietor labor; CPS median full-time weekly earnings excludes employer benefit costs and differs by population and hours. | Both verified *as definitions*. Matched sector/median hourly **not computed**; do not claim differences are all wage inequality. |
-| U02 | **CPI-U vs R-CPI-U-RS.** | The BLS historical real-compensation index uses CPI-U-RS in older periods; raw CPIAUCSL deflation is a separate sensitivity. See [BLS methods](https://www.bls.gov/opub/hom/msp/calculation.htm). | Verified. For 1973Q1–2025Q1, raw CPI-U-adjusted nominal compensation growth differs from BLS COMPRNFB; not a transcription error. |
-| U03 | **CPI vs PCE vs output prices.** | Consumer purchase basket CPI/PCE and output price index IPDNBS differ. Output-matched real compensation has much stronger cumulative growth than BLS real compensation under older CPI-RS. | Q1 anchor calculations reproduced; full historical index and alternate PCE annual time paths pending full extraction. |
-| U04 | **Gross vs net output/hour.** | Productivity OPHNFB is gross value-added output/hour; subtracting depreciation requires aligned BEA NIPA components and hours. | **Net series not constructed**. Reject applying an arbitrary depreciation haircut to gross productivity. |
-| U05 | **Sector/personal denominator.** | Nonfarm-business hours of all persons differ from all employed persons and from private CES employees; proprietors' labor compensation estimated. | Sources checked. No sector-to-economy splice; compare only with explicit coverage changes. |
-| U06 | **1973 breakpoint.** | BLS business-cycle charts use 1973 Q4 as cycle end; this is not a structural-break test for the pay-productivity gap. | Open: full-series hinge scans 1973, 1979, 1990, 2000, 2008 vs all admissible candidates, other endpoints, formal inference. |
-| U07 | **Historical price-series revisions.** | BLS says CPI-U-RS methods are approximate and historical adjustments incomplete; website reports an incorrect 2026-03-31 R-CPI-U-RS file corrected after April 1. | Original [CPI notice](https://www.bls.gov/cpi/research-series/r-cpi-u-rs-home.htm) checked. Do not use unversioned saved R-CPI-U-RS downloads blindly. |
-| U08 | **Oct 2025 CPI missing observation.** | Original [BLS special notice](https://www.bls.gov/productivity/notices/2026/productivity-program-treatment-of-missing-october-2025-source-data.htm) explicitly discusses BLS estimation for 2025Q4. Published CPIAUCSL source displays "." for October 2025. | Full-series script excludes incomplete quarter rather than manufacture Oct price. BLS published COMPRNFB 2025Q4 remains a distinct official measure. |
-| U09 | **Revision vintage.** | BLS 2025 preliminary annual OP index 118.1 became 117.8 by Sep 3, 2026; historical tables also revise earlier levels on 2017-base rebenchmarking. | Checked from [March release](https://www.bls.gov/news.release/archives/prod2_03052026.htm) and [September release](https://www.bls.gov/news.release/prod2.t02.htm). No splice across vintages. |
-| U10 | **Benefits not constant across time.** | June 2026 ECEC private compensation is $46.89, split $32.82 salary/wages and $14.07 benefits. | A one-quarter aggregate share cannot be back-applied to 1973 or to the CPS median. |
-| U11 | **Cyclical endpoint bias.** | 1973Q1, 1979Q1, 2000Q1, 2019Q1, 2025Q1 are anchors only; pre- and post-recession, pandemic employment composition vary. | Q1 sensitivities calculated; yearly-mean vs Q4 vs business-cycle endpoints not all run. |
-| U12 | **Cross-national scope.** | OECD producer-deflated compensation/hour uses employee-hour and national-account conventions unlike all-person BLS US nonfarm. | Method read; cross-country numeric exhibits explicitly held pending #1. |
+| R1-U001 | No annual median of any kind before 1979 is in the pack | Nothing here can test whether *median* pay and productivity separated in 1973. Production and nonsupervisory pay is the only stand-in | Stated with every median result. Census Table 12 (from 1960) would help |
+| R1-U002 | No observed median of total compensation exists | Benefits of the median worker are unknown | Not estimated |
+| R1-U003 | BEA employee hours end in 2022 | E009 cannot reach 2025 | Reported to 2019 and 2022 |
+| R1-U004 | October 2025 CPI does not exist | No 2025 CPI-U result | Dropped. BLS real compensation includes BLS's own fill |
+| R1-U005 | October 2025 CPS was not collected | 2025 medians rest on fewer months | 2024 end year also in the grid |
+| R1-U006 | Peers: only the UK computed | No statement about how unusual the US is | Said plainly |
 
-## Counterevidence and incompatible interpretations
+## Statistical uncertainty
 
-1. **Martin Feldstein, 2008** ([NBER 13953](https://www.nber.org/papers/w13953)): emphasized near-matching *average* compensation and productivity growth over **1970–2006** with a common output deflator. Our matched-output-price **mean** measure is the appropriate conceptual sensitivity, not grounds for dismissing the CPI-adjusted *consumption wage* or median-worker question.
-2. **Anna Stansbury and Lawrence Summers, 2017** ([NBER 24165](https://www.nber.org/papers/w24165)): reported strong positive correlations in *growth* of pay and productivity even while discussing divergence in cumulative *levels*. Such linkage and divergence are not mutually exclusive; neither is a causal identification.
-3. **Greenspon, Stansbury and Summers, 2021** ([NBER 29548](https://www.nber.org/papers/w29548)): preserved large price-deflator and country-scope sensitivity; producer/consumer and mean/median comparisons change the outcome. Numbers require independent re-extraction before reuse as original calculations.
-4. **Economic Policy Institute, 2015** ([working paper](https://www.epi.org/publication/understanding-the-historic-divergence-between-productivity-and-a-typical-workers-pay-why-it-matters-and-why-its-real/)): median compensation is a constructed distributional series, with nonfarm adjustment, net-productivity adjustment and deflator methodology. It cannot be treated as official BLS aggregate compensation or primary statistical data. EPI’s causal assertions are **not adopted** here.
+| ID | Issue | Size |
+| --- | --- | --- |
+| R1-U007 | **Low power of the break tests.** A true shift of 1 pp a year at 1973 is found 26% to 65% of the time for seven of eight gap measures. A shift of 0.5 pp is found 7% to 30% of the time | "No break found" must not be reported as "there was no break" |
+| R1-U008 | Trend tests depend on whether the gap wanders or returns to trend | p moves from about 0.03 to 0.06 to 0.29 (E017) |
+| R1-U009 | Trimming and end year | Best years do not change much. Median-gap significance does (E016) |
+| R1-U010 | 18 series tested several ways | No correction for multiple testing. One or two results near 5% are expected by chance |
+| R1-U011 | CPS sampling error is not published with the annual series used | Unknown here. A change of a few dollars in one year is noise |
+| R1-U012 | Rounding of the EPI median to 0.1% and the chained CPI to 0.1 | Under 0.01 pp a year over 40 years |
+| R1-U013 | 2020 to 2022 job mix | Mean and median wages jumped in 2020 because low-paid jobs disappeared. Results are given to 2019 as well |
 
-## Rejected or withheld as direct evidence
+## Measurement disputes that stay open
 
-- **Reject:** Comparing nominal compensation index growth to real output per hour (different inflation treatment).
-- **Reject:** Calling COMPRNFB the median wage or CPS weekly median an all-worker hourly benefit-inclusive measure.
-- **Reject:** Estimating a historical median compensation series using a uniform ECEC benefit fraction.
-- **Reject:** Using TFP in place of labor productivity as an identical output-hour comparator.
-- **Reject:** Describing output-price real compensation as *consumer purchasing power*.
-- **Reject:** Using **1973** as a prespecified statistically proven changepoint, or claiming a breakpoint without full observations/model validation.
-- **Reject:** Interpolating raw missing October 2025 CPI data without publishing an imputation rule, uncertainty, and vintage.
-- **Withhold:** Full net/gross sensitivity until BEA depreciation treatment harmonized.
-- **Withhold:** OECD cross-country numerical estimates until owner scope decision #1.
-- **Withhold:** Long-run official median **hourly total compensation** until a defensible constructed distributional microdata method is reviewed.
+- **Deflators.** CPI-U, CPI-U-RS, chained CPI and PCE give 1973 gaps from 0.56 to 1.05 pp a year. The chained series is a Census splice.
+- **Price of output.** Quality adjustment of computers and software lowers output prices and widens the price wedge. Whether that is a pay issue is contested.
+- **Self-employed.** NFB pay imputes their labor income. The employee-only measure (E009) leaves it out. The two give different answers.
+- **Net or gross.** Depreciation rose from 12.5% of GDP (1973) to 16.4% (2025). Its share of the gap is small in our identity (0.06 pp a year). Papers that deflate net output by its own price find a larger role.
+- **Mean-to-median mismatch.** In 1991 to 2025, 0.31 of the 0.52 pp a year is not explained by the SSA ratio. Business and household data differ on who and what is counted.
 
-## Measurement change log / subsequent work
+## Rejected or limited measures
 
-| Recorded | Series | Change / issue | Action |
-| --- | --- | --- | --- |
-| 2026-10-24 | BLS historical prices | R-CPI-U-RS vs CPI-U and 2026 source corrections | Keep both separate; archive vintage before extending |
-| 2026-10-24 | BLS 2025 annual | March preliminary vs September revised indexes differ | Use Sep vintage for crosscheck; no mixing |
-| 2026-10-24 | Raw CPI Oct 2025 | No value in CPIAUCSL; BLS modeled estimate | Missing in raw path; exclude affected quarter |
-| 2026-10-24 | FRED BLS underlying data | OPHNFB metadata update differs from Sep COMPNFB/COMPRNFB | Cite original series update dates; record downloads and hashes in full run |
-| 2026-10-24 | Concepts | Net productivity, median total hourly comp not built | Document unresolved; no surrogate claim |
+| Measure | Decision | Reason |
+| --- | --- | --- |
+| Net total-economy productivity against NFB pay | Not usable (E022) | Two sectors |
+| CPS median x benefit share as median compensation | Rejected | Unobserved |
+| TFP against pay | Rejected as a gap | Not output per hour. Kept in break tests |
+| ECEC as a long series | Rejected | Two industry bases and missing years |
+| BLS ILC real GDP per hour for peers | Rejected | Discontinued in 2012, and no pay series to match |
+| Q1-to-Q1 growth from the first draft | Superseded | See the change log |
+| Real NDP minus or divided across chained dollars | Avoided | Chained dollars do not add up. The nominal ratio is used |
 
-**Review standard:** distinct published methods are not errors; disagreements stay unresolved until measurement harmonization or supporting microdata review.
+## Open questions
+
+1. Would a median from 1960 (Census Table 12) show a break near 1973? This is the single most useful missing file.
+2. How much of the mean-to-median term survives when both come from the CPS?
+3. Does Canada, with a sector definition close to BLS, show the same pattern?
+4. Did EPI change its deflator for typical compensation, and when? Its page does not say (E020).

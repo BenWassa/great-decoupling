@@ -726,6 +726,7 @@ LIT = [  # source, claim label, series, start, end, published value, unit
     ("Sherk 2013", "Mean comp, PCE", ("mean_comp_nfb", "pce"), 1973, 2012, 56, "pct_total"),
     ("Sherk 2013", "Mean comp, CPI", ("mean_comp_nfb", "bls_consumer"), 1973, 2012, 30, "pct_total"),
     ("Sherk 2013", "Prod/nonsup wage, CPI", ("prod_nonsup_wage", "cpi_u"), 1973, 2012, -7, "pct_total"),
+    ("CRS R48468 (2025)", "Median hourly wage (ages 25-64), CPI-U", ("median_hourly_wage_epi", "cpi_u"), 2014, 2024, 12.4, "pct_total"),
     ("Bivens and Mishel 2015", "Net productivity", ("prod", "total_econ_net_epi"), 1973, 2014, 72.2, "pct_total"),
     ("Mishel and Bivens 2021", "Net productivity", ("prod", "total_econ_net_epi"), 1948, 1979, 108.1, "pct_total"),
     ("Mishel and Bivens 2021", "Typical compensation", ("typical_comp_epi", "as_published"), 1948, 1979, 93.2, "pct_total"),
@@ -920,10 +921,10 @@ def charts(d, grid, profiles, breaks):
                    note="Mean pay including benefits, not typical pay. Sources R1-S001 to S004, S015.")
     pick = lambda p, w, k: {r["start"]: r["gap_log_pp_pa"] for r in grid
                             if (r["productivity"], r["pay"], r["deflator"], r["end"]) == (p, w, k, 2025)}
-    c2 = [("Mean comp., BLS consumer|vs gross NFB productivity", pick("nfb_gross", "mean_comp_nfb", "bls_consumer")),
+    c2 = [("Production/nonsup. comp. (EPI)|vs net productivity", pick("total_econ_net_epi", "typical_comp_epi", "as_published")),
           ("Mean comp., output prices|vs gross NFB productivity", pick("nfb_gross", "mean_comp_nfb", "nfb_output")),
           ("Mean comp., PCE|vs gross NFB productivity", pick("nfb_gross", "mean_comp_nfb", "pce")),
-          ("Production/nonsup. comp. (EPI)|vs net productivity", pick("total_econ_net_epi", "typical_comp_epi", "as_published"))]
+          ("Mean comp., BLS consumer|vs gross NFB productivity", pick("nfb_gross", "mean_comp_nfb", "bls_consumer"))]
     b = line_chart("The gap depends on the definition and the start year",
                    "Productivity growth minus pay growth, log points x 100 per year, from each start year to 2025",
                    c2, (0, 0.5, 1.0, 1.5), lambda v: "%.1f" % v,
