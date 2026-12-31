@@ -1,0 +1,52 @@
+item,estimate,margin_90,unit,note
+"real median household income, 1984 to 2024",23310,1143.1553,2024 USD,significant at 90%
+"real median household income, 1973 to 1993",550,619.3908,2024 USD,not significant at 90%
+"real median household income, 1999 to 2014",-2920,997.351,2024 USD,significant at 90%
+"real median household income, 2007 to 2016",2370,975.3364,2024 USD,significant at 90%
+"real median household income, 2019 to 2024",470,1517.7997,2024 USD,not significant at 90%
+"2013 questionnaire change (new minus old, same year)",2150,1524.0948,2024 USD,significant at 90%
+"2017 processing change (new minus old, same year)",-290,958.3199,2024 USD,not significant at 90%
+2013 questionnaire change as a share of the 1984 to 2024 gain,9.2235,6.5384,percent,gain taken as fixed; the 2013 jump need not have stayed the same size later
+NHES center fee 2001,4.42,0.2237,constant 2016-17 USD,1.645 x published SE
+NHES center fee 2016,7.6,0.4886,constant 2016-17 USD,1.645 x published SE
+NHES center fee 2019,8.22,0.4293,current 2019 USD,1.645 x published SE
+NHES center fee 2023,21.32,0.8455,current 2023 USD,1.645 x published SE
+SIPP weekly payment 1984-12 to 1985-03,40.3,1.8095,"USD per week, nominal",1.645 x published SE
+SIPP weekly payment 1986-09 to 1986-11,44.3,2.303,"USD per week, nominal",1.645 x published SE
+SIPP weekly payment 1987-09 to 1987-11,48.5,2.961,"USD per week, nominal",1.645 x published SE
+SIPP weekly payment 1988-09 to 1988-12,54,1.974,"USD per week, nominal",1.645 x published SE
+SIPP weekly payment 1990-09 to 1990-12,59.7,2.1385,"USD per week, nominal",1.645 x published SE
+SIPP weekly payment 1991-09 to 1991-12,63.3,3.948,"USD per week, nominal",1.645 x published SE
+MEPS-IC worker family contribution 1996,1275,39.3155,USD per year,1.645 x published SE
+MEPS-IC worker family contribution 1997,1305,37.1934,USD per year,1.645 x published SE
+MEPS-IC worker family contribution 1998,1382,31.7485,USD per year,1.645 x published SE
+MEPS-IC worker family contribution 1999,1438.44,51.5378,USD per year,1.645 x published SE
+MEPS-IC worker family contribution 2000,1613.98,26.9945,USD per year,1.645 x published SE
+MEPS-IC worker family contribution 2001,1740.66,30.3338,USD per year,1.645 x published SE
+MEPS-IC worker family contribution 2002,1987,49.35,USD per year,1.645 x published SE
+MEPS-IC worker family contribution 2003,2283,58.6114,USD per year,1.645 x published SE
+MEPS-IC worker family contribution 2004,2438,64.5992,USD per year,1.645 x published SE
+MEPS-IC worker family contribution 2005,2585,61.7862,USD per year,1.645 x published SE
+MEPS-IC worker family contribution 2006,2890,55.8148,USD per year,1.645 x published SE
+bachelor's cumulative debt 1999-2000,17480,335.58,"USD, current, borrowers only",1.645 x published SE
+bachelor's cumulative debt 2011-12,29380,750.12,"USD, current, borrowers only",1.645 x published SE
+bachelor's cumulative debt 2015-16,29910,661.29,"USD, current, borrowers only",1.645 x published SE
+bachelor's cumulative debt 2019-20,30500,975.485,"USD, current, borrowers only",1.645 x published SE
+"CE share change, all consumer units, housing",3.5587,0.8825,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change, all consumer units, food",-2.0232,0.5021,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change, all consumer units, healthcare",3.1258,0.2943,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change, all consumer units, transportation",-2.6278,0.9643,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change, all consumer units, def_A_narrow",8.066,0.8734,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change, all consumer units, def_B_broad",8.5406,0.9929,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change, middle income quintile, housing",5.6086,1.0625,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change, middle income quintile, food",-2.1115,1.0081,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change, middle income quintile, healthcare",3.1605,0.7265,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change, middle income quintile, transportation",-2.2059,1.552,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change, middle income quintile, def_A_narrow",9.453,1.1866,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change, middle income quintile, def_B_broad",8.7085,1.531,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change 2012 to 2022, middle income quintile, food",0.3271,0.8114,percentage points,from published BLS standard errors; 0.81 if the parts move together
+"CE share change 2012 to 2022, middle income quintile, housing",0.4754,1.3614,percentage points,from published BLS standard errors; 1.36 if the parts move together
+"CE share change 2012 to 2022, middle income quintile, clothing",-0.2784,0.4329,percentage points,from published BLS standard errors; 0.43 if the parts move together
+"CE share change 2012 to 2022, middle income quintile, transport",-1.6727,1.4235,percentage points,from published BLS standard errors; 1.42 if the parts move together
+"CE share change 2012 to 2022, middle income quintile, healthcare",1.7859,0.9102,percentage points,from published BLS standard errors; 0.91 if the parts move together
+"CE share change 2012 to 2022, middle income quintile, A narrow",1.3803,1.4907,percentage points,from published BLS standard errors; 1.85 if the parts move together
