@@ -86,6 +86,8 @@ class Statistics(unittest.TestCase):
 
     def test_p_value(self):
         self.assertAlmostEqual(R.p_two_sided(1.959964), 0.05, places=5)
+        self.assertAlmostEqual(R.p_two_sided_t(2.063899, 24), 0.05, places=5)     # printed t table, 24 degrees
+        self.assertAlmostEqual(R.p_two_sided_t(1.959964, 10 ** 6), 0.05, places=4)
 
     def test_correlation(self):
         self.assertAlmostEqual(R.corr([1, 2, 3], [2, 4, 6]), 1.0)
@@ -135,6 +137,66 @@ class Golden(unittest.TestCase):
                                 (2019, "wid_top1_posttax", 15.11)):
             self.assertAlmostEqual(golden("income_concentration.csv", {"year": str(year)}, col), want,
                                    places=2, msg=f"{year} {col}")
+
+    def test_pinned_ceo_years_quoted_in_the_text(self):
+        """Every other CEO year quoted in E014, E015 and R3-C003, and a total for each series, so that a changed
+        digit in a year nobody quotes also fails."""
+        for year, col, want in ((1973, "epi_realized", 23.0), (1978, "epi_realized", 30.7), (2005, "epi_realized", 319.5),
+                                (2005, "epi_granted", 244.3), (2015, "epi_realized", 319.8), (2023, "epi_realized", 265.9),
+                                (2024, "epi_realized", 290.2), (1965, "epi_ceo_to_top01_wage", 2.35),
+                                (2000, "epi_ceo_to_top01_wage", 9.09), (2023, "epi_ceo_to_top01_wage", 7.46),
+                                (1936, "frydman_saks_top3", 54.03), (1971, "frydman_saks_top3", 22.97),
+                                (2000, "frydman_saks_top3", 119.03), (2005, "frydman_saks_top3", 109.22)):
+            self.assertAlmostEqual(golden("ceo_pay_ratios.csv", {"year": str(year)}, col), want, places=2, msg=f"{year} {col}")
+        with (R.OUT / "ceo_pay_ratios.csv").open(encoding="utf-8", newline="") as h:
+            data = list(csv.DictReader(h))
+        for col, n, total in (("epi_realized", 61, 9935.2), ("epi_granted", 61, 8269.7),
+                              ("epi_ceo_to_top01_wage", 59, 307.40), ("frydman_saks_top3", 70, 3233.16)):
+            v = [float(x[col]) for x in data if x[col]]
+            self.assertEqual(len(v), n, col)
+            self.assertAlmostEqual(sum(v), total, places=1, msg=col)
+
+    def test_pinned_jilpt_labor_shares(self):
+        """The 2005, 2019 and 2021 levels behind E024, the six changes it prints, and a total for the whole table."""
+        raw = {(x["measure"], x["country"], x["year"]): float(x["value"])
+               for x in R.rows("jilpt_labour_share") if x["edition"] == "2026"}
+        want = {"comp_gni": {"USA": (53.7, 52.7, 52.6), "CAN": (49.8, 51.4, 50.5), "FRA": (50.1, 49.6, 49.7),
+                             "DEU": (49.8, 51.8, 51.6), "GBR": (48.9, 48.5, 49.8), "JPN": (47.6, 48.0, 47.9)},
+                "comp_ni_factor_cost": {"USA": (68.6, 68.1, 66.8), "CAN": (67.2, 71.3, 67.8), "FRA": (70.2, 72.4, 71.9),
+                                        "DEU": (67.3, 70.9, 70.4), "GBR": (64.0, 66.2, 66.0), "JPN": (67.7, 70.3, 71.8)}}
+        for m, by in want.items():
+            for c, levels in by.items():
+                self.assertEqual(tuple(raw[m, c, y] for y in ("2005", "2019", "2021")), levels, f"{m} {c}")
+                key = {"measure": m + " (employees only)", "country": c, "start": "2005", "end": "2021"}
+                self.assertAlmostEqual(golden("peer_labor_share_sources.csv", key, "change_pp"), levels[2] - levels[0], places=1)
+        self.assertAlmostEqual(sum(float(x["value"]) for x in R.rows("jilpt_labour_share")), 11774.2, places=1)
+
+    def test_closing_statements_on_labor_shares(self):
+        """The sentences on 1948-2000, on starts in 1970 and 1980, and on postwar lows."""
+        with (R.OUT / "labor_share_annual.csv").open(encoding="utf-8", newline="") as h:
+            s = {int(x["year"]): x for x in csv.DictReader(h)}
+        d = lambda k, a, b: float(s[b][k]) - float(s[a][k])
+        group = ("comp_gdi", "comp_ndi", "comp_ni", "ruleA_ndi", "ruleB_ndi", "ruleA_ndi_xh", "corp_gva", "corp_nva",
+                 "nfc_gva", "nfc_nva")
+        rise = [d(k, 1948, 2000) for k in group]
+        self.assertEqual((round(min(rise), 1), round(max(rise), 1)), (1.8, 7.5))
+        for a in (1970, 1980):
+            falls = [k for k in group if d(k, a, 2000) < 0]
+            self.assertEqual(len(falls), 7, falls)
+            self.assertGreater(min(d(k, a, 2000) for k in falls), -2)
+        self.assertTrue(all(d("corp_nva", a, 2000) > 0 for a in range(1947, 1991)))
+        self.assertEqual([a for a in range(1947, 2016) if d("comp_ndi", a, 2025) > 0], [1947, 1948, 1949, 1950, 1951])
+        full = [k for k in s[2025] if k != "year" and s[2025][k]]
+        low = {k for k in full if min((float(s[y][k]), y) for y in range(1947, 2026))[1] == 2025}
+        self.assertEqual((len(full), len(low)), (16, 13))
+
+    def test_stricter_test_reaches_five_percent_for_one_or_two(self):
+        with (R.OUT / "labor_share_trend_tests.csv").open(encoding="utf-8", newline="") as h:
+            rs = [x for x in csv.DictReader(h) if (x["start"], x["end"]) == ("2000", "2025")]
+        self.assertEqual(len(rs), 16)
+        hit = lambda c: {x["definition"] for x in rs if float(x[c]) < 0.05}
+        self.assertEqual(hit("p_mean_change"), {"bls_nfb_all", "corp_gva"})
+        self.assertEqual(hit("p_mean_change_small_sample"), {"bls_nfb_all"})
 
     def test_investment_gross_against_net(self):
         early, late = {"from": "1960", "to": "1981"}, {"from": "1983", "to": "2025"}

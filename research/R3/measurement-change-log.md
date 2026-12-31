@@ -31,5 +31,6 @@
 | R3-M107 | 2026-12-31 | Statements that decisions #1 and #2 were open, and that no data could be retrieved, removed |
 | R3-M108 | 2026-12-31 | **Finding changed after review.** E018 said investment did not fall. It used gross figures only. Net series added. The answer now depends on the measure |
 | R3-M109 | 2026-12-31 | **Finding narrowed after review.** E024 said the labor share fell clearly after 2000 only in the US. That held for one source and one start year. All start years since 1980 and two more sources added |
+| R3-M110 | 2026-12-31 | **Statements corrected after the second review.** The closing section said no corporate, net or employee share fell before 2000. That holds from 1948, not from 1970 or 1980. Start years added wherever a change is quoted. A small-sample p-value added to `labor_share_trend_tests.csv`. No raw value changed |
 
 No series was joined, bridged, interpolated or rebased. Real minimum wages use 2025 = 1 for both price indexes.

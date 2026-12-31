@@ -11,28 +11,28 @@ United States unless stated. Data vintage: December 2026. Every number comes fro
 | ID | Finding | Status | Fits a simple decoupling story? |
 | --- | --- | --- | --- |
 | E001 | The labor share fell after 2000 under every definition | Verified | Supports |
-| E002 | Whether it fell before 2000 depends on the definition | Verified | Cuts against |
+| E002 | Whether it fell before 2000 depends on the definition and the start year | Verified | Cuts against |
 | E003 | Self-employment rules change the early trend, not the later fall | Verified | Mixed |
-| E004 | Depreciation takes a larger slice, so net shares fell less than gross | Verified | Cuts against |
+| E004 | Depreciation takes a larger slice, so since 1948 net shares fell less than gross. Since 2000 the two fell about equally | Verified | Cuts against |
 | E005 | 1973 is not the best break year in any series | Verified | Cuts against |
 | E006 | Since 2000 the parts that grew were profits, dividends, rent and depreciation; interest shrank | Verified | Mixed |
 | E007 | The latest BLS revision lowered recent labor share readings | Verified | Supports |
 | E008 | Top 1% pretax share rose from 1979 in every source; the size is disputed | Verified, contested | Supports |
-| E009 | After tax, the rise is 6.5 points or 1.9 points | Verified, contested | Mixed |
-| E010 | CBO's top 1% share was higher in 2000 and 2007 than in 2019 | Verified | Cuts against |
+| E009 | After tax, the rise from 1979 to 2019 is 6.5 points or 1.9 points | Verified, contested | Mixed |
+| E010 | CBO's top 1% pretax share was higher in 2000 and 2007 than in 2019 | Verified | Cuts against |
 | E011 | Census inequality rose within each unbroken stretch, slower over time | Verified | Mixed |
 | E012 | Top 1% wealth share: up 6 points since 1989, most of it before 1998 | Verified | Mixed |
 | E013 | One revision cut the latest top 1% wealth share by 3.4 points | Verified | Cuts against |
-| E014 | CEO pay ratio: far above 1965 or 1989, below 2000 | Verified, contested | Mixed |
+| E014 | CEO pay ratio in 2025: far above 1965 or 1989, below 2000 | Verified, contested | Mixed |
 | E015 | CEO pay ratio level ranges from 219 to 325 by source | Needs verification | Mixed |
 | E016 | Net payouts to shareholders rose from about 34% to 89% of profits | Verified | Supports |
 | E017 | Gross buybacks overstate cash leaving firms, net understates turnover | Verified, 1997-2016 | Mixed |
-| E018 | Business investment before depreciation held or rose against GDP; after depreciation it fell | Verified | Depends on the measure |
+| E018 | From 1960-1981 to 1983-2025 business investment before depreciation held or rose against GDP; after depreciation it fell | Verified | Depends on the measure |
 | E019 | Union membership fell by more than half | Verified | Supports |
 | E020 | Large strikes became rare, with a small recent pickup | Verified | Supports |
 | E021 | The federal minimum wage is worth about half its 1968 value, or two thirds | Verified | Mixed |
 | E022 | Top statutory rates fell far more than the rate the top 1% paid | Verified | Cuts against |
-| E023 | Unions and labor share do not move together reliably | Verified | Cuts against |
+| E023 | Union and labor share levels do not move together reliably; yearly changes do, weakly | Verified | Cuts against |
 | E024 | Labor shares also fell in other rich countries; whether the US fell most depends on start year and source | Verified, context | Depends on the measure |
 
 ## Labor share
@@ -62,17 +62,32 @@ Columns in the tables below are percent of the stated denominator, annual. No de
 - **Population:** as named. BLS covers nonfarm business only; BEA rows cover the domestic economy or the corporate sector.
 - **Source and rows:** BLS-LAB, BEA-NIPA, PWT-11. `labor_share_annual.csv`, `labor_share_changes.csv`.
 - **Sensitivity, start year:** every start year from 1947 to 1999 gives a lower 2025 value for 14 of those 16 definitions. The exceptions are employees over net domestic income and over national income: a start in 1947-1951 gives a rise. For the start years 2000 to 2015 all 16 end lower.
-- **Sensitivity, test:** the 2000-2025 trend is below zero at the 1% level for all definitions with errors that allow for serial correlation. A stricter test, the average yearly change, reaches the 5% level only for BLS (p = 0.03) and corporate gross (p = 0.05). The others lie between 0.07 and 0.31. With 26 years and strong swings, a random-walk reading is not ruled out for most series.
-- **Sensitivity, end year:** the share rose from 2014 to 2020 and then dropped. Ending in 2019 gives a fall of 2.6 to 6.9 points.
+- **Sensitivity, test:** the 2000-2025 trend is below zero at the 1% level for all 16 definitions with errors that allow for serial correlation. A stricter test, the average yearly change, reaches the 5% level for one or two of the 16. BLS: p = 0.030, or 0.040 with small-sample (t) tables. Corporate gross: p = 0.048, or 0.059. The others lie between 0.07 and 0.32 either way. With 26 years and strong swings, a random-walk reading is not ruled out for most series.
+- **Sensitivity, end year:** all 16 rose from 2014 to 2020 (by 2.0 to 5.3 points) and then dropped. Ending in 2019 gives a fall of 2.6 to 6.9 points.
 - **Status:** verified. **Limit:** says nothing about who received the rest, or about the median worker.
 
-### R3-E002. Before 2000, the answer depends on the definition
+### R3-E002. Before 2000, the answer depends on the definition and the start year
 
 - **Statement:** from 1948 to 2000 the share fell by 1.6 points in the BLS all-worker series and rose by 7.5 in the nonfinancial corporate net series. In 13 of 16 definitions the 2000 value is above the 1948 value or within 1 point of it. The exceptions are BLS, wages only and the upper bound.
 - **Start years:** of 44 start years from 1947 to 1990, the number with a significant downward trend to 2000 is 25 (BLS), 36 (wages only), 23 to 27 (gross shares with self-employed rules A, B, C), 8 (employees / gross income), and 0 to 9 for net and corporate definitions. Nonfinancial corporate net has 0 falling and 21 rising. (`labor_share_start_year_summary.csv`)
 - **Stricter test:** no definition has a significant average yearly fall from 1948 to 2000. The lowest p-value for a fall is 0.50.
-- **Where the pre-2000 fall appears:** wages without benefits, and all-worker gross measures. It is not in corporate, net or employee compensation measures over the long span.
-- **Shorter window:** 1970 is a peak for several series. Starting there gives falls of 0.1 to 2.0 points for gross measures, and 4.9 for wages only.
+- **Where the pre-2000 fall appears, from 1948:** wages without benefits, and all-worker gross measures. From 1948 the employee, corporate and net measures all rose.
+- **Other start years:** 1970 and 1980 are high points for several series.
+
+| Change to 2000, points | From 1948 | From 1970 | From 1979 | From 1980 | Start years that fall, of 44 |
+| --- | --- | --- | --- | --- | --- |
+| BLS nonfarm business, all workers | -1.6 | -1.3 | +0.4 | -0.3 | 21 |
+| Wages only / gross income | -2.6 | -4.9 | -1.8 | -2.1 | 40 |
+| Employees / gross income | +4.1 | -1.8 | -0.6 | -1.1 | 14 |
+| Employees / net income | +7.0 | -0.7 | -0.6 | -1.8 | 12 |
+| Employees / national income | +7.1 | -0.5 | +0.0 | -1.1 | 8 |
+| Self-employed rule A / gross | -0.6 | -1.7 | -0.2 | -0.1 | 20 |
+| Self-employed rule A / net | +1.9 | -0.4 | -0.1 | -0.6 | 4 |
+| Corporate, gross | +2.1 | -0.5 | +0.3 | -0.2 | 3 |
+| Corporate, net | +6.8 | +2.2 | +1.8 | +0.6 | 0 |
+| Nonfinancial corporate, gross | +2.8 | -0.1 | +0.3 | -0.2 | 3 |
+| Nonfinancial corporate, net | +7.5 | +2.4 | +1.6 | +0.4 | 0 |
+
 - **Status:** verified. **Limit:** two-sided tests, no correction for looking at many start years. Counts of start years overlap and are not independent evidence.
 
 ### R3-E003. Self-employment rules change the early trend, not the later fall
@@ -95,12 +110,12 @@ Columns in the tables below are percent of the stated denominator, annual. No de
 ### R3-E004. Depreciation takes a larger slice
 
 - **Statement:** consumption of fixed capital rose from 11.4% of gross domestic income (1948) to 14.5% (1979), 14.6% (2000) and 16.4% (2025). In nonfinancial corporations it rose from 7.9% to 15.4% of value added.
-- **Effect, 1948-2025:** employee compensation fell 1.6 points of gross income but **rose** 1.5 points of net income. The nonfinancial corporate share fell 6.5 points gross and 1.7 points net.
-- **Effect, 2000-2025:** smaller. -5.7 gross and -5.5 net.
+- **Effect, 1948-2025:** employee compensation fell 1.6 points of gross income but **rose** 1.5 points of net income. That rise needs a start in 1947 to 1951. From each start year from 1952 to 2015 the net share fell too. The nonfinancial corporate share fell 6.5 points gross and 1.7 points net from 1948.
+- **Effect, 2000-2025:** small, and it can go the other way. Employees: -5.7 gross, -5.5 net. Nonfinancial corporate: -9.3 and -9.2. Corporate: -10.8 gross and **-11.4 net**.
 - **Source:** BEA-NIPA; `gdi_shares.csv`, `nonfinancial_corporate_shares.csv`. **Status:** verified.
 - **Limit:** depreciation is estimated by BEA from assumed service lives, not observed. The same rise is what separates gross from net investment (E018).
 
-### R3-E005. 1973 is not the best break year in any series
+### R3-E005. 1973 is not the best break year in any series tested
 
 - **Statement:** a line with one bend was fitted for every bend year from 1957 to 2015. The best year ranges from 1969 (wages only) to 2004 (upper bound). For BLS it is 1999, for corporate series 1992 to 1994, for employees / gross income 1979.
 - **1973:** within 5% of the best fit for one of 17 series (employees / gross income). For the others the fit is worse by 7% to 105%.
@@ -151,7 +166,7 @@ Percent of gross domestic income. Rows are published components and add to 100.
 
 - **Units differ:** adults with couples' income split (WID), individuals (Auten and Splinter), households (CBO). Capital gains are in CBO; the other two count profits instead.
 - **Agreement:** WID and Auten-Splinter move together (correlation of levels 0.96 over 1960-2022). They differ on size. The gap was 1.5 points in 1979 and 4.7 in 2019.
-- **Start year:** The late 1970s and early 1980s are near the low point in every series. From 1962 the rise is 6.2 (WID) or 3.1 (Auten-Splinter). From 2000 it is 1.7 or 0.9.
+- **Start year:** The late 1970s and early 1980s are near the low point in every series. To 2019, from 1962 the rise is 6.2 (WID) or 3.1 (Auten-Splinter). From 2000 it is 1.7 or 0.9, and CBO shows a fall of 1.7.
 - **Source:** WID, AS-2024, AS-2025, TPC-CBO; `income_concentration.csv`, `income_top1_all_start_years.csv`. **Status:** verified as published; contested. **Limit:** all three rest on imputations for income not on tax returns. Auten-Splinter 2020-2022 are preliminary. WID repeats its last value for later years; those repeats were dropped.
 
 ### R3-E009. After tax, the rise is large or small depending on the source
@@ -164,10 +179,11 @@ Percent of gross domestic income. Rows are published components and add to 100.
 
 - **Statement:** the two research teams differ by 5.9 points in 2019. That is larger than the change either one reports for 2000 to 2019.
 - **Flip:** in the published Auten-Splinter series the 2019 share is at or below the value in 1963 to 1966. In WID it is above every year from 1960 to 2009.
+- **End year:** to 2022 the rise from 1979 is 5.8 (WID) or 3.0 (Auten-Splinter 2025, preliminary). The two then differ by about 4 points.
 - **CBO:** its report states 7% (1979) and 13% (2023) after transfers and taxes: a rise of about 6 points, nearer to WID.
 - **Status:** verified as published; contested. The dispute is worked through in [competing-measures.md](competing-measures.md#top-incomes). **Limit:** "after tax" means different things. The two national-income series allocate all government spending; CBO does not.
 
-### R3-E010. CBO's top 1% share has no upward trend after 2000
+### R3-E010. CBO's top 1% pretax share has no significant trend from 2000 to 2019
 
 - **Statement:** 17.6% in 2000, 19.2% in 2007 (peak), 15.9% in 2019. CBO's 2026 report gives 16% for 2023 and its previous edition 18% for 2022.
 - **Trend, 2000-2019:** +0.3 points per decade, standard error 0.6. From 1979 to 2019: +2.0, standard error 0.3.
@@ -207,7 +223,7 @@ Percent of gross domestic income. Rows are published components and add to 100.
 
 ## Executive pay
 
-### R3-E014. Far above 1965 or 1989, below 2000
+### R3-E014. In 2025, far above 1965 or 1989, below 2000
 
 ![Executive pay ratio](exhibits/ceo-pay-ratio.svg)
 
@@ -216,7 +232,7 @@ Percent of gross domestic income. Rows are published components and add to 100.
 | Realized (options when exercised) | 21 | 60 | 380 | 328 | 312 | 408 | 325 |
 | Granted (options when awarded) | 15 | 45 | 393 | 242 | 229 | 273 | 247 |
 
-- **Flip:** from 2000 to 2025 realized fell 14% and granted fell 37%. From 1989 to 2025 both rose more than fivefold.
+- **Flip:** from 2000 to 2025 realized fell 14% and granted fell 37%. From 1989 to 2025 both rose more than fivefold. The end year matters: in 2021 the realized ratio (408) was above 2000 (380). The granted ratio has not been above its 2000 value since.
 - **Early years are thin:** before 1992 only 1965, 1973, 1978 and 1989 (and a step near 1968) are benchmarks. Years between them lie on straight lines (`ceo_pay_interpolated_runs.csv`). Granted pay before 1992 is a fixed fraction of realized pay. Annual movements then are not data.
 - **Source:** EPI-CEO; 2025 is EPI's projection from data through August. **Unit:** ratio of average CEO pay to annual pay of production and nonsupervisory workers in the firms' industries. **Status:** verified as published; contested. **Limit:** the largest firms only. Not the pay of a typical CEO.
 
@@ -232,7 +248,7 @@ Percent of gross domestic income. Rows are published components and add to 100.
 | Frydman and Saks | 1936 / 1971 | 54 / 23 | same | same |
 
 - **Statement:** in 2025 sources range from 219 to 325. For 2005, EPI has 320 or 244 and Frydman-Saks 109.
-- **Longer view:** in the Frydman-Saks sample the ratio halved from 1936 to about 1971 before it rose. A start in 1965 begins near the low point.
+- **Longer view:** in the Frydman-Saks sample the ratio more than halved from 1936 to 1971 before it rose. A start in 1965 begins near the low point.
 - **EPI's own comparison:** CEO pay against the top 0.1% of wage earners rose from 2.4 (1965) to 9.1 (2000) and 7.5 (2023).
 - **Status:** Frydman-Saks verified. AFL-CIO and Equilar values were read twice from one page each: needs verification against filings. **Limit:** averages and medians are not comparable.
 
@@ -286,7 +302,7 @@ Percent of gross domestic income. Rows are published components and add to 100.
 
 - **Statement:** from 1960-1981 to 1983-2025 gross investment held or rose against GDP in all three measures, and net investment fell in all three: 4.19% to 3.03%, 5.26% to 3.24% and 3.71% to 2.50%. Depreciation of nonresidential capital rose from 7.66% to 10.03%.
 - **Dividing year:** net investment averages less after every dividing year tested (61, 47 and 61 years). The size moves a lot. For nonresidential net it runs from 0.04 points (split after 1963) to 1.2. For business net it runs from 1.2 to 2.1. Gross business investment is also lower after 21 of 47 dividing years, by at most 0.34 points.
-- **Start year, to 2025:** nonresidential net ends lower from 50 of 70 start years business net from 42 of 56 and corporate net from 52 of 70. The others start near a low: for nonresidential net 1958-1959, 1989-1993, 2001-2004 and 2007-2015. Ending in 2019 gives 51 of 64, 40 of 50 and 49 of 64.
+- **Start year, to 2025:** nonresidential net ends lower from 50 of 70 start years, business net from 42 of 56 and corporate net from 52 of 70. The others start near a low: for nonresidential net 1958-1959, 1989-1993, 2001-2004 and 2007-2015. Ending in 2019 gives 51 of 64, 40 of 50 and 49 of 64.
 - **Test:** the downward trend in nonresidential net is significant at 5% from 40 of 70 start years. The stricter test, the average yearly change, is never significant, gross or net, from any start year.
 - **What each covers:** see [R3-D020 to D022](definitions-methods.md#definitions). Business investment is **not** the same as nonresidential: it appears to include rental housing and inventories and leaves out nonprofits. That difference accounts for its larger fall.
 - **Source:** BEA-NIPA, FED-Z1; `investment_periods.csv`, `investment_all_start_years.csv`, `investment_split_years.csv`, `investment_start_year_summary.csv`. Unit: current dollars over current dollars, no deflator. **Status:** verified by accounting identity.
@@ -314,7 +330,7 @@ Percent of gross domestic income. Rows are published components and add to 100.
 
 ### R3-E021. The federal minimum wage lost real value
 
-| Year (time-weighted rate) | Nominal | 2025 dollars, CPI-U | 2025 dollars, PCE |
+| Year (time-weighted rate) | Nominal | 2025 dollars, CPI-U (11-month average for 2025) | 2025 dollars, PCE |
 | --- | --- | --- | --- |
 | 1948 | 0.40 | 5.36 | 4.07 |
 | 1968 | 1.58 | 14.64 | 11.11 |
@@ -323,7 +339,7 @@ Percent of gross domestic income. Rows are published components and add to 100.
 | 2010 | 7.25 | 10.70 | 10.16 |
 | 2025 | 7.25 | 7.25 | 7.25 |
 
-- **Statement:** since the 1968 peak the real value fell 50% by CPI-U and 35% by PCE prices. Since 1948 it rose 35% or 78%.
+- **Statement:** since the 1968 peak the real value fell 50% by CPI-U and 35% by PCE prices, to 2025. From 1948 to 2025 it rose 35% or 78%. The CPI-U figures use BLS's 2025 average of 11 months, because October 2025 was not collected ([rule](definitions-methods.md#prices)).
 - **Source:** DOL-MW, BLS-CPI, BEA-NIPA; `institutions_annual.csv`. **Status:** verified. **Limit:** many states set higher minimums. The federal rate binds for few workers today; that share was not measured here.
 
 ### R3-E022. Statutory rates fell far more than rates paid
@@ -352,7 +368,7 @@ Percent of gross domestic income. Rows are published components and add to 100.
 | Union share and WID top 1% | 1948-2003 | -0.24 | -0.22 |
 | Top tax rate and WID top 1% | 1948-2022 | -0.57 | -0.27 |
 
-- **Statement:** the union and labor share correlation is negative over 1948-2003 and positive over 1980-2025. Two trending series can correlate strongly by chance.
+- **Statement:** in levels the union and labor share correlation is negative over 1948-2003 and positive over 1980-2025. In yearly changes it is weakly positive in all three pairs (0.21 to 0.34). Two trending series can correlate strongly by chance.
 - **Source:** `institution_correlations.csv`. **Status:** verified arithmetic. **Limit:** this neither supports nor rules out a causal role. It shows that charts of the two lines are not evidence of one. Farber et al., with controls, report a positive link ([R3-C002](competing-measures.md#related-work-on-profits-markups-investment-and-unions)).
 
 ## Peers
@@ -390,24 +406,24 @@ Percent of gross domestic income. Rows are published components and add to 100.
 
 ## Findings that support a decoupling story
 
-- The labor share fell after 2000 under every definition tested, and is at a postwar low in most gross ones (E001).
+- The labor share fell after 2000 under every definition tested. In 13 of the 16 that reach 2025, 2025 is the lowest yearly value since 1947. The exceptions are employees over net and over national income (lowest in 1948), and BLS (lowest in 2023, by 0.1 point) (E001).
 - After-tax corporate profit took a larger share of income in 2025 than in 1979 or 2000 (E006).
-- Top 1% pretax income shares rose after 1979 in all three sources (E008).
-- Net payouts take a much larger part of profits than before the 1980s (E016).
+- Top 1% pretax income shares rose from 1979 to 2019 in all three sources (E008).
+- Net payouts of nonfinancial corporations were 34% of after-tax profit in 1946-1981 and 89% in 1983-2025 (E016).
 - Union membership, large strikes and the real federal minimum wage all fell from their postwar highs (E019 to E021).
 
 ## Findings that cut against a simple decoupling story
 
-- There is no pre-2000 fall in corporate, net or employee-compensation labor shares. Some rose (E002).
-- No series has its best bend in 1973 (E005).
-- Part of the gross fall is depreciation. Employee pay was a larger share of **net** income in 2025 than in 1948 (E004).
-- After tax, one leading research team finds a rise in the top 1% share of under 2 points in 40 years (E009).
-- CBO's top 1% share was lower in 2019 than in 2000 or 2007 (E010).
+- From 1948 to 2000 the employee, corporate and net labor shares rose, by 1.8 to 7.5 points. From 1970 or 1980 most of them fell, by under 2 points. The corporate net share did not fall to 2000 from any of the 44 start years from 1947 to 1990 (E002).
+- None of the 17 series tested has its best bend in 1973 (E005).
+- Part of the gross fall since 1948 is depreciation. Employee pay was a larger share of **net** income in 2025 (60.8%) than in 1948 (59.3%), but only for starts in 1947 to 1951. From each start year from 1952 to 2015 it fell. Since 2000 depreciation explains little (E001, E004).
+- After tax, one of the two research teams finds a rise in the top 1% share of 1.9 points from 1979 to 2019. Its preliminary figure to 2022 is 3.0 (E009).
+- CBO's top 1% pretax share was lower in 2019 (15.9%) than in 2000 (17.6%) or 2007 (19.2%). Its rounded later values are 18% for 2022 and 16% for 2023 (E010).
 - The Fed's top 1% wealth share is below its 2016 peak after the latest revision (E013).
-- CEO pay ratios are below 2000 (E014).
-- The top 1% paid a similar average federal rate in 2023 as in 1979; the largest falls were lower down (E022).
+- Both EPI CEO pay ratios were lower in 2025 than in 2000, by 14% and 37%. In 2021 the realized one was higher (E014).
+- The average federal tax rate of the top 1% was 2.7 points lower in 2023 than in 1979 (32.4% against 35.1%), and 7.8 points higher than in 1986. The middle fifth's fell 5.7 points and the lowest fifth's 8.8 from 1979 (E022).
 
 ## Findings that depend on the measure
 
-- Gross business investment held or rose against GDP. Net of depreciation it fell, for every dividing year tested but not from every start year (E018).
-- Labor shares also fell in France, Germany, Japan and Canada over some periods. The US had the largest fall from starts in 1997 to 2008 in one source, but not from 1980, and not in the OECD's figures from the late 1990s (E024).
+- From 1960-1981 to 1983-2025 gross business investment held or rose against GDP in three measures. One of them, private business investment, is lower after 21 of 47 dividing years. Net of depreciation all three fell, for every dividing year tested but not from every start year (E018).
+- Labor shares also fell in the five peers over some periods, in the UK by little. The US had the largest fall from starts in 1997 to 2008 in one source, but not from 1980, and not in the OECD's figures from the late 1990s (E024).

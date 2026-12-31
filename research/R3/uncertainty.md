@@ -13,6 +13,7 @@
 | R3-U007 | Gross buybacks, all firms | 1997-2016 | 2017 on; split of buybacks and mergers | S&P 500 only for recent years |
 | R3-U008 | S&P 500 buybacks | Quarterly 2006Q4-2019Q4, 2022Q3-2025Q3; annual 2007-2024 | 2020Q1-2022Q2 quarters; before 2006 | No S&P view of the 1980s and 1990s |
 | R3-U009 | CEO pay before 1992 | Six benchmark years | All others | Annual changes before 1992 are not data |
+| R3-U014 | CPI-U, 2025 | BLS average of 11 months | October 2025, not collected | Real minimum wage in CPI-U (E021). Flagged there |
 | R3-U010 | Union survey | 1973-2025 | 1982; October 2025 | Small |
 | R3-U011 | Right-to-work laws | Enacted to 2012 | Later changes from an official page | Chronology stops in 2012 |
 | R3-U012 | Peers | Three labor share sources, see E024 | A yearly OECD series; OECD changes after 2014; Japan top shares for a common period | Context only. The sources disagree on Japan and Canada |
@@ -34,7 +35,7 @@
 
 ## Statistical limits
 
-- 26 yearly points after 2000. Newey-West errors are too small in samples like this. The 1% results in E001 should be read with the stricter test beside them.
+- 26 yearly points after 2000. Newey-West errors are too small in samples like this. The 1% results in E001 should be read with the stricter test beside them, and that test with its small-sample version. One result (corporate gross) moves from just under to just over 5%.
 - Start years overlap. Counting how many are significant describes the data. It is not a set of separate tests.
 - The bend scan always returns a best year. No corrected critical values were applied.
 - The same holds for net investment: trends from many start years, but no significant average yearly change from any (E018).

@@ -111,6 +111,15 @@ def p_two_sided(z):
     return math.erfc(abs(z) / math.sqrt(2))
 
 
+def p_two_sided_t(t, df, steps=4000):
+    """Two-sided p from Student's t. Simpson's rule on the density from 0 to |t|."""
+    c = math.exp(math.lgamma((df + 1) / 2) - math.lgamma(df / 2)) / math.sqrt(df * math.pi)
+    h = abs(t) / steps
+    f = [c * (1 + (i * h) ** 2 / df) ** (-(df + 1) / 2) for i in range(steps + 1)]
+    area = h / 3 * (f[0] + f[-1] + 4 * sum(f[1:-1:2]) + 2 * sum(f[2:-1:2]))
+    return max(0.0, 1 - 2 * area)
+
+
 def lag1_autocorr(x, y):
     slope, _, _, n = ols_hac(x, y, 0)
     mx, my = sum(x) / n, sum(y) / n
@@ -407,11 +416,12 @@ def t_labor_trends(s):
             body.append([k, a, b, n, r(10 * b1), l1, r(10 * se1), r(p_two_sided(b1 / se1), 4),
                          l2, r(10 * se2), r(p_two_sided(b1 / se2), 4),
                          r(10 * m), r(10 * se3), r(p_two_sided(m / se3), 4),
+                         r(p_two_sided_t(m / se3, n - 2), 4),
                          r(lag1_autocorr(ys, v), 2)])
     return table(["definition", "start", "end", "n", "ols_pp_per_decade",
                   "nw_lags_short", "nw_se_short", "p_short",
                   "nw_lags_long", "nw_se_long", "p_long",
-                  "mean_change_pp_per_decade", "mean_change_se", "p_mean_change",
+                  "mean_change_pp_per_decade", "mean_change_se", "p_mean_change", "p_mean_change_small_sample",
                   "residual_lag1_autocorr"], body)
 
 
