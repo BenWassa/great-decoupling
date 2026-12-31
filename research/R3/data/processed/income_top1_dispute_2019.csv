@@ -1,0 +1,14 @@
+component_2019,psz_effect_on_AS_top1_pp,as_reply_low_pp,as_reply_high_pp
+Partnership excess depreciation,1.20,0.16,0.16
+S-corporation excess depreciation,0.50,-0.11,-0.11
+Underreported income,0.80,0.00,0.00
+Pension retirement income,0.30,0.00,0.10
+Corporate retained earnings,0.20,-0.05,0.00
+Consumption taxes,0.80,0.00,0.00
+Government consumption (aftertax),1.50,-0.40,0.15
+Government deficit (aftertax),0.10,0.00,0.00
+Sum of the eight components,5.40,-0.40,0.30
+Published gap 2019 pretax (WID less AS 2024),5.24,,
+Published gap 2019 pretax (WID less AS 2025 update),4.74,,
+Published gap 2019 aftertax (WID less AS 2024),6.31,,
+Published gap 2019 aftertax (WID less AS 2025 update),5.91,,

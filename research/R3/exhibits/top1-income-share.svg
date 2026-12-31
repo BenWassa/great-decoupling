@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">
+<title>Top 1 percent income share: three published measures, 1960 to 2022</title>
+<rect width="900" height="440" fill="#ffffff"/>
+<text x="24" y="26" fill="#191919" font-size="16" font-weight="600">Top 1 percent income share: three published measures, 1960 to 2022</text>
+<text x="56" y="60" fill="#191919" font-size="13" font-weight="600">Before tax</text>
+<line x1="56" x2="406" y1="334.0" y2="334.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="338.0" fill="#666666" font-size="11" text-anchor="end">0%</text>
+<line x1="56" x2="406" y1="290.7" y2="290.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="294.7" fill="#666666" font-size="11" text-anchor="end">4%</text>
+<line x1="56" x2="406" y1="247.3" y2="247.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="251.3" fill="#666666" font-size="11" text-anchor="end">8%</text>
+<line x1="56" x2="406" y1="204.0" y2="204.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="208.0" fill="#666666" font-size="11" text-anchor="end">12%</text>
+<line x1="56" x2="406" y1="160.7" y2="160.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="164.7" fill="#666666" font-size="11" text-anchor="end">16%</text>
+<line x1="56" x2="406" y1="117.3" y2="117.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="121.3" fill="#666666" font-size="11" text-anchor="end">20%</text>
+<line x1="56" x2="406" y1="74.0" y2="74.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="50" y="78.0" fill="#666666" font-size="11" text-anchor="end">24%</text>
+<text x="56.0" y="350" fill="#666666" font-size="11" text-anchor="middle">1960</text>
+<text x="112.5" y="350" fill="#666666" font-size="11" text-anchor="middle">1970</text>
+<text x="168.9" y="350" fill="#666666" font-size="11" text-anchor="middle">1980</text>
+<text x="225.4" y="350" fill="#666666" font-size="11" text-anchor="middle">1990</text>
+<text x="281.8" y="350" fill="#666666" font-size="11" text-anchor="middle">2000</text>
+<text x="338.3" y="350" fill="#666666" font-size="11" text-anchor="middle">2010</text>
+<text x="394.7" y="350" fill="#666666" font-size="11" text-anchor="middle">2020</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="56.0,199.3 61.6,198.3 67.3,194.9 72.9,193.4 78.6,192.0 84.2,192.8 89.9,193.5 95.5,200.0 101.2,197.4 106.8,208.3 112.5,218.1 118.1,214.3 123.7,214.0 129.4,216.1 135.0,221.7 140.7,221.0 146.3,221.8 152.0,219.4 157.6,221.9 163.3,216.4 168.9,221.1 174.5,218.4 180.2,214.9 185.8,209.4 191.5,202.4 197.1,201.1 202.8,204.2 208.4,190.6 214.1,169.2 219.7,174.9 225.4,174.6 231.0,186.1 236.6,175.0 242.3,180.7 247.9,182.1 253.6,176.7 259.2,168.8 264.9,160.7 270.5,157.2 276.2,152.4 281.8,146.2 287.5,154.3 293.1,159.6 298.7,157.2 304.4,149.2 310.0,138.4 315.7,133.4 321.3,134.9 327.0,139.8 332.6,153.1 338.3,140.2 343.9,138.1 349.5,122.9 355.2,134.0 360.8,128.5 366.5,129.4 372.1,131.8 377.8,127.6 383.4,125.6 389.1,127.7 394.7,137.2 400.4,118.6 406.0,109.4"><title>World Inequality Database (Piketty, Saez, Zucman)</title></polyline>
+<polyline fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" points="89.9,209.4 95.5,211.6 101.2,213.8 106.8,224.6 112.5,233.2 118.1,230.0 123.7,228.9 129.4,231.1 135.0,234.3 140.7,233.2 146.3,232.2 152.0,232.2 157.6,233.2 163.3,232.2 168.9,235.4 174.5,236.5 180.2,234.3 185.8,231.1 191.5,227.8 197.1,225.7 202.8,226.8 208.4,224.6 214.1,211.6 219.7,217.0 225.4,218.1 231.0,220.2 236.6,212.7 242.3,218.1 247.9,219.2 253.6,212.7 259.2,207.2 264.9,201.8 270.5,198.6 276.2,194.2 281.8,188.8 287.5,198.6 293.1,205.1 298.7,201.8 304.4,191.0 310.0,181.3 315.7,175.8 321.3,176.9 327.0,183.4 332.6,194.2 338.3,183.4 343.9,186.7 349.5,171.5 355.2,184.5 360.8,178.0 366.5,182.3 372.1,184.5 377.8,178.0 383.4,175.8 389.1,179.1 394.7,162.8 400.4,150.9 406.0,166.1"><title>Auten and Splinter, 2025 update</title></polyline>
+<polyline fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" points="163.3,236.5 168.9,236.5 174.5,236.5 180.2,231.1 185.8,223.5 191.5,218.1 197.1,211.6 202.8,184.5 208.4,213.8 214.1,191.0 219.7,200.7 225.4,204.0 231.0,213.8 236.6,202.9 242.3,206.2 247.9,206.2 253.6,200.7 259.2,186.7 264.9,174.8 270.5,166.1 276.2,155.2 281.8,143.3 287.5,175.8 293.1,189.9 298.7,181.2 304.4,159.6 310.0,140.1 315.7,132.5 321.3,126.0 327.0,156.3 332.6,185.6 338.3,168.2 343.9,170.4 349.5,141.2 355.2,167.2 360.8,153.1 366.5,154.2 372.1,162.8 377.8,154.2 383.4,154.2 389.1,161.8 394.7,147.7"><title>CBO, before transfers and taxes</title></polyline>
+<circle cx="406.0" cy="109.4" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="414.0" y="113.4" fill="#191919" font-size="11">20.7</text>
+<circle cx="394.7" cy="147.7" r="3.5" fill="#00b894" stroke="#ffffff" stroke-width="1.5"/>
+<text x="402.7" y="151.7" fill="#191919" font-size="11">17.2</text>
+<circle cx="406.0" cy="166.1" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="414.0" y="170.1" fill="#191919" font-size="11">15.5</text>
+<line x1="56" x2="74" y1="366" y2="366" stroke="#257de0" stroke-width="3"/>
+<text x="81" y="370" fill="#191919" font-size="12">World Inequality Database (Piketty, Saez, Zucman)</text>
+<line x1="56" x2="74" y1="383" y2="383" stroke="#f47230" stroke-width="3"/>
+<text x="81" y="387" fill="#191919" font-size="12">Auten and Splinter, 2025 update</text>
+<line x1="56" x2="74" y1="400" y2="400" stroke="#00b894" stroke-width="3"/>
+<text x="81" y="404" fill="#191919" font-size="12">CBO, before transfers and taxes</text>
+<text x="496" y="60" fill="#191919" font-size="13" font-weight="600">After tax and transfers</text>
+<line x1="496" x2="846" y1="334.0" y2="334.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="490" y="338.0" fill="#666666" font-size="11" text-anchor="end">0%</text>
+<line x1="496" x2="846" y1="290.7" y2="290.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="490" y="294.7" fill="#666666" font-size="11" text-anchor="end">4%</text>
+<line x1="496" x2="846" y1="247.3" y2="247.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="490" y="251.3" fill="#666666" font-size="11" text-anchor="end">8%</text>
+<line x1="496" x2="846" y1="204.0" y2="204.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="490" y="208.0" fill="#666666" font-size="11" text-anchor="end">12%</text>
+<line x1="496" x2="846" y1="160.7" y2="160.7" stroke="#e6e6e6" stroke-width="1"/>
+<text x="490" y="164.7" fill="#666666" font-size="11" text-anchor="end">16%</text>
+<line x1="496" x2="846" y1="117.3" y2="117.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="490" y="121.3" fill="#666666" font-size="11" text-anchor="end">20%</text>
+<line x1="496" x2="846" y1="74.0" y2="74.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="490" y="78.0" fill="#666666" font-size="11" text-anchor="end">24%</text>
+<text x="496.0" y="350" fill="#666666" font-size="11" text-anchor="middle">1960</text>
+<text x="552.5" y="350" fill="#666666" font-size="11" text-anchor="middle">1970</text>
+<text x="608.9" y="350" fill="#666666" font-size="11" text-anchor="middle">1980</text>
+<text x="665.4" y="350" fill="#666666" font-size="11" text-anchor="middle">1990</text>
+<text x="721.8" y="350" fill="#666666" font-size="11" text-anchor="middle">2000</text>
+<text x="778.3" y="350" fill="#666666" font-size="11" text-anchor="middle">2010</text>
+<text x="834.7" y="350" fill="#666666" font-size="11" text-anchor="middle">2020</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="496.0,235.0 501.6,237.3 507.3,231.4 512.9,229.2 518.6,227.3 524.2,228.8 529.9,229.8 535.5,236.4 541.2,236.2 546.8,245.2 552.5,250.5 558.1,246.4 563.7,246.1 569.4,244.3 575.0,250.5 580.7,247.4 586.3,249.4 592.0,246.5 597.6,246.1 603.3,241.2 608.9,246.4 614.5,239.4 620.2,235.5 625.8,229.9 631.5,221.3 637.1,220.4 642.8,226.0 648.4,213.8 654.1,192.3 659.7,197.8 665.4,198.8 671.0,210.8 676.6,202.8 682.3,211.8 687.9,213.8 693.6,210.4 699.2,204.8 704.9,198.5 710.5,196.5 716.2,193.3 721.8,188.5 727.5,190.6 733.1,191.1 738.7,188.1 744.4,184.1 750.0,178.2 755.7,176.3 761.3,181.1 767.0,184.0 772.6,189.4 778.3,177.8 783.9,174.6 789.5,163.3 795.2,175.6 800.8,172.3 806.5,175.2 812.1,175.9 817.8,173.0 823.4,168.5 829.1,170.3 834.7,184.6 840.4,180.9 846.0,178.5"><title>World Inequality Database, post-tax</title></polyline>
+<polyline fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" points="529.9,235.4 535.5,241.9 541.2,245.2 546.8,252.8 552.5,260.3 558.1,258.2 563.7,257.1 569.4,253.8 575.0,258.2 580.7,259.2 586.3,258.2 592.0,254.9 597.6,254.9 603.3,254.9 608.9,259.2 614.5,258.2 620.2,259.2 625.8,256.0 631.5,250.6 637.1,250.6 642.8,253.8 648.4,251.7 654.1,239.8 659.7,245.2 665.4,244.1 671.0,250.6 676.6,246.2 682.3,254.9 687.9,253.8 693.6,249.5 699.2,245.2 704.9,240.8 710.5,239.8 716.2,236.5 721.8,231.1 727.5,239.8 733.1,245.2 738.7,241.9 744.4,234.3 750.0,226.8 755.7,224.6 761.3,228.9 767.0,236.5 772.6,245.2 778.3,236.5 783.9,239.8 789.5,227.8 795.2,239.8 800.8,234.3 806.5,237.6 812.1,239.8 817.8,234.3 823.4,231.1 829.1,234.3 834.7,235.4 840.4,223.5 846.0,222.4"><title>Auten and Splinter, 2025 update, after tax</title></polyline>
+<circle cx="846.0" cy="178.5" r="3.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="854.0" y="182.5" fill="#191919" font-size="11">14.3</text>
+<circle cx="846.0" cy="222.4" r="3.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="854.0" y="226.4" fill="#191919" font-size="11">10.3</text>
+<line x1="496" x2="514" y1="366" y2="366" stroke="#257de0" stroke-width="3"/>
+<text x="521" y="370" fill="#191919" font-size="12">World Inequality Database, post-tax</text>
+<line x1="496" x2="514" y1="383" y2="383" stroke="#f47230" stroke-width="3"/>
+<text x="521" y="387" fill="#191919" font-size="12">Auten and Splinter, 2025 update, after tax</text>
+<text x="24" y="428" fill="#666666" font-size="11">Units differ: adults (WID), individuals (Auten and Splinter), households (CBO). Isolated early Auten and Splinter years are not drawn. File: income_concentration.csv</text>
+</svg>
