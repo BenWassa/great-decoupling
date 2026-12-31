@@ -2,7 +2,7 @@
 
 How did economic returns and bargaining institutions change over time? United States first, from the earliest year each source allows. This pack describes. It does not say why, and it does not treat "surplus capture" as shown.
 
-**Status:** two gate reviews on December 31, 2026 asked for changes. They are made and listed in [review-response.md](review-response.md). Waiting for a third check ([#11](https://github.com/BenWassa/great-decoupling/issues/11)). Data vintage December 2026.
+**Status:** two gate reviews on December 31, 2026 asked for changes. They are made and listed in [review-response.md](review-response.md). A third review the same day passed the pack ([#11](https://github.com/BenWassa/great-decoupling/issues/11)). All three reviewers were AI agents. Data vintage December 2026.
 
 ## Start here
 
