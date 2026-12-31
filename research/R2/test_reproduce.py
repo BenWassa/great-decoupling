@@ -64,12 +64,41 @@ class Inputs(unittest.TestCase):
         ratios = [min((real[y] / v for v in p60[y]), key=lambda q: abs(q - 1.0246)) for y in range(1984, 2024)]
         self.assertLess(max(ratios) - min(ratios), 0.001)
 
+    def test_published_errors_match_their_own_rse_and_the_saved_means(self):
+        n, later = 0, set()
+        for r in R.rows("BLS_CE_standard_errors_middle_quintile"):
+            m, s, rse = float(r["mean_usd"]), float(r["se_usd"]), float(r["rse_pct"])
+            self.assertLess(100 * (s - 0.005) / (m + 0.5) - 0.005, rse + 1e-9, r)
+            self.assertGreater(100 * (s + 0.005) / (m - 0.5) + 0.005, rse - 1e-9, r)
+            if R.ce(r["item"], "0104")[int(r["year"])] != m:
+                later.add((r["year"], r["item"]))
+            n += 1
+        self.assertEqual(n, 132)
+        self.assertEqual(later, {("2020", "TOTALEXP"), ("2020", "HOUSING"), ("2020", "UTILS"), ("2022", "TOTALEXP"), ("2022", "HEALTH")})
+
+    def test_cbo_printed_dollars_and_percents_agree(self):
+        for y in R.CBO_ENDS:
+            g = R.cbo_growth(y)
+            self.assertEqual(round(100 * g["before"] - 100), g["before_printed_pct"])
+        for r in R.rows("CBO_income_by_quintile_2023"):
+            v = {k: float(x) for k, x in r.items() if k != "group"}
+            self.assertAlmostEqual(v["means_tested_transfers_pct"] + v["federal_taxes_pct"], v["net_effect_pct"], delta=0.11)
+            self.assertAlmostEqual(v["before_transfers_and_taxes_kusd"] * (1 + v["net_effect_pct"] / 100), v["after_transfers_and_taxes_kusd"], delta=1.4)
+
+    def test_derived_1979_household_median_rule(self):
+        hh = R.ann("MEHOINUSA646N")
+        for y in range(1984, 2013):
+            self.assertLess(abs(R.household_nominal_from_real(y) / hh[y] - 1), 0.001, y)
+
     def test_no_interpolation(self):
         h = {r["year"]: r for r in R.table("housing_panel")}
         for y in range(2012, 2022):
             self.assertIsNone(h[y]["existing_price"])
         self.assertIsNone({r["year"]: r for r in R.table("health_panel")}[2007]["family_premium_total"])
         self.assertIsNone(h[1970]["mortgage_rate_pct"])
+        for r in R.table("cost_vs_middle_income"):
+            if r["start"] != 1979 or r["end"] not in R.CBO_ENDS:
+                self.assertIsNone(r["change_vs_cbo_after_transfers_taxes_pct"])
 
     def test_childcare_instruments_are_not_joined(self):
         seg = R.table("childcare_segments")
@@ -93,6 +122,32 @@ class Golden(unittest.TestCase):
         self.near(R.growth(a["hh_median_real2025_census"], b["hh_median_real2025_census"]), 41.3)
         self.near(R.growth(a["hh_median_real2025_cpiu"], b["hh_median_real2025_cpiu"]), 25.9)
         self.near(R.growth(a["hh_median_real2025_pce"], b["hh_median_real2025_pce"]), 48.9)
+
+        self.near(R.one("income_start_years", start=1973)["growth_pct"], 34.7)
+        self.near(R.one("income_start_years", start=1979)["growth_pct"], 34.7)
+        q = [r for r in R.table("uncertainty") if r["item"].startswith("2013 questionnaire change as a share")][0]
+        self.near(q["estimate"], 100 * 2150 / 23310)
+
+    def test_middle_income_after_transfers_and_taxes(self):
+        # Hand check, same homes: 441.3775 / 94.9325 index points, over 103.509 / 35.143 PCE, over 1.59 = 0.9815
+        def m(c, end=2019):
+            return R.one("cost_vs_middle_income", category=c, start=1979, end=end)
+        home, rent = m("House price, repeat-transaction (FHFA)"), m("Rent (CPI)")
+        self.near(home["change_vs_cbo_after_transfers_taxes_pct"], -1.8)
+        self.near(home["change_vs_household_pct"], 10.2)
+        self.near(rent["change_vs_cbo_after_transfers_taxes_pct"], -4.7)
+        self.near(m("New-home median price")["change_vs_cbo_after_transfers_taxes_pct"], 9.0)
+        self.near(m("Public 4-year list tuition (NCES)")["change_vs_cbo_after_transfers_taxes_pct"], 170.5)
+        for y in R.CBO_ENDS:
+            self.assertEqual({r["category"] for r in R.table("cost_vs_middle_income", start=1979, end=y) if r["sign_differs_household_vs_cbo_after"] == "yes"},
+                             {"House price, repeat-transaction (FHFA)", "Rent (CPI)"}, y)
+            self.assertLess(m("House price, repeat-transaction (FHFA)", y)["after_rounding_high_pct"], 0)
+
+    def test_share_margins(self):
+        e = R.one("ce_share_errors", year=2022, item="A narrow")
+        self.near(e["share_pct"], 39.0)
+        self.near(e["margin90_low"], 1.21, 2)
+        self.near(R.one("ce_share_errors", year=2012, item="A narrow")["margin90_low"], 0.87, 2)
 
     def test_housing(self):
         a, b = R.one("housing_panel", year=1984), R.one("housing_panel", year=2025)

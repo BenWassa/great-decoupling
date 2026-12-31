@@ -209,9 +209,9 @@ def findings():
     cc = {(r["segment"], r["year"]): r for r in R.table("childcare_segments") if r["segment"] != "C7"}
     F("supports", "Families that pay for childcare paid more",
       "Working mothers' families that paid for care paid %s a week in 1985 and %s in 2011 (2025 dollars), one unchanged survey." % (n0(cc["C1", 1985]["value_2025usd_cpiu"]), n0(cc["C1", 2011]["value_2025usd_cpiu"])),
-      "1985-2011", S + " per week", "family with a payment", "families with employed mothers and children under 15", "CPI-U", "SIPP_childcare_real2011, SIPP_P7036_TableJ, MINNFED_CPIU", "years 1985 and 2011", "printed real value moved to 2025 dollars",
-      "Later instruments are kept apart. 2011 to 2013: the redesigned SIPP mean jumped %s%% while the CPS mean moved %s%%, so the jump is mostly the questionnaire. Center fees per hour (NHES): %.2f in 2001 to %.2f in 2019, 2025 dollars. NHES 2023 (%.2f nominal) is not used as a trend point. Across all couples with a child under six, including those paying nothing, spending went from %s (1984) to %s (2024)." % (p1(pct(cc["C2", 2011]["value_2025usd_cpiu"], cc["C2r", 2013]["value_2025usd_cpiu"])), p1(pct(cc["C3", 2011]["value_2025usd_cpiu"], cc["C3", 2013]["value_2025usd_cpiu"])), cc["C5", 2001]["value_2025usd_cpiu"], cc["C5", 2019]["value_2025usd_cpiu"], cc["C6", 2023]["value_nominal"], n0(cc["C4-0605", 1984]["value_2025usd_cpiu"]), n0(cc["C4-0605", 2024]["value_2025usd_cpiu"])),
-      "Only about a third of these families paid. Higher spending mixes price, hours, type of care and quality.")
+      "1985-2011", S + " per week", "family with a payment", "families with employed mothers and children under 15", "CPI-U", "SIPP_childcare_real2011, SIPP_P7036_TableJ, SIPP_P70135_Table6, MEHOINUSA646N, MINNFED_CPIU", "years 1985 and 2011", "printed real value moved to 2025 dollars",
+      "Real median household income rose %s%% over the same years with the same price index. Later instruments are kept apart. 2011 to 2013: the redesigned SIPP mean jumped %s%% while the CPS mean moved %s%%, so the jump is mostly the questionnaire. Center fees per hour (NHES): %.2f in 2001 to %.2f in 2019, 2025 dollars. NHES 2023 (%.2f nominal) is not used as a trend point. Across all couples with a child under six, including those paying nothing, spending went from %s (1984) to %s (2024)." % (p1(pct(I(1985)["hh_median_real2025_cpiu"], I(2011)["hh_median_real2025_cpiu"])), p1(pct(cc["C2", 2011]["value_2025usd_cpiu"], cc["C2r", 2013]["value_2025usd_cpiu"])), p1(pct(cc["C3", 2011]["value_2025usd_cpiu"], cc["C3", 2013]["value_2025usd_cpiu"])), cc["C5", 2001]["value_2025usd_cpiu"], cc["C5", 2019]["value_2025usd_cpiu"], cc["C6", 2023]["value_nominal"], n0(cc["C4-0605", 1984]["value_2025usd_cpiu"]), n0(cc["C4-0605", 2024]["value_2025usd_cpiu"])),
+      "Only about a third of these families paid (33.7% in 1985, 31.9% in 2011). Higher spending mixes price, hours, type of care and quality.")
 
     q0, q1 = C(MQ, 1984), C(MQ, 2025)
     er, e2 = ([r[k] for r in R.table("ce_share_errors", item="A narrow")] for k in ("margin90_low", "margin90_high"))
@@ -500,7 +500,7 @@ def charts():
     b = [text(64, 84, "Price relative to income", 13, INK, weight="600"), text(484, 84, "Monthly payment relative to income", 13, INK, weight="600")]
     b += lines(L1, 1984, 2025, 25, 175, 25, (64, 100, 280, 250), ticks=tk) + lines(L2, 1984, 2025, 25, 175, 25, (484, 100, 280, 250), ticks=tk)
     b += legend([("Same home (FHFA index)", BLUE), ("Median new home", ORANGE)], 64, 396)
-    c1 = frame(860, 430, "Home prices outran income; payments did not, measured from 1984", "Ratio to median household income, 1984 = 100. Payment assumes 20% down, 30-year fixed rate.", b,
+    c1 = frame(860, 430, "Home prices outran pretax income; payments did not, measured from 1984", "Ratio to median household income, 1984 = 100. Payment assumes 20% down, 30-year fixed rate.", b,
                "Start year matters: mortgage rates averaged 13.88% in 1984. Sources: Census, FHFA, Freddie Mac. File: data/processed/housing_panel.csv")
 
     m = {r["year"]: r for r in R.table("ce_shares", group="middle income quintile")}
@@ -526,7 +526,7 @@ def charts():
             v = r[k]
             b.append('<rect x="%.1f" y="%d" width="%.1f" height="14" rx="3" fill="%s"/>' % (min(sx(0), sx(v)), y + j * 16, abs(sx(v) - sx(0)), c))
             b.append(text(sx(v) + (6 if v > 0 else -6), y + 11 + j * 16, p1(v, True), 11, anchor="start" if v > 0 else "end"))
-    c3 = frame(800, 516, "Costs that outran income, and costs that fell behind it, 1984 to 2023", "Percent change in the ratio of each cost to nominal income", b,
+    c3 = frame(800, 516, "Costs that outran pretax income, and costs that fell behind it, 1984 to 2023", "Percent change in the ratio of each cost to nominal pretax income", b,
                "* Quality-adjusted index: sticker prices fell less. List tuition is before grants. File: data/processed/cost_vs_income.csv")
 
     b = []

@@ -408,13 +408,13 @@ Working mothers' families that paid for care paid 120 a week in 1985 and 205 in 
 | Denominator | family with a payment |
 | Population | families with employed mothers and children under 15 |
 | Deflator | CPI-U |
-| Sources | S12, S27 |
-| Files | SIPP_childcare_real2011, SIPP_P7036_TableJ, MINNFED_CPIU |
+| Sources | S01, S12, S27 |
+| Files | SIPP_childcare_real2011, SIPP_P7036_TableJ, SIPP_P70135_Table6, MEHOINUSA646N, MINNFED_CPIU |
 | Rows | years 1985 and 2011 |
 | Calculation | printed real value moved to 2025 dollars |
-| Sensitivity | Later instruments are kept apart. 2011 to 2013: the redesigned SIPP mean jumped 33.5% while the CPS mean moved 5.3%, so the jump is mostly the questionnaire. Center fees per hour (NHES): 5.87 in 2001 to 10.35 in 2019, 2025 dollars. NHES 2023 (21.32 nominal) is not used as a trend point. Across all couples with a child under six, including those paying nothing, spending went from 1,918 (1984) to 5,732 (2024). |
+| Sensitivity | Real median household income rose 1.4% over the same years with the same price index. Later instruments are kept apart. 2011 to 2013: the redesigned SIPP mean jumped 33.5% while the CPS mean moved 5.3%, so the jump is mostly the questionnaire. Center fees per hour (NHES): 5.87 in 2001 to 10.35 in 2019, 2025 dollars. NHES 2023 (21.32 nominal) is not used as a trend point. Across all couples with a child under six, including those paying nothing, spending went from 1,918 (1984) to 5,732 (2024). |
 | Status | verified |
-| Inference limit | Only about a third of these families paid. Higher spending mixes price, hours, type of care and quality. |
+| Inference limit | Only about a third of these families paid (33.7% in 1985, 31.9% in 2011). Higher spending mixes price, hours, type of care and quality. |
 
 <a id="r2-e019"></a>
 ### R2-E019 Fixed commitments take a bigger share of the middle budget
