@@ -197,9 +197,7 @@ NIPA = {
     "n_ptax": "W325RC1A027NBEA", "n_int": "B471RC1A027NBEA", "n_btr": "W327RC1A027NBEA",
     "n_profit": "A463RC1A027NBEA", "n_tax": "B465RC1A027NBEA",
     "n_div": "B467RC1A027NBEA", "n_undist": "W332RC1A027NBEA",
-    "hh_nva": "W504RC1A027NBEA", "hh_comp": "W151RC1A027NBEA", "hh_gva": "B701RC1A027NBEA",
-    "npish_comp": "W152RC1A027NBEA", "gov_comp": "A194RC1A027NBEA",
-    "noncorp_nva": "W461RC1A027NBEA", "housing_gva": "A2009C1A027NBEA",
+    "hh_nva": "W504RC1A027NBEA", "hh_comp": "W151RC1A027NBEA",
 }
 
 
@@ -659,6 +657,11 @@ def load_payouts(d):
     for y, v in q.items():
         if len(v) == 4 and y not in sp_b:
             sp_b[y], sp_d[y] = sum(a for a, _ in v), sum(b for _, b in v)
+    fed = {}
+    for x in rows("feds2017_gross_equity"):
+        fed.setdefault(int(x["quarter"][:4]), []).append(
+            (float(x["gross_issuance_pct_gdp"]), float(x["gross_retirements_pct_gdp"])))
+    fed = {y: [sum(c) for c in zip(*v)] for y, v in fed.items() if len(v) == 4}
     out = []
     for y in range(1946, LAST + 1):
         gdp, div, iss = d["gdp"][y], d["n_div"][y], net[y]
@@ -675,6 +678,8 @@ def load_payouts(d):
             "sp500_buybacks_bn": sp_b.get(y), "sp500_dividends_bn": sp_d.get(y),
             "sp500_gross_payout_pct_gdp": pct(sp_b[y] + sp_d[y], gdp) if y in sp_b else None,
             "sp500_buybacks_pct_gdp": pct(sp_b[y], gdp) if y in sp_b else None,
+            "fed2017_gross_issuance_pct_gdp": fed[y][0] if y in fed else None,
+            "fed2017_gross_retirements_pct_gdp": fed[y][1] if y in fed else None,
         })
     return out
 
@@ -795,7 +800,9 @@ def usable_start(ser):
 def t_peers():
     body = []
     dens = {"USA": annual("jilpt_union_density", "usa"), "DEU": annual("jilpt_union_density", "germany"),
-            "GBR": annual("jilpt_union_density", "uk"), "FRA": annual("jilpt_union_density", "france")}
+            "GBR": annual("jilpt_union_density", "uk"), "FRA": annual("jilpt_union_density", "france"),
+            "CAN": annual("jilpt_union_density_databook2026", "canada"),
+            "JPN": annual("jilpt_union_density_databook2026", "japan")}
     for c, (pwt, wid) in PEERS.items():
         ls = fred(f"LABSHP{pwt}156NRUG", 100)
         st = usable_start(ls)
@@ -990,6 +997,21 @@ def check_manifest():
     return len(names)
 
 
+def check_no_missing_rows():
+    """A dropped row shifts every later value (it happened once: see verification.csv)."""
+    for n in raw_files():
+        if n.startswith("fred_"):
+            t = rows(n[:-4])
+            if "year" in t[0]:
+                ys = [int(x["year"]) for x in t]
+                if ys != list(range(ys[0], ys[-1] + 1)):
+                    raise AuditError(f"missing or repeated year: {n}")
+            else:
+                ds = [int(x["date"][:4]) * 4 + (int(x["date"][5:7]) - 1) // 3 for x in t]
+                if ds != list(range(ds[0], ds[-1] + 1)):
+                    raise AuditError(f"missing or repeated quarter: {n}")
+
+
 def check_second_captures():
     with (RAW / "second_captures.csv").open(encoding="utf-8", newline="") as h:
         pts = list(csv.DictReader(h))
@@ -1039,6 +1061,12 @@ def check_identities():
     for y, v in q_to_annual(q).items():
         if abs(v - n[y]) > 1:
             raise AuditError(f"net equity issuance {y}")
+    # Fed 2017 gross equity file: quarterly flow over annual-rate GDP, so four quarters sum to a year
+    p = {x["year"]: x for x in load_payouts(d)}
+    for y in (1997, 1998, 1999):
+        gap = p[y]["fed2017_gross_issuance_pct_gdp"] - p[y]["fed2017_gross_retirements_pct_gdp"]
+        if abs(gap - p[y]["net_issuance_pct_gdp"]) > 0.16:
+            raise AuditError(f"gross and net equity issuance {y}")
     t, s = (annual("tpc_cbo_avg_tax_rate_total", c) for c in ("all", "highest"))
     sh = {x["year"]: x for x in rows("tpc_cbo_income_share_before")}
     rt = {x["year"]: x for x in rows("tpc_cbo_avg_tax_rate_total")}
@@ -1087,6 +1115,7 @@ def check_snapshot():
 
 def check():
     n = check_manifest()
+    check_no_missing_rows()
     pts = check_second_captures()
     worst = check_identities()
     snap = check_snapshot()

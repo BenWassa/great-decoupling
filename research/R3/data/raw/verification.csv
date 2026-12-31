@@ -1,0 +1,101 @@
+file,method,points_checked,mismatches,resolution,checked_on
+auten_splinter_2024_a1.csv,Compared with AS 2025 update for unchanged years; 2019 levels compared with PSZ 2026 text,1962-2019,0,none needed,2026-12-31
+auten_splinter_2025_update_a1.csv,Second full fetch of four columns,1967-2022,0,none needed,2026-12-31
+bls_ted_nfb_labor_share_pct.csv,Compared with BLS index PRS85006173: constant ratio through 2021Q3; later quarters differ by up to 0.4 points because the index is a newer vintage,"318 quarters, 1947Q1-2026Q2",0,none needed,2026-12-31
+bls_ted_union_members_pct.csv,"Compared with unionstats all-worker rate (same survey, separate tabulation)",43 years; equal or within 0.2 points in every year,0,none needed,2026-12-31
+bls_work_stoppages.csv,"Second fetch with a different prompt (42 values saved in second_captures.csv, tested by script)",42 values,0,none needed,2026-12-31
+cbo_published_top1.csv,Compared with TPC reprint of CBO (9.0 in 1979) and across editions,2 of 5 rows; the rest are single reads of CBO text,0,none needed,2026-12-31
+census_p60_249_a2.csv,Five shares sum to 100 within 0.2; Gini equals FRED series,47 years,0,none needed,2026-12-31
+ceo_ratio_other_sources.csv,Second fetch asking for exact quotes,4 of 4 values,0,none needed,2026-12-31
+crs_rl32553_a1.csv,"Second fetch with a different prompt (27 values saved in second_captures.csv, tested by script)",27 values,0,1930-1947 rows print two figures without clear columns. Assigned by arithmetic; 1930-1938 kept only as percent of employed,2026-12-31
+crs_rtw_states.csv,"Second fetch with a different prompt, every row",24 states,0,none needed,2026-12-31
+dol_minimum_wage.csv,"Second fetch with a different prompt (23 values saved in second_captures.csv, tested by script)",23 values,0,"A cell for another worker group ($1.00, Feb 1970) looks like a page error. That column is not used",2026-12-31
+epi_ceo_fig_a.csv,Second fetch 1973-1995; 1978 compared with EPI Table 1,23 years; 1 mismatch,1,"1978 granted ratio: Figure A prints 24.8, Table 1 prints 22.8. 22.8 fits the constant granted/realized factor. Raw kept as printed; 1978 granted start is not used in a finding",2026-12-31
+epi_ceo_top01_fig_e.csv,"Second fetch with a different prompt (11 values saved in second_captures.csv, tested by script)",11 values,0,none needed,2026-12-31
+epi_unionstats_all_1973_2019.csv,"Overlap with unionstats.com 1980, 1981, 1983; rates recomputed from counts",10 years,0,none needed,2026-12-31
+fed_scf_top1_wealth.csv,"Second fetch with a different prompt (22 values saved in second_captures.csv, tested by script)",22 values,0,none needed,2026-12-31
+fed_wealth_top1_compare_2020.csv,"Second fetch with a different prompt (18 values saved in second_captures.csv, tested by script)",18 values,0,none needed,2026-12-31
+feds2017_gross_equity.csv,"Second fetch with a different prompt (82 values saved in second_captures.csv, tested by script)",82 values,0,none needed,2026-12-31
+fred_A030RC1A027NBEA.csv,Accounting identity: GDP = GDI + statistical discrepancy,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A032RC1A027NBEA.csv,"Range check: national income less net domestic income must equal net foreign income less the statistical discrepancy, and move smoothly; no independent component captured","97 years, difference reviewed",0,none needed,2026-12-31
+fred_A038RC1A027NBEA.csv,Accounting identity: wages + supplements = compensation,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A041RC1A027NBEA.csv,Accounting identity: private operating surplus = net interest + transfers + proprietors + rental + corporate profits,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A048RC1A027NBEA.csv,Accounting identity: private operating surplus = net interest + transfers + proprietors + rental + corporate profits,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A054RC1A027NBEA.csv,Accounting identity: corporate profits = tax + net dividends + undistributed; and corporate value added identity,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A108RC1A027NBEA.csv,Accounting identity: GDI = compensation + production taxes - subsidies + private operating surplus + government enterprise surplus + depreciation,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A4102C1A027NBEA.csv,Accounting identity: wages + supplements = compensation,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A4302C0A173NBEA.csv,"Second fetch with a different prompt (11 values saved in second_captures.csv, tested by script)",11 values,0,none needed,2026-12-31
+fred_A438RC1A027NBEA.csv,Accounting identity: corporate gross value added = sum of six components,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A442RC1A027NBEA.csv,Accounting identity: corporate gross value added = sum of six components,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A445RC1A027NBEA.csv,Accounting identity: corporate profits = tax + net dividends + undistributed; and corporate value added identity,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A449RC1A027NBEA.csv,Accounting identity: corporate profits = tax + net dividends + undistributed; and corporate value added identity,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A4501C0A173NBEA.csv,"Second fetch with a different prompt (10 values saved in second_captures.csv, tested by script)",10 values,0,none needed,2026-12-31
+fred_A451RC1A027NBEA.csv,Accounting identity: corporate gross value added = sum of six components,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A453RC1A027NBEA.csv,Accounting identity: corporate gross value added = sum of six components,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A455RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value added = sum of six components; compensation share also matches the BLS index PRS88003173 to within 0.15 percent,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A460RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value added = sum of six components; compensation share also matches the BLS index PRS88003173 to within 0.15 percent,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_A463RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value added = sum of six components; compensation share also matches the BLS index PRS88003173 to within 0.15 percent,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_B029RC1A027NBEA.csv,Accounting identity: private operating surplus = net interest + transfers + proprietors + rental + corporate profits,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_B456RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value added = sum of six components; compensation share also matches the BLS index PRS88003173 to within 0.15 percent,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_B465RC1A027NBEA.csv,Accounting identity: nonfinancial profits = tax + net dividends + undistributed,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_B467RC1A027NBEA.csv,Accounting identity: nonfinancial profits = tax + net dividends + undistributed,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_B471RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value added = sum of six components; compensation share also matches the BLS index PRS88003173 to within 0.15 percent,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_BOGZ1FA105050005A.csv,"Second fetch with a different prompt (17 values saved in second_captures.csv, tested by script)",17 values,0,none needed,2026-12-31
+fred_DPCERG3A086NBEA.csv,"Second fetch with a different prompt (20 values saved in second_captures.csv, tested by script)",20 values,0,none needed,2026-12-31
+fred_GDIA.csv,Accounting identity: GDI = compensation + production taxes - subsidies + private operating surplus + government enterprise surplus + depreciation,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_GDICOMPA.csv,Accounting identity: GDI = compensation + production taxes - subsidies + private operating surplus + government enterprise surplus + depreciation,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_GDICONSPA.csv,Accounting identity: GDI = compensation + production taxes - subsidies + private operating surplus + government enterprise surplus + depreciation,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_GDINOSA.csv,Accounting identity: net operating surplus = private + government enterprise surplus,"67 years, 1959-2025",0,none needed,2026-12-31
+fred_GDISUBSA.csv,Accounting identity: GDI = compensation + production taxes - subsidies + private operating surplus + government enterprise surplus + depreciation,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_GDITAXESA.csv,Accounting identity: GDI = compensation + production taxes - subsidies + private operating surplus + government enterprise surplus + depreciation,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_GDPA.csv,Accounting identity: GDP = GDI + statistical discrepancy,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_GINIALLRH.csv,Compared with Census P60-249 Table A-2,"46 years, 1967-2012 (2013 differs by design: old and new income questions)",0,2013: 0.482 (new questions) against 0.476 (old questions). Both kept,2026-12-31
+fred_LABSHPCAA156NRUG.csv,"Second fetch at 12 years, then full re-read 1955-2023; Second fetch with a different prompt (12 values saved in second_captures.csv, tested by script)",69 years; first capture had every year from 1962 on shifted by one,62,One repeated row had been dropped in the first capture. File rebuilt from the full re-read. A test for missing years was added,2026-12-31
+fred_LABSHPDEA156NRUG.csv,"Second fetch with a different prompt (11 values saved in second_captures.csv, tested by script)",11 values,0,none needed,2026-12-31
+fred_LABSHPFRA156NRUG.csv,"Second fetch with a different prompt (12 values saved in second_captures.csv, tested by script)",12 values,0,none needed,2026-12-31
+fred_LABSHPGBA156NRUG.csv,"Second fetch with a different prompt (12 values saved in second_captures.csv, tested by script)",12 values,0,none needed,2026-12-31
+fred_LABSHPJPA156NRUG.csv,"Second fetch with a different prompt (11 values saved in second_captures.csv, tested by script)",11 values,0,none needed,2026-12-31
+fred_LABSHPUSA156NRUG.csv,"Second fetch with a different prompt (15 values saved in second_captures.csv, tested by script)",15 values,0,none needed,2026-12-31
+fred_NCBCEBA027N.csv,Mean of four quarterly annual rates must equal the annual series,"48 years, 1978-2025",0,none needed,2026-12-31
+fred_NCBCEBQ027S.csv,Mean of four quarterly annual rates must equal the annual series,"48 years, 1978-2025",0,none needed,2026-12-31
+fred_PRS85006173.csv,Compared with BLS percent level (TED table): constant ratio through 2021Q3,"299 quarters, 1947Q1-2021Q3",0,none needed,2026-12-31
+fred_PRS88003173.csv,Compared with BEA nonfinancial corporate compensation / value added: constant ratio,"79 years, 1947-2025",0,none needed,2026-12-31
+fred_W151RC1A027NBEA.csv,"Second fetch with a different prompt (20 values saved in second_captures.csv, tested by script)",20 values,0,none needed,2026-12-31
+fred_W260RC1A027NBEA.csv,Accounting identity: GDI = compensation + production taxes - subsidies + private operating surplus + government enterprise surplus + depreciation,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_W272RC1A027NBEA.csv,Accounting identity: private operating surplus = net interest + transfers + proprietors + rental + corporate profits,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_W274RC1A027NBEA.csv,Accounting identity: corporate profits = tax + net dividends + undistributed; and corporate value added identity,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_W321RC1A027NBEA.csv,Accounting identity: corporate gross value added = sum of six components,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_W323RC1A027NBEA.csv,Accounting identity: corporate gross value added = sum of six components,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_W325RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value added = sum of six components; compensation share also matches the BLS index PRS88003173 to within 0.15 percent,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_W327RC1A027NBEA.csv,Accounting identity: nonfinancial corporate gross value added = sum of six components; compensation share also matches the BLS index PRS88003173 to within 0.15 percent,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_W332RC1A027NBEA.csv,Accounting identity: nonfinancial profits = tax + net dividends + undistributed,"97 years, 1929-2025",0,none needed,2026-12-31
+fred_W504RC1A027NBEA.csv,"Second fetch with a different prompt (20 values saved in second_captures.csv, tested by script)",20 values,0,none needed,2026-12-31
+fred_WFRBSB50215.csv,Four wealth groups must sum to 100 within 0.15,"149 quarters, 1989Q3-2026Q3",0,none needed,2026-12-31
+fred_WFRBSN09161.csv,Four wealth groups must sum to 100 within 0.15,"149 quarters, 1989Q3-2026Q3",0,none needed,2026-12-31
+fred_WFRBSN40188.csv,Four wealth groups must sum to 100 within 0.15,"149 quarters, 1989Q3-2026Q3",0,none needed,2026-12-31
+fred_WFRBST01134.csv,"Four wealth groups must sum to 100 within 0.15; Second fetch with a different prompt (9 values saved in second_captures.csv, tested by script)","149 quarters, 1989Q3-2026Q3",0,none needed,2026-12-31
+fred_WFRBSTP1300.csv,"Second fetch with a different prompt (15 values saved in second_captures.csv, tested by script)",15 values,0,none needed,2026-12-31
+frydman_saks_fig1.csv,"Second fetch with a different prompt (17 values saved in second_captures.csv, tested by script)",17 values,0,none needed,2026-12-31
+jilpt_union_density.csv,"Second fetch with a different prompt (25 values saved in second_captures.csv, tested by script)",25 values,0,none needed,2026-12-31
+jilpt_union_density_databook2026.csv,"USA column equals the separate English table; Japan and Canada read once; Second fetch with a different prompt (8 values saved in second_captures.csv, tested by script)",8 of 24 values,0,none needed,2026-12-31
+minneapolisfed_cpi_u.csv,Compared with 12-month means of FRED CPIAUCNS,"1938-1947, 2024, 2025 (11 months, October missing)",0,none needed,2026-12-31
+spdji_buybacks_annual.csv,Four quarters sum to the calendar year within 0.03 (buybacks and dividends),all years with four quarters in the files,0,none needed,2026-12-31
+spdji_buybacks_quarterly.csv,Four quarters sum to the calendar year within 0.03 (buybacks and dividends),all years with four quarters in the files,0,none needed,2026-12-31
+top1_dispute_published.csv,Levels compared with AS Table A1 and WID; component figures re-read in the source text,"levels 10 of 10; components read twice, no independent table",0,none needed,2026-12-31
+tpc_cbo_avg_tax_rate_total.csv,Income-weighted group rates reproduce the all-household and top-quintile rates; earlier TPC edition compared,"42 years, 1979-2020",0,none needed,2026-12-31
+tpc_cbo_income_share_before.csv,Used as weights in the tax-rate identity; top 1 percent compared with CBO text for 1979,42 years,0,none needed,2026-12-31
+tpc_cbo_tax_rate_by_type.csv,Four tax types sum to the total rate within 0.2,"45 years, 1979-2023, both groups",0,none needed,2026-12-31
+tpc_corporate_top_rate.csv,"Second fetch with a different prompt, every rate row",31 periods,0,none needed,2026-12-31
+tpc_individual_top_rate.csv,"Compared with FRED IITTRHB (IRS), 1913-2018",106 years,0,none needed,2026-12-31
+unionstats_all.csv,"Private + public = all for employment, members, covered; rates recomputed from counts","45 years, 1980-2025",0,none needed,2026-12-31
+unionstats_private.csv,"Private + public = all for employment, members, covered; rates recomputed from counts","45 years, 1980-2025",0,none needed,2026-12-31
+unionstats_public.csv,"Private + public = all for employment, members, covered; rates recomputed from counts","45 years, 1980-2025",0,none needed,2026-12-31
+wid_owid_can_top1_pretax.csv,"Second fetch with a different prompt (5 values saved in second_captures.csv, tested by script)",5 values,0,none needed,2026-12-31
+wid_owid_deu_top1_pretax.csv,"Second fetch with a different prompt (4 values saved in second_captures.csv, tested by script)",4 values,0,none needed,2026-12-31
+wid_owid_fra_top1_pretax.csv,"Second fetch with a different prompt (5 values saved in second_captures.csv, tested by script)",5 values,0,none needed,2026-12-31
+wid_owid_gbr_top1_pretax.csv,"Second fetch with a different prompt (4 values saved in second_captures.csv, tested by script)",4 values,0,none needed,2026-12-31
+wid_owid_jpn_top1_pretax.csv,"No second source found; three isolated years, not used in any finding",0,0,none needed,2026-12-31
+wid_owid_us_top10_pretax.csv,"Second fetch with a different prompt (6 values saved in second_captures.csv, tested by script)",6 values,0,none needed,2026-12-31
+wid_owid_us_top1_posttax.csv,"Second fetch with a different prompt (12 values saved in second_captures.csv, tested by script)",12 values,0,none needed,2026-12-31
+wid_owid_us_top1_pretax.csv,"Second fetch with a different prompt (9 values saved in second_captures.csv, tested by script)",9 values,0,none needed,2026-12-31
+wid_owid_us_wealth_top1.csv,"Second fetch with a different prompt (19 values saved in second_captures.csv, tested by script)",19 values,0,none needed,2026-12-31
