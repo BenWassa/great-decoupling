@@ -8,7 +8,7 @@ Follows `data/methodology.md`. "Typical worker" always means the median of a sta
 | --- | --- | --- | --- | --- |
 | R1-D001 | Nonfarm business (NFB) output per hour (`nfb_gross`) | Real value added / hours of all persons, including self-employed | 1947 to 2025 | Gross of depreciation. Excludes farms, government, nonprofits and households |
 | R1-D002 | Business output per hour (`business_gross`) | As above, plus farms. Computed as compensation / unit labor cost | 1947 to 2025 | Used so that all parts share one vintage |
-| R1-D003 | Net productivity, total economy (`total_econ_net_epi`) | Net domestic product / hours of all persons | 1948 to 2025 | EPI construction from BLS and BEA data. Not an official series |
+| R1-D003 | Net productivity, total economy (`total_econ_net_epi`) | *Nominal* net domestic product / hours of all persons, deflated by a consumer price index | 1948 to 2025 | EPI construction from BLS and BEA data. Not an official series and **not real net output**. [EPI](https://www.epi.org/productivity-pay-gap/) calls it "effective" productivity: CPI-U to 1966, CPI-U-X1 to 1977, CPI-U-RS to 1999, chained CPI from 2000 (the D016 splice). Real net output is D004 |
 | R1-D004 | GDP and NDP per employee hour | BEA real GDP or NDP / BEA hours of full-time and part-time employees | 1948 to 2022 | Own ratio. Output includes the self-employed, hours do not. Hours series ends in 2022 |
 | R1-D005 | Total factor productivity | Real value added / combined labor and capital input, private NFB | 1948 to 2025 | Not output per hour. Used only in break tests |
 
@@ -19,11 +19,12 @@ Follows `data/methodology.md`. "Typical worker" always means the median of a sta
 | R1-D006 | Mean hourly compensation, NFB (`mean_comp_nfb`) | All persons. Wages, employer benefits and taxes, imputed proprietor labor income | 1947 to 2025 | Median pay, take-home pay |
 | R1-D007 | Mean hourly wage, NFB, approximate | D006 x economy-wide wage share of compensation (BEA) | 1947 to 2025 | An official NFB wage series |
 | R1-D008 | Production and nonsupervisory wage | Mean, private payroll jobs, about 80% of private employees. Cash wages only | 1964 to 2025 | A median. It excludes higher-paid jobs by definition |
-| R1-D009 | Typical-worker compensation (EPI) | D008 raised by a compensation-to-wage ratio, deflated by EPI | 1948 to 2025 | Observed total compensation of typical workers |
+| R1-D009 | Typical-worker compensation (EPI) | D008 raised by a compensation-to-wage ratio, deflated by the same index as D003 | 1948 to 2025 | Observed total compensation of typical workers |
 | R1-D010 | Median hourly wage (EPI, from CPS) | Wage and salary workers, all hours. Wages only | 1979 to 2025 | Median compensation |
 | R1-D011 | Median usual weekly earnings (BLS, CPS) | Full-time wage and salary workers 16+. Wages only | 1979 to 2025 | An hourly rate, or all workers |
 | R1-D012 | Net compensation per worker (SSA) | Everyone with any reported wage in the year. Annual net compensation as SSA defines it | 1991 to 2025, no 2024 median | An hourly rate. Changes in hours move it |
 | R1-D013 | Mean compensation per employee hour, total economy | BEA compensation of employees / BEA employee hours | 1948 to 2022 | D006. No self-employed |
+| R1-D020 | Median annual earnings, full-time year-round, by sex (Census, `census_ft_men`, `census_ft_women`) | People 15 and over (14 before 1980) who worked 35 hours or more a week and 50 weeks or more. Wages and net self-employment income | 1960 to 2025 | An hourly rate, all workers, or compensation. Not a median for both sexes together: none is printed |
 
 ## Price indexes
 
@@ -50,3 +51,5 @@ Follows `data/methodology.md`. "Typical worker" always means the median of a sta
 | R1-X006 | Output-price pay called buying power | It is a producer measure |
 | R1-X007 | A gap in cumulative percent read as dollars taken from workers | It is a difference of two growth rates |
 | R1-X008 | UK and US gap levels ranked against each other | Whole economy against NFB, different deflators |
+| R1-X009 | EPI net productivity (D003) against pay deflated by anything but the same spliced CPI | One side carries a different price index |
+| R1-X010 | An average of the men's and women's medians called the median worker | A median of the whole cannot be made from two medians |

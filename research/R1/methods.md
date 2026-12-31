@@ -7,11 +7,12 @@ All steps are in [scripts/r1_analysis.py](scripts/r1_analysis.py). Standard libr
 - **Capture.** The research shell has no route to data sites. Each page was read with a web reader and its values were transcribed to CSV. Hashes therefore protect our extract, not the publisher's file. Every extract has a second check in [verification.csv](data/raw/verification.csv).
 - **Annual values.** Mean of four quarters or twelve months. A year with a missing period is dropped. CPI-U has no 2025 value for that reason. BLS fills October 2025 itself inside its real compensation series.
 - **No splices of ours.** The chained CPI and CPI-U-RS splices were made by Census and BLS.
+- **Census medians by sex.** Three tables are used, never spliced. P60-249 (2013 dollars) and the 2021-dollar table are used as printed. The 2022-dollar table is turned back into each year's own dollars with the Census index, so that PCE and output prices can be applied. The error from this step is below 0.2% of the level over any span (source_checks.csv). Series ending in `_joined` add 2023, 2024 and 2025 from three later reports, each in its own year's dollars as first published. They are kept apart from the single-table series.
 - **EPI median.** Published as cumulative real change since 1979. It is multiplied by the chained CPI to recover a nominal index, then deflated by each price index. EPI says it uses an extended chained CPI-U. That it equals the Census splice is our assumption.
 
 ## Growth grid
 
-For 41 definitions, every start year from 1947 (or the first year available) to 2010, and end years 2019, 2024 and 2025 (2019 and 2022 where BEA hours are used):
+For 56 definitions, every start year from 1947 (or the first year available) to 2010, and end years 2019, 2024 and 2025. Where BEA hours are used the ends are 2019 and 2022. Census medians end in 2013, 2019, 2021 or 2022 within one table, and in 2024 and 2025 when joined:
 
 - cumulative growth = 100 x (X_end / X_start - 1)
 - annual rate = 100 x ln(X_end / X_start) / years
@@ -47,7 +48,9 @@ This has the form of the Bivens and Mishel (2015) and Stansbury and Summers (201
 
 **Question 2: did the slope of the gap's level change?** One kink in the trend of the log gap, same scan. The gap is very persistent (AR(1) of 0.8 to 0.98 around trend), so p-values are given under two nulls: a trend with AR(1) errors, and a random walk. The random-walk version is the safer one.
 
-A break year *k* means the old regime ends in *k*. Seeds are fixed. The same tests run on productivity and pay separately, to show which side moved.
+A break year *k* means the old regime ends in *k*. Seeds are fixed. The same tests run on productivity and pay separately, to show which side moved. Mean pay is also tested from 1960, to match the Census years.
+
+**Many tests.** The main test (10% trimming, longest sample) is run on 25 gap series and 14 pay or productivity series. [multiple_testing.csv](data/processed/multiple_testing.csv) gives Holm's correction and the Benjamini-Hochberg false discovery rate inside each group. If the smallest of 25 p-values is 0.05, Holm turns it into 1.00. With 25 tests and no true breaks, about one result at or below 0.05 is expected. The series overlap heavily, so Holm is cautious here. Even counting only the two sexes, 0.055 becomes 0.11.
 
 ## Co-movement
 

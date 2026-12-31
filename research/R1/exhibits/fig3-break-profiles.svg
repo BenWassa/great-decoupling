@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" role="img" aria-label="Break-year support by definition" font-family="system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 784" role="img" aria-label="Break-year support by definition" font-family="system-ui, sans-serif">
 <title>Break-year support by definition</title>
-<desc>Four panels of F statistics by candidate year</desc>
-<rect width="860" height="560" fill="#ffffff"/>
+<desc>Six panels of F statistics by candidate year</desc>
+<rect width="860" height="784" fill="#ffffff"/>
 <text x="16.0" y="28.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">How strongly each year is supported as a break in the gap's growth rate</text>
-<text x="16.0" y="48.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">F statistic for a mean shift after each candidate year, 10% trimming, data to 2025</text>
+<text x="16.0" y="48.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">F statistic for a mean shift after each candidate year, 10% trimming, data to 2025 unless noted</text>
 <text x="16.0" y="92.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Mean comp., output prices</text>
 <line x1="52" x2="422" y1="274.0" y2="274.0" stroke="#e4e4e4"/>
 <text x="44.0" y="278.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">0</text>
@@ -76,5 +76,41 @@
 <text x="626.6" y="515.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1980</text>
 <text x="732.3" y="515.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2000</text>
 <text x="838.0" y="515.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2020</text>
-<text x="16.0" y="548.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">A peak below the dashed line is not a statistically supported break. Source: data/processed/break_profiles.csv.</text>
+<text x="16.0" y="540.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Median full-time man, chained CPI (to 2022)</text>
+<line x1="52" x2="422" y1="722.0" y2="722.0" stroke="#e4e4e4"/>
+<text x="44.0" y="726.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="52" x2="422" y1="661.3" y2="661.3" stroke="#e4e4e4"/>
+<text x="44.0" y="665.3" font-size="11" fill="#666666" text-anchor="end" font-weight="400">10</text>
+<line x1="52" x2="422" y1="600.6" y2="600.6" stroke="#e4e4e4"/>
+<text x="44.0" y="604.6" font-size="11" fill="#666666" text-anchor="end" font-weight="400">20</text>
+<line x1="52" x2="422" y1="656.7" y2="656.7" stroke="#666666" stroke-dasharray="4 4"/>
+<text x="422.0" y="651.7" font-size="11" fill="#666666" text-anchor="end" font-weight="400">5% bootstrap cutoff</text>
+<line x1="173.6" x2="173.6" y1="552" y2="722" stroke="#b0b0b0"/>
+<text x="169.6" y="562.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">1973</text>
+<path d="M141.9 716.1 L147.1 715.3 L152.4 702.3 L157.7 685.0 L163.0 697.2 L168.3 684.5 L173.6 677.3 L178.9 682.0 L184.1 693.4 L189.4 703.0 L194.7 697.4 L200.0 695.6 L205.3 695.0 L210.6 695.8 L215.9 698.8 L221.1 698.2 L226.4 707.5 L231.7 704.9 L237.0 703.7 L242.3 700.4 L247.6 699.7 L252.9 703.4 L258.1 706.9 L263.4 714.9 L268.7 710.3 L274.0 715.7 L279.3 716.4 L284.6 716.3 L289.9 716.1 L295.1 717.8 L300.4 714.5 L305.7 711.1 L311.0 714.1 L316.3 718.1 L321.6 718.8 L326.9 719.9 L332.1 720.8 L337.4 722.0 L342.7 721.1 L348.0 720.9 L353.3 721.9 L358.6 722.0 L363.9 722.0 L369.1 721.6 L374.4 720.8 L379.7 721.5 L385.0 721.9 L390.3 721.8 L395.6 721.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"><title>Median full-time man, chained CPI (to 2022)</title></path>
+<circle cx="173.6" cy="677.3" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="181.6" y="670.3" font-size="12" fill="#191919" text-anchor="start" font-weight="400">best: 1973</text>
+<text x="104.9" y="739.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1960</text>
+<text x="210.6" y="739.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1980</text>
+<text x="316.3" y="739.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2000</text>
+<text x="422.0" y="739.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2020</text>
+<text x="432.0" y="540.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Median full-time woman, chained CPI (to 2022)</text>
+<line x1="468" x2="838" y1="722.0" y2="722.0" stroke="#e4e4e4"/>
+<text x="460.0" y="726.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="468" x2="838" y1="661.3" y2="661.3" stroke="#e4e4e4"/>
+<text x="460.0" y="665.3" font-size="11" fill="#666666" text-anchor="end" font-weight="400">10</text>
+<line x1="468" x2="838" y1="600.6" y2="600.6" stroke="#e4e4e4"/>
+<text x="460.0" y="604.6" font-size="11" fill="#666666" text-anchor="end" font-weight="400">20</text>
+<line x1="468" x2="838" y1="654.7" y2="654.7" stroke="#666666" stroke-dasharray="4 4"/>
+<text x="838.0" y="649.7" font-size="11" fill="#666666" text-anchor="end" font-weight="400">5% bootstrap cutoff</text>
+<line x1="589.6" x2="589.6" y1="552" y2="722" stroke="#b0b0b0"/>
+<text x="585.6" y="562.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">1973</text>
+<path d="M557.9 719.1 L563.1 720.3 L568.4 718.3 L573.7 716.1 L579.0 719.7 L584.3 720.3 L589.6 721.2 L594.9 718.5 L600.1 721.0 L605.4 721.3 L610.7 721.7 L616.0 721.2 L621.3 721.1 L626.6 720.9 L631.9 722.0 L637.1 720.1 L642.4 720.5 L647.7 720.1 L653.0 718.7 L658.3 718.6 L663.6 717.3 L668.9 717.7 L674.1 714.7 L679.4 714.8 L684.7 715.8 L690.0 718.4 L695.3 718.3 L700.6 718.2 L705.9 719.4 L711.1 717.7 L716.4 714.7 L721.7 715.0 L727.0 719.2 L732.3 720.2 L737.6 717.7 L742.9 719.0 L748.1 721.4 L753.4 722.0 L758.7 721.4 L764.0 720.8 L769.3 721.9 L774.6 721.9 L779.9 721.4 L785.1 719.8 L790.4 717.5 L795.7 716.9 L801.0 719.3 L806.3 719.9 L811.6 721.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"><title>Median full-time woman, chained CPI (to 2022)</title></path>
+<circle cx="716.4" cy="714.7" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="724.4" y="707.7" font-size="12" fill="#191919" text-anchor="start" font-weight="400">best: 1997</text>
+<text x="520.9" y="739.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1960</text>
+<text x="626.6" y="739.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1980</text>
+<text x="732.3" y="739.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2000</text>
+<text x="838.0" y="739.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2020</text>
+<text x="16.0" y="772.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">A peak below the dashed line is not a statistically supported break. Source: data/processed/break_profiles.csv.</text>
 </svg>

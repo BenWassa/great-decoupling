@@ -134,6 +134,18 @@ def load():
         "median_weekly_women_cps": by_year(column(cps, "women_real_LEU0252882800A")),
         "mean_comp_business": q["RCPHBS"],
     }
+    # Census medians of full-time, year-round workers. Two tables are used as printed. The third
+    # is turned back into each year's own dollars with the Census index it was built on, so that
+    # other price indexes can be applied. Own-year figures for 2023 to 2025 come from later reports.
+    own = "census_ftyr_own_year_dollars_2022_2025.csv"
+    for sex in ("men", "women"):
+        c = sex + "_median_"
+        real_only["census_ft_%s_2013usd" % sex] = by_year(column("census_p60-249_tableA4_ftyr.csv", c + "2013usd"))
+        real_only["census_ft_%s_2021usd" % sex] = by_year(column("census_slides_2022_ftyr_2021usd.csv", c + "2021usd"))
+        x = by_year(column("census_slides_2023_ftyr_2022usd.csv", c + "2022usd"))
+        nominal["census_ft_" + sex] = {y: v * ccpi[y] / ccpi[2022] for y, v in x.items()}
+        late = by_year(column(own, sex + "_median"))
+        nominal["census_ft_%s_joined" % sex] = {**nominal["census_ft_" + sex], **late}
     return {"q": q, "a": a, "prod": prod, "nominal": nominal, "defl": defl,
             "real_only": real_only, "wage_share": share}
 
@@ -164,25 +176,36 @@ GRID += [("nfb_gross", "typical_comp_epi", "as_published"),
          ("nfb_gross", "median_weekly_women_cps", "as_published"),
          ("business_gross", "mean_comp_business", "as_published"),
          ("total_econ_net_epi", "typical_comp_epi", "as_published"),
-         ("total_econ_net_epi", "mean_comp_nfb", "bls_consumer"),
-         ("total_econ_net_epi", "mean_comp_nfb", "pce"),
-         ("total_econ_net_epi", "mean_comp_nfb", "nfb_output"),
+         # EPI deflates its productivity by a spliced CPI, so only that index matches it
+         ("total_econ_net_epi", "mean_comp_nfb", "c_cpi_u_ext"),
          ("total_econ_net_epi", "median_hourly_wage_epi", "c_cpi_u_ext"),
-         ("total_econ_net_epi", "median_hourly_wage_epi", "pce"),
          ("gdp_per_employee_hour", "mean_comp_all_employees", "pce"),
          ("ndp_per_employee_hour", "mean_comp_all_employees", "bls_consumer"),
          ("ndp_per_employee_hour", "mean_comp_all_employees", "pce"),
          ("ndp_per_employee_hour", "mean_comp_all_employees", "ndp_implicit"),
          ("nfb_gross", "ssa_median_annual", "pce"),
          ("nfb_gross", "ssa_mean_annual", "pce")]
+GRID += [("nfb_gross", "census_ft_%s%s" % (sex, tail), k) for sex in ("men", "women")
+         for tail, ks in (("_2013usd", ("as_published",)), ("_2021usd", ("as_published",)),
+                          ("", ("c_cpi_u_ext", "pce", "nfb_output")),
+                          ("_joined", ("bls_consumer", "c_cpi_u_ext", "pce", "nfb_output")))
+         for k in ks]
+
+
+def end_years(prod, pay):
+    if "employee_hour" in prod:     # NIPA employee hours stop in 2022
+        return (2019, 2022)
+    if pay.startswith("census_ft"):
+        return {"2013usd": (2013,), "2021usd": (2013, 2019, 2021),
+                "joined": (2024, 2025)}.get(pay.split("_")[-1], (2013, 2019, 2022))
+    return ENDS
 
 
 def grid_rows(d):
     out = []
     for prod, pay, k in GRID:
         P, W = d["prod"][prod], real(d, pay, k)
-        # NIPA employee hours stop in 2022, so those rows end in 2019 and 2022
-        for e in ((2019, 2022) if "employee_hour" in prod else ENDS):
+        for e in end_years(prod, pay):
             for s in range(1947, LAST_START + 1):
                 if not all(y in x for y in (s, e) for x in (P, W)):
                     continue
@@ -536,7 +559,58 @@ def break_series(d):
         ("component: mean comp, BLS consumer", L(real(d, "mean_comp_nfb", "bls_consumer"))),
         ("component: typical comp (EPI)", L(real(d, "typical_comp_epi", "as_published"))),
         ("component: prod/nonsup wage, PCE", L(real(d, "prod_nonsup_wage", "pce"))),
-    ]
+    ] + census_break_series(d, gap, L)
+
+
+def census_break_series(d, gap, L):
+    """Median full-time, year-round pay by sex, and mean pay and productivity over the same years."""
+    out = []
+    for sex in ("men", "women"):
+        c = "census_ft_" + sex
+        lab = "median FT %s" % sex
+        for tail, k, txt in (("_2013usd", "as_published", "CPI-U-RS (P60-249)"),
+                             ("_2021usd", "as_published", "CPI-U-RS (2021 table)"),
+                             ("", "c_cpi_u_ext", "C-CPI-U"), ("", "pce", "PCE"),
+                             ("", "nfb_output", "output price"),
+                             ("_joined", "c_cpi_u_ext", "C-CPI-U, joined")):
+            out.append(("gap: NFB productivity - %s, %s" % (lab, txt), gap("nfb_gross", c + tail, k)))
+        for tail, k, txt in (("_2013usd", "as_published", "CPI-U-RS (P60-249)"),
+                             ("", "c_cpi_u_ext", "C-CPI-U"), ("", "pce", "PCE")):
+            out.append(("component: %s, %s" % (lab, txt), L(real(d, c + tail, k))))
+    late = lambda x: {y: v for y, v in x.items() if y >= 1960}
+    for k, txt in (("bls_consumer", "BLS consumer"), ("pce", "PCE")):
+        out.append(("gap from 1960: NFB productivity - mean comp, " + txt,
+                    late(gap("nfb_gross", "mean_comp_nfb", k))))
+    out.append(("component from 1960: NFB productivity", late(L(d["prod"]["nfb_gross"]))))
+    return out
+
+
+def multiple_testing(gr):
+    """Holm and Benjamini-Hochberg adjustment over the main test of every series (10% trim, longest
+    sample). Tests are strongly related, so Holm is cautious here."""
+    out = []
+    for fam in ("gap", "component"):
+        rs, seen = [], set()
+        for r in gr:
+            if r["series"].startswith(fam) and r["trim"] == "10%" and r["series"] not in seen:
+                seen.add(r["series"])
+                rs.append(r)
+        rs.sort(key=lambda r: r["p_ar1_bootstrap"])
+        n, worst, q = len(rs), 0.0, [0.0] * len(rs)
+        low = 1.0
+        for i in range(n - 1, -1, -1):
+            low = min(low, rs[i]["p_ar1_bootstrap"] * n / (i + 1))
+            q[i] = low
+        for i, r in enumerate(rs):
+            worst = max(worst, min(1.0, r["p_ar1_bootstrap"] * (n - i)))
+            out.append({"family": fam, "n_tests": n, "series": r["series"], "sample": r["sample"],
+                        "best_year": r["best_year"], "p_ar1_bootstrap": r["p_ar1_bootstrap"],
+                        "p_holm": worst, "q_benjamini_hochberg": q[i]})
+    return out
+
+
+MUL_F = ("family", "n_tests", "series", "sample", "best_year", "p_ar1_bootstrap", "p_holm",
+         "q_benjamini_hochberg")
 
 
 BRK_F = ("series", "sample", "trim", "n", "trim_obs", "first_candidate", "last_candidate",
@@ -557,6 +631,8 @@ def break_tables(d, reps=REPS):
     for j, (name, lev) in enumerate(break_series(d)):
         for e, frac in ((2025, 0.10), (2019, 0.10), (2025, 0.15)):
             ys = [y for y in sorted(lev) if y <= e]
+            if e == 2019 and (max(lev) <= e or "joined" in name):
+                continue            # same sample as another row
             if ys != list(range(ys[0], ys[-1] + 1)):
                 raise ValueError("gap in years: " + name)
             x = [lev[b] - lev[a] for a, b in zip(ys, ys[1:])]
@@ -747,6 +823,26 @@ def literature_rows(d):
     return out
 
 
+def epi_deflator_rows(d):
+    """Can EPI's two lines be rebuilt from the deflator its page names? Total growth, percent."""
+    a, W = d["a"], d["nominal"]["prod_nonsup_wage"]
+    h, sh = a["B4701C0A222NBEA"], d["wage_share"]
+    ndp = {y: a["A362RC1A027NBEA"][y] / h[y] for y in h}
+    comp = {y: v / sh[y] for y, v in W.items()}
+    over = lambda x, k: {y: v / d["defl"][k][y] for y, v in x.items() if y in d["defl"][k]}
+    lines = [("net productivity", "EPI table", d["prod"]["total_econ_net_epi"]),
+             ("net productivity", "nominal NDP per employee hour / spliced CPI", over(ndp, "c_cpi_u_ext")),
+             ("net productivity", "nominal NDP per employee hour / NDP price", over(ndp, "ndp_implicit")),
+             ("typical compensation", "EPI table", d["real_only"]["typical_comp_epi"]),
+             ("typical compensation", "wage x BEA benefit ratio / spliced CPI", over(comp, "c_cpi_u_ext")),
+             ("typical compensation", "wage x BEA benefit ratio / BLS consumer", over(comp, "bls_consumer"))]
+    return [{"line": l, "version": v, "start": s, "end": e, "growth_pct": growth(x, s, e),
+             "log_pct_pa": log_rate(x, s, e)}
+            for l, v, x in lines for s, e in ((1948, 1973), (1973, 2019), (1979, 2018), (1979, 2022))
+            if s in x and e in x]
+
+
+EPI_F = ("line", "version", "start", "end", "growth_pct", "log_pct_pa")
 LIT_F = ("source", "measure", "start", "end", "unit", "published", "recomputed_current_data",
          "difference")
 
@@ -821,6 +917,25 @@ def source_checks(d):
     add("EPI net productivity vs own real NDP per employee hour, 1948-2022, annual log rate",
         [log_rate(E, 1948, 2022) - log_rate(m, 1948, 2022)], 0.25,
         "pp per year (hours concepts differ)")
+    T = {}
+    for f, u in (("census_p60-249_tableA4_ftyr.csv", "2013usd"), ("census_slides_2021_ftyr_2020usd.csv", "2020usd"),
+                 ("census_slides_2022_ftyr_2021usd.csv", "2021usd"), ("census_slides_2023_ftyr_2022usd.csv", "2022usd")):
+        T[u] = [by_year(column(f, c)) for c in ("men_median_" + u, "women_median_" + u, "ratio")]
+        add("Census full-time medians, %s: printed ratio = women / men" % u,
+            (w / T[u][0][y] - T[u][2][y] for y, w in T[u][1].items()), 0.0007, "ratio")
+    add("Census 2020-dollar table vs 2021-dollar table, both sexes, 1960-2019, rebased to 1973",
+        (100 * (T["2021usd"][i][y] / v / (T["2021usd"][i][1973] / T["2020usd"][i][1973]) - 1)
+         for i in (0, 1) for y, v in T["2020usd"][i].items() if y < 2020), 0.005, "percent")
+    add("Census P60-249 vs 2021-dollar table, both sexes, 1960-2012, rebased to 1973",
+        (100 * (T["2021usd"][i][y] / v / (T["2021usd"][i][1973] / T["2013usd"][i][1973]) - 1)
+         for i in (0, 1) for y, v in T["2013usd"][i].items() if y < 2013), 0.11, "percent")
+    f = lambda i, y: T["2022usd"][i][y] / T["2021usd"][i][y]
+    add("Census 2022-dollar vs 2021-dollar table: men and women imply the same price factor, 1960-2021",
+        (100 * (f(0, y) / f(1, y) - 1) for y in T["2021usd"][0]), 0.035, "percent")
+    add("Census own-year dollars two ways: 2022-dollar table x Census index vs P60-249 x CPI-U-RS, 1978-2012",
+        (100 * (T["2022usd"][i][y] * d["defl"]["c_cpi_u_ext"][y] / d["defl"]["c_cpi_u_ext"][2022]
+                / (T["2013usd"][i][y] * rs[y] / rs[2013]) - 1)
+         for i in (0, 1) for y in range(1978, 2013)), 0.4, "percent (nearly constant offset)")
     rel = {"OPHNFB": "labor_productivity", "COMPNFB": "hourly_compensation",
            "COMPRNFB": "real_hourly_compensation", "IPDNBS": "output_price_deflator",
            "ULCNFB": "unit_labor_costs"}
@@ -933,10 +1048,12 @@ def charts(d, grid, profiles, breaks):
     names = [("gap: NFB productivity - mean comp, output price", "Mean comp., output prices"),
              ("gap: NFB productivity - mean comp, PCE", "Mean comp., PCE prices"),
              ("gap: NFB productivity - mean comp, BLS consumer", "Mean comp., BLS consumer prices"),
-             ("gap: net productivity - typical comp (EPI)", "Prod./nonsup. comp. (EPI) vs net productivity")]
+             ("gap: net productivity - typical comp (EPI)", "Prod./nonsup. comp. (EPI) vs net productivity"),
+             ("gap: NFB productivity - median FT men, C-CPI-U", "Median full-time man, chained CPI (to 2022)"),
+             ("gap: NFB productivity - median FT women, C-CPI-U", "Median full-time woman, chained CPI (to 2022)")]
     body = [text(16, 28, "How strongly each year is supported as a break in the gap's growth rate", 16, INK, weight="600"),
-            text(16, 48, "F statistic for a mean shift after each candidate year, 10% trimming, data to 2025")]
-    W, H, pw, ph = 860, 560, 370, 170
+            text(16, 48, "F statistic for a mean shift after each candidate year, 10% trimming, data to 2025 unless noted")]
+    W, H, pw, ph = 860, 784, 370, 170
     for i, (key, lab) in enumerate(names):
         ox, oy = 52 + (i % 2) * 416, 104 + (i // 2) * 224
         pts = [(r["candidate_year"], r["f_stat"]) for r in profiles if r["series"] == key]
@@ -958,7 +1075,7 @@ def charts(d, grid, profiles, breaks):
         for x in (1960, 1980, 2000, 2020):
             body.append(text(X(x), oy + ph + 17, str(x), 11, anchor="middle"))
     body.append(text(16, H - 12, "A peak below the dashed line is not a statistically supported break. Source: data/processed/break_profiles.csv.", 11))
-    c = svg(W, H, "Break-year support by definition", "Four panels of F statistics by candidate year", body)
+    c = svg(W, H, "Break-year support by definition", "Six panels of F statistics by candidate year", body)
     return {"fig1-mean-pay-three-deflators.svg": a, "fig2-gap-by-start-year.svg": b,
             "fig3-break-profiles.svg": c}
 
@@ -978,6 +1095,8 @@ def build_all():
         "data/processed/break_tests_growth.csv": csv_text(BRK_F, gr),
         "data/processed/break_tests_level_hinge.csv": csv_text(HIN_F, hi),
         "data/processed/break_profiles.csv": csv_text(PRO_F, pr),
+        "data/processed/multiple_testing.csv": csv_text(MUL_F, multiple_testing(gr)),
+        "data/processed/epi_deflator_check.csv": csv_text(EPI_F, epi_deflator_rows(d)),
         "data/processed/comovement.csv": csv_text(COM_F, comovement_rows(d)),
         "data/processed/peer_uk_us.csv": csv_text(PEER_F, peer_rows(d)),
         "data/processed/old_anchor_reconciliation.csv": csv_text(REC_F, reconcile_old()),

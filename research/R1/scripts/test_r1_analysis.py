@@ -100,6 +100,16 @@ class BreakTests(unittest.TestCase):
         r = r1.test_hinge(list(range(1950, 2020)), y, 0.10, random.Random(4), reps=99)
         self.assertLessEqual(abs(r["best_year"] - 1990), 1)
 
+    def test_multiple_testing_adjustment(self):
+        gr = [{"series": "gap: %d" % i, "trim": "10%", "sample": "x", "best_year": 1, "p_ar1_bootstrap": p}
+              for i, p in enumerate((0.01, 0.04, 0.03, 0.5))]
+        out = r1.multiple_testing(gr)
+        for got, want in zip(out, ((0.01, 0.04, 0.04), (0.03, 0.09, 0.16 / 3), (0.04, 0.09, 0.16 / 3),
+                                   (0.5, 0.5, 0.5))):
+            self.assertAlmostEqual(got["p_ar1_bootstrap"], want[0])
+            self.assertAlmostEqual(got["p_holm"], want[1])
+            self.assertAlmostEqual(got["q_benjamini_hochberg"], want[2])
+
     def test_bootstrap_is_reproducible(self):
         a = r1.ar1_draw(0.5, [-1.0, 1.0], 20, random.Random("x"))
         self.assertEqual(a, r1.ar1_draw(0.5, [-1.0, 1.0], 20, random.Random("x")))
@@ -129,6 +139,40 @@ class Golden(unittest.TestCase):
     def test_epi_median_endpoint(self):
         m = r1.real(self.d, "median_hourly_wage_epi", "c_cpi_u_ext")
         self.assertAlmostEqual(r1.growth(m, 1979, 2025), 30.0, places=6)
+
+    def test_census_medians_as_printed(self):
+        t = lambda f: {r["year"]: r for r in r1.read_csv(r1.RAW / f)}
+        a, b, c = (t(f) for f in ("census_p60-249_tableA4_ftyr.csv", "census_slides_2022_ftyr_2021usd.csv",
+                                  "census_slides_2023_ftyr_2022usd.csv"))
+        for y, m, w in (("1960", 36950, 22419), ("1973", 52421, 29688), ("2000", 50391, 37148),
+                        ("2013", 50033, 39157)):
+            self.assertEqual((float(a[y]["men_median_2013usd"]), float(a[y]["women_median_2013usd"])), (m, w))
+        for y, m, w in (("1960", 43095, 26148), ("1973", 61140, 34626), ("2021", 61180, 51226)):
+            self.assertEqual((float(b[y]["men_median_2021usd"]), float(b[y]["women_median_2021usd"])), (m, w))
+        for y, m, w in (("1960", 43770, 26560), ("1973", 62150, 35200), ("2022", 62350, 52360)):
+            self.assertEqual((float(c[y]["men_median_2022usd"]), float(c[y]["women_median_2022usd"])), (m, w))
+        n = self.d["nominal"]
+        self.assertEqual([n["census_ft_men_joined"][y] for y in (2023, 2024, 2025)], [66790, 71090, 72380])
+        self.assertEqual([n["census_ft_women_joined"][y] for y in (2023, 2024, 2025)], [55240, 57520, 60760])
+        self.assertNotIn(2023, n["census_ft_men"])
+
+    def test_growth_from_printed_census_dollars(self):
+        g = lambda k: r1.growth(self.d["real_only"][k], 1973, 2013)
+        self.assertAlmostEqual(g("census_ft_men_2013usd"), 100 * (50033 / 52421 - 1), places=9)
+        self.assertAlmostEqual(g("census_ft_women_2013usd"), 100 * (39157 / 29688 - 1), places=9)
+
+    def test_1973_is_first_for_men_and_not_for_women_or_mean_pay(self):
+        for r in r1.read_csv(r1.PROC / "break_tests_growth.csv"):
+            if r["series"].startswith("gap") and r["rank_1973"]:
+                men = "median FT men" in r["series"]
+                self.assertEqual(r["best_year"] == "1973", men, r["series"])
+                self.assertGreater(float(r["p_ar1_bootstrap"]), 0.05, r["series"])
+
+    def test_epi_lines_rebuild_from_the_named_deflator(self):
+        at = {(r["line"], r["version"].split(" / ")[-1], r["start"], r["end"]): r["growth_pct"]
+              for r in r1.epi_deflator_rows(self.d)}
+        for line, s, e in (("net productivity", 1973, 2019), ("typical compensation", 1979, 2018)):
+            self.assertTrue(close(at[(line, "EPI table", s, e)], at[(line, "spliced CPI", s, e)], 1.0), line)
 
     def test_quoted_numbers_match_processed_tables(self):
         tables = {}

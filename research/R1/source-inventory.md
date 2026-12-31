@@ -17,12 +17,17 @@ One row per source family. Series-level detail (table ID, address, units, vintag
 | S027 | BLS ECEC | Benefit share check | March values 1986 to 2003, then one 2026 quarter |
 | S028 | BLS CPS weekly medians, through FRED | Official median | Full-time, weekly |
 | S029 | SSA wage statistics | Mean-to-median ratio | Annual pay. No 2024 median |
-| S030 to S033 | Economic Policy Institute | Median hourly wage, typical compensation, net productivity | Research construction. Advocacy organization. Method changes not always dated |
+| S030 to S033 | Economic Policy Institute | Median hourly wage, typical compensation, net productivity | Research construction. Advocacy organization. Method changes not dated |
 | S034, S035 | UK ONS | UK context | Whole economy |
 | S036 | OECD ECO/WKP(2017)5 | Peer context | 1995 to 2014 only |
+| S038 | Census P60-249, Table A-4 | Median pay of full-time men and women, 1960 to 2013 | CPI-U-RS, 2013 dollars. Annual, no benefits |
+| S039 | Census news conference 2021, plot points | Check on S040 only | 2020 dollars |
+| S040 | Census news conference 2022, plot points | Same medians, 1960 to 2021 | CPI-U-RS. Survey changes in 2013 and 2017 |
+| S041 | Census news conference 2023, slides | Same medians, 1960 to 2022 | Chained CPI from 2000. Rounded to $10 |
+| S042 | Census P60-282, P60-286, P60-289, text | 2023, 2024 and 2025 medians | First-published values. 2024 was later revised |
 | S037 | BLS release of December 8, 2026, Table 2 | Check on FRED values | One decimal |
 
-The methods references are the BLS handbook ([major sector productivity](https://www.bls.gov/opub/hom/msp/calculation.htm)), the [CPI-U-RS page](https://www.bls.gov/cpi/research-series/r-cpi-u-rs-home.htm) and the BLS [notice on October 2025](https://www.bls.gov/productivity/notices/2026/productivity-program-treatment-of-missing-october-2025-source-data.htm). Papers are listed in [evidence-review.md](evidence-review.md#literature-reviewed).
+The methods references are the BLS handbook ([major sector productivity](https://www.bls.gov/opub/hom/msp/calculation.htm)), the [CPI-U-RS page](https://www.bls.gov/cpi/research-series/r-cpi-u-rs-home.htm) and the BLS [notice on October 2025](https://www.bls.gov/productivity/notices/2026/productivity-program-treatment-of-missing-october-2025-source-data.htm). EPI names its deflator in the methodology section of its [productivity and pay page](https://www.epi.org/productivity-pay-gap/), and its [data library](https://data.epi.org/productivity/productivity_growth/line/year/national/real_index_1948/productivity_pay) says "extended Chained CPI-U". Papers are listed in [evidence-review.md](evidence-review.md#literature-reviewed).
 
 ## Major sources in the field
 
@@ -34,7 +39,7 @@ The methods references are the BLS handbook ([major sector productivity](https:/
 | EPI productivity and pay series, BP 406, 2021 paper | Reviewed | |
 | Feldstein, Stansbury and Summers, Greenspon et al., Lawrence, Bosworth, Sherk, Strain, Fleck et al., Brill et al., CRS, OECD 2017 | Reviewed | |
 | Pessoa and Van Reenen 2013 | Partly reviewed | Summary article only. The full discussion paper was not opened |
-| Census median earnings of full-time, year-round workers by sex, 1960 on (P60-289 Table 12, historical Table P-36) | **Unreachable** | .xlsx only. Tried: report PDFs P60-289, P60-276, P60-273, Figure 5 of P60-286, Labor Department Women's Bureau page. Values are drawn, not printed. Would give a median back to 1960 |
+| Census median earnings of full-time, year-round workers by sex, 1960 on | Reviewed | An earlier version called this unreachable. P60-249 Table A-4 and three Census slide tables print it. Table 12 of P60-289 (1960 to 2025 in one vintage) is still .xlsx only |
 | BLS total economy productivity and hours file | **Unreachable** | .xlsx only. EPI's net series is built from it |
 | BLS CPI-U-RS 2020 to 2025, ECEC history after 2003 (private industry) | **Unreachable** | .xlsx only. The text file for ECEC was cut before the private-industry table |
 | FRED business-sector output per hour and price (OPHPBS, IPDBS) | Not used | Readable copy was the September vintage. Replaced by an identity on December series |
