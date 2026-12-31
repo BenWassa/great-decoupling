@@ -1,0 +1,15 @@
+measure,year,value,unit,source
+both spouses had earnings,1967,43.6,pct of married-couple families,BLS Women in the labor force databook 2022 text
+both spouses had earnings,1996,60.4,pct of married-couple families,BLS Women in the labor force databook 2022 text
+both spouses had earnings,2020,52.5,pct of married-couple families,BLS Women in the labor force databook 2022 text
+husband only earner,1967,35.6,pct of married-couple families,BLS Women in the labor force databook 2022 text
+husband only earner,2020,17.0,pct of married-couple families,BLS Women in the labor force databook 2022 text
+average household size,1970,3.1,persons,Census P20-570 text
+average household size,2012,2.6,persons,Census P20-570 text
+one-person households,1970,17,pct of households,Census P20-570
+one-person households,2012,27,pct of households,Census P20-570
+married couples with children under 18,1970,40,pct of households,Census P20-570
+married couples with children under 18,2012,20,pct of households,Census P20-570
+one-person households,2025,29,pct of households,Census families and living arrangements 2025 release
+married-couple households,1975,66,pct of households,Census families and living arrangements 2025 release
+married-couple households,2025,47,pct of households,Census families and living arrangements 2025 release

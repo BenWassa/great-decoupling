@@ -1,0 +1,9 @@
+year,measure,value,unit,source
+2019,median gross rent,1097,USD per month,Hawaii Data Book 2020 table 14.08 (ACS 2019 1-year)
+2023,median gross rent,1406,USD per month,ACS-61 and Hawaii Data Book 2024 table 14.08
+2024,median gross rent,1487,USD per month,Census press release CB25 ACS 1-year; B25064
+2023,renters paying over 30 pct,46.3,pct of renters (MOE 0.2; Census denominator includes not computed),ACS-61
+2023,owners with mortgage paying over 30 pct,27.0,pct (MOE 0.1),ACS-61
+2022,owners with mortgage paying over 30 pct,26.3,pct (2023 less 0.7),ACS-61
+2023,median owner cost burden with mortgage,21.1,pct of income,ACS-61
+2024,median owner cost burden with mortgage,21.4,pct of income,Census ACS 1-year press release

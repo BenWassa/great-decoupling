@@ -1,0 +1,149 @@
+category,kind,concept,start,end,nominal_growth_pct,change_vs_household_income_pct,change_vs_family_income_pct,change_vs_median_full_time_earnings_pct,change_vs_cpi_u_pct,change_vs_pce_pct
+"House price, repeat-transaction (FHFA)",price index,same homes,1984,2019,259.3359,17.268,10.4203,27.7465,46.0109,68.158
+"House price, repeat-transaction (FHFA)",price index,same homes,1984,2023,425.9367,46.2784,37.9018,53.4963,79.3397,111.409
+"House price, repeat-transaction (FHFA)",price index,same homes,1984,2025,475.6835,47.574,37.6951,55.8744,85.814,119.803
+"House price, repeat-transaction (FHFA)",price index,same homes,1996,2019,124.2347,15.8383,10.2793,19.8201,37.5926,49.9166
+"House price, repeat-transaction (FHFA)",price index,same homes,1996,2023,228.1978,44.495,37.7259,43.9722,68.9998,88.4758
+"House price, repeat-transaction (FHFA)",price index,same homes,1996,2025,259.241,45.7748,37.5194,46.2027,75.1007,95.9592
+"House price, repeat-transaction (FHFA)",price index,same homes,2000,2019,84.9155,13.0219,9.066,16.1519,24.5305,31.8806
+"House price, repeat-transaction (FHFA)",price index,same homes,2000,2023,170.6489,40.9818,36.2105,39.5647,52.9561,65.8009
+"House price, repeat-transaction (FHFA)",price index,same homes,2000,2025,196.2487,42.2306,36.0063,41.727,58.4779,72.384
+"House price, repeat-transaction (FHFA)",price index,same homes,2010,2019,34.3206,-3.6489,-5.924,9.4193,14.5691,17.4574
+"House price, repeat-transaction (FHFA)",price index,same homes,2010,2023,96.5964,20.187,17.4898,31.4749,40.721,47.668
+"House price, repeat-transaction (FHFA)",price index,same homes,2010,2025,115.1919,21.2515,17.3137,33.5119,45.801,53.5311
+New-home median price,price,changing homes,1984,2019,300.5629,30.7223,23.0889,42.4029,62.7629,87.451
+New-home median price,price,changing homes,1984,2023,433.4897,48.3791,39.8823,55.7007,81.9153,114.4451
+New-home median price,price,changing homes,1984,2025,419.5747,33.1908,24.2748,40.6822,67.7037,98.38
+New-home median price,price,changing homes,1996,2019,128.3422,17.9602,12.2995,22.0149,40.113,52.6627
+New-home median price,price,changing homes,1996,2023,204.1176,33.8933,27.6208,33.4088,56.6001,74.6471
+New-home median price,price,changing homes,1996,2025,196.1854,20.1877,13.3814,20.5406,44.3662,61.5635
+New-home median price,price,changing homes,2000,2019,91.137,16.8245,12.7355,20.0599,28.7203,36.3177
+New-home median price,price,changing homes,2000,2023,154.5658,32.6041,28.1163,31.2712,43.8669,55.9484
+New-home median price,price,changing homes,2000,2025,147.926,19.0306,13.8216,18.6091,32.6277,44.2655
+New-home median price,price,changing homes,2010,2019,43.8033,3.1532,0.7175,17.144,22.6574,25.7496
+New-home median price,price,changing homes,2010,2023,91.5245,17.0863,14.4587,28.0831,37.0905,43.8583
+New-home median price,price,changing homes,2010,2025,86.529,5.1012,1.6878,15.7285,26.3808,33.0812
+Rent (CPI),price index,same units,1984,2019,214.3175,2.5764,-3.4134,11.7421,27.7184,47.0909
+Rent (CPI),price index,same units,1984,2023,279.346,5.5072,-0.5346,10.7133,29.3536,52.4845
+Rent (CPI),price index,same units,1984,2025,312.7858,5.8159,-1.2676,11.7676,33.2353,57.6067
+Rent (CPI),price index,same units,1996,2019,104.442,5.6135,0.5453,9.2438,25.4476,36.6838
+Rent (CPI),price index,same units,1996,2023,146.7386,8.6311,3.5421,8.2381,27.0538,41.6958
+Rent (CPI),price index,same units,1996,2025,168.4889,8.9489,2.779,9.2687,30.8664,46.4556
+Rent (CPI),price index,same units,2000,2019,80.3181,10.2119,6.3543,13.2642,21.4344,28.6018
+Rent (CPI),price index,same units,2000,2023,117.6237,13.3609,9.5243,12.2214,22.9892,33.3174
+Rent (CPI),price index,same units,2000,2025,136.8075,13.6925,8.7171,13.29,26.6799,37.7958
+Rent (CPI),price index,same units,2010,2019,33.1073,-4.5192,-6.7738,8.431,13.5343,16.3964
+Rent (CPI),price index,same units,2010,2023,60.6456,-1.7911,-3.9951,7.4327,14.9879,20.6645
+Rent (CPI),price index,same units,2010,2025,74.8067,-1.5038,-4.7027,8.4557,18.4385,24.7179
+Medical care (CPI),price index,out-of-pocket weighted prices,1984,2019,364.6937,51.6511,42.7957,65.2019,88.8216,117.4623
+Medical care (CPI),price index,out-of-pocket weighted prices,1984,2023,410.4556,41.9727,33.8427,48.9781,74.0609,105.1862
+Medical care (CPI),price index,out-of-pocket weighted prices,1984,2025,445.1503,39.747,30.3921,47.6071,75.9587,108.1451
+Medical care (CPI),price index,out-of-pocket weighted prices,1996,2019,117.6157,12.4189,7.0241,16.2832,33.5311,45.4913
+Medical care (CPI),price index,out-of-pocket weighted prices,1996,2023,139.0459,5.2443,0.3139,4.8635,23.0926,37.2781
+Medical care (CPI),price index,out-of-pocket weighted prices,1996,2025,155.2934,3.5944,-2.2723,3.8985,24.4347,39.2577
+Medical care (CPI),price index,out-of-pocket weighted prices,2000,2019,90.3929,16.3697,12.2966,19.5925,28.2192,35.7871
+Medical care (CPI),price index,out-of-pocket weighted prices,2000,2023,109.1423,8.9429,5.2558,7.8478,18.1959,28.1217
+Medical care (CPI),price index,out-of-pocket weighted prices,2000,2025,123.3573,7.235,2.5422,6.8553,19.4847,29.9693
+Medical care (CPI),price index,out-of-pocket weighted prices,2010,2019,28.3036,-7.9651,-10.1383,4.5177,9.4369,12.1957
+Medical care (CPI),price index,out-of-pocket weighted prices,2010,2023,40.9386,-13.8388,-15.7724,-5.7465,0.8819,5.8621
+Medical care (CPI),price index,out-of-pocket weighted prices,2010,2025,50.5179,-15.1895,-17.9439,-6.6139,1.9819,7.3887
+"Family premium, total (MEPS-IC)",cost,employer plus worker,1996,2019,313.5244,113.6242,103.3727,120.9672,153.7426,176.47
+"Family premium, total (MEPS-IC)",cost,employer plus worker,1996,2023,383.2055,112.7399,102.7737,111.9702,148.8183,177.4928
+"Family premium, total (MEPS-IC)",cost,employer plus worker,2000,2019,202.4893,84.884,78.4128,90.0042,103.7101,115.7336
+"Family premium, total (MEPS-IC)",cost,employer plus worker,2000,2023,253.4604,84.1186,77.8874,82.2679,99.7568,116.5317
+"Family premium, total (MEPS-IC)",cost,employer plus worker,2010,2019,47.6894,5.9408,3.4393,20.3097,25.9721,29.1478
+"Family premium, total (MEPS-IC)",cost,employer plus worker,2010,2023,72.5759,5.5023,3.1346,15.4111,23.5274,29.6256
+"Family premium, worker share (MEPS-IC)",cost,payroll deduction,1996,2019,349.098,132.0013,120.8679,139.9761,175.5709,200.2534
+"Family premium, worker share (MEPS-IC)",cost,payroll deduction,1996,2023,440.3137,137.8828,126.7388,137.0221,178.2252,210.2886
+"Family premium, worker share (MEPS-IC)",cost,payroll deduction,2000,2019,254.7752,116.8415,109.2518,122.8468,138.9217,153.0235
+"Family premium, worker share (MEPS-IC)",cost,payroll deduction,2000,2023,326.833,122.3387,114.8139,120.1037,141.223,161.4802
+"Family premium, worker share (MEPS-IC)",cost,payroll deduction,2010,2019,53.8834,10.3839,7.7774,25.3554,31.2552,34.5641
+"Family premium, worker share (MEPS-IC)",cost,payroll deduction,2010,2023,85.1384,13.1822,10.6422,23.8123,32.5195,39.0616
+Public 4-year list tuition (NCES),price,before aid,1984,2019,661.3192,148.4538,133.9457,170.6544,209.3511,256.2738
+Public 4-year list tuition (NCES),price,before aid,1984,2023,703.9088,123.5906,110.7868,134.6233,174.1258,223.1446
+Public 4-year list tuition (NCES),price,before aid,1996,2019,212.9896,61.6885,53.9293,67.2464,92.0535,109.2554
+Public 4-year list tuition (NCES),price,before aid,1996,2023,230.4988,45.508,38.6915,44.9816,70.1847,89.7972
+Public 4-year list tuition (NCES),price,before aid,2000,2019,167.038,63.2158,57.503,67.736,79.8355,90.4499
+Public 4-year list tuition (NCES),price,before aid,2000,2023,181.9766,46.8825,41.9114,45.406,59.3579,72.7403
+Public 4-year list tuition (NCES),price,before aid,2010,2019,31.0852,-5.9697,-8.19,6.7837,11.8095,14.6282
+Public 4-year list tuition (NCES),price,before aid,2010,2023,38.4184,-15.3795,-17.2785,-7.4319,-0.922,3.9692
+Private 4-year list tuition (NCES),price,before aid,1984,2019,489.7048,92.4481,81.2103,109.6442,139.618,175.9636
+Private 4-year list tuition (NCES),price,before aid,1984,2023,546.3463,79.7678,69.4735,88.6382,120.3984,159.8097
+Private 4-year list tuition (NCES),price,before aid,1996,2019,154.3591,31.4004,25.0947,35.9171,56.0772,70.0569
+Private 4-year list tuition (NCES),price,before aid,1996,2023,178.7905,22.7425,16.9924,22.2984,43.5583,60.1024
+Private 4-year list tuition (NCES),price,before aid,2000,2019,111.7906,29.4481,24.9173,33.0331,42.6294,51.0478
+Private 4-year list tuition (NCES),price,before aid,2000,2023,132.1332,20.9189,16.8265,19.7034,31.1891,42.206
+Private 4-year list tuition (NCES),price,before aid,2010,2019,44.4812,3.6395,1.1923,17.6962,23.2356,26.3424
+Private 4-year list tuition (NCES),price,before aid,2010,2023,58.3587,-3.1892,-5.3618,5.9033,13.3509,18.9468
+"Tuition, school fees and childcare (CPI)",price index,mixed,1984,2019,610.9121,132.0036,118.4561,152.7343,188.8688,232.6848
+"Tuition, school fees and childcare (CPI)",price index,mixed,1984,2023,681.0384,117.2296,104.7901,127.9485,166.3272,213.9514
+"Tuition, school fees and childcare (CPI)",price index,mixed,1984,2025,732.4556,113.3965,99.1113,125.3991,168.6926,217.8418
+"Tuition, school fees and childcare (CPI)",price index,mixed,1996,2019,187.7565,48.6533,41.5196,53.763,76.5702,92.3854
+"Tuition, school fees and childcare (CPI)",price index,mixed,1996,2023,216.1416,39.187,32.6666,38.6834,62.7917,81.5522
+"Tuition, school fees and childcare (CPI)",price index,mixed,1996,2025,236.9538,36.731,28.9877,37.1324,64.2375,83.8019
+"Tuition, school fees and childcare (CPI)",price index,mixed,2000,2019,136.2341,44.3882,39.3344,48.3869,59.0908,68.4807
+"Tuition, school fees and childcare (CPI)",price index,mixed,2000,2023,159.5368,35.1935,30.6181,33.8346,46.6762,58.9936
+"Tuition, school fees and childcare (CPI)",price index,mixed,2000,2025,176.6226,32.808,26.9961,32.3377,47.9789,60.9638
+"Tuition, school fees and childcare (CPI)",price index,mixed,2010,2019,33.3857,-4.3195,-6.5788,8.6577,13.7717,16.6398
+"Tuition, school fees and childcare (CPI)",price index,mixed,2010,2023,46.5432,-10.4125,-12.423,-1.9984,4.8936,10.0719
+"Tuition, school fees and childcare (CPI)",price index,mixed,2010,2025,56.1904,-11.9933,-14.8515,-3.0945,5.8252,11.4359
+"Childcare outlay, couples with child under 6 (CE)",spending,mean incl. non-payers,1984,2019,638.4491,140.9902,126.9179,162.5239,200.0581,245.5713
+"Childcare outlay, couples with child under 6 (CE)",spending,mean incl. non-payers,1984,2023,749.5961,136.2975,122.7661,147.9573,189.7047,241.5094
+"Childcare outlay, couples with child under 6 (CE)",spending,mean incl. non-payers,1984,2025,1047.496,194.1557,174.4644,210.7007,270.3785,338.1281
+"Childcare outlay, couples with child under 6 (CE)",spending,mean incl. non-payers,1996,2019,151.4301,29.8873,23.6542,34.352,54.28,68.0986
+"Childcare outlay, couples with child under 6 (CE)",spending,mean incl. non-payers,1996,2023,189.2739,27.358,21.3917,26.8972,48.9566,66.1228
+"Childcare outlay, couples with child under 6 (CE)",spending,mean incl. non-payers,1996,2025,290.7041,58.542,49.5636,59.0075,90.4364,113.1217
+"Childcare outlay, couples with child under 6 (CE)",spending,mean incl. non-payers,2000,2019,129.6985,40.3936,35.4796,44.2817,54.6894,63.8196
+"Childcare outlay, couples with child under 6 (CE)",spending,mean incl. non-payers,2000,2023,164.2714,37.6598,33.0009,36.276,49.3519,61.894
+"Childcare outlay, couples with child under 6 (CE)",spending,mean incl. non-payers,2000,2025,256.9347,71.3662,63.8669,70.7594,90.9418,107.6966
+"Childcare outlay, couples with child under 6 (CE)",spending,mean incl. non-payers,2010,2019,54.4257,10.7729,8.1572,25.7971,31.7178,35.0384
+"Childcare outlay, couples with child under 6 (CE)",spending,mean incl. non-payers,2010,2023,77.6689,8.6159,6.1783,18.8171,27.1729,33.4511
+"Childcare outlay, couples with child under 6 (CE)",spending,mean incl. non-payers,2010,2025,139.9662,35.2108,30.8196,48.8827,62.5866,71.2066
+Food at home (CPI),price index,same basket,1984,2019,134.785,-23.3787,-27.8529,-16.5323,-4.5985,9.8721
+Food at home (CPI),price index,same basket,1984,2023,195.1897,-17.8991,-22.6006,-13.848,0.6571,18.6564
+Food at home (CPI),price index,same basket,1984,2025,204.7305,-21.8836,-27.1129,-17.4899,-1.6418,16.3499
+Food at home (CPI),price index,same basket,1996,2019,56.6249,-19.0885,-22.9714,-16.3073,-3.8934,4.7147
+Food at home (CPI),price index,same basket,1996,2023,96.9208,-13.3021,-17.3636,-13.6158,1.401,13.0867
+Food at home (CPI),price index,same basket,1996,2025,103.2855,-17.5097,-22.1812,-17.2675,-0.9149,10.8884
+Food at home (CPI),price index,same basket,2000,2019,43.41,-12.3466,-15.4146,-9.9191,-3.4212,2.2791
+Food at home (CPI),price index,same basket,2000,2023,80.306,-6.078,-9.2567,-7.0222,1.8992,10.4564
+Food at home (CPI),price index,same basket,2000,2025,86.1337,-10.6362,-14.5469,-10.9527,-0.428,8.3092
+Food at home (CPI),price index,same basket,2010,2019,12.1265,-19.5692,-21.4684,-8.6603,-4.3614,-1.9504
+Food at home (CPI),price index,same basket,2010,2023,40.974,-13.8172,-15.7513,-5.7228,0.9072,5.8887
+Food at home (CPI),price index,same basket,2010,2025,45.5304,-17.9998,-20.6629,-9.7083,-1.3974,3.8304
+Apparel (CPI),price index,quality adjusted,1984,2019,21.9172,-60.2128,-62.5361,-56.6576,-50.4607,-42.9465
+Apparel (CPI),price index,quality adjusted,1984,2023,28.9142,-64.1452,-66.1984,-62.376,-56.0414,-48.1808
+Apparel (CPI),price index,quality adjusted,1984,2025,28.9321,-66.9488,-69.1613,-65.0898,-58.3844,-50.7721
+Apparel (CPI),price index,quality adjusted,1996,2019,-4.7849,-50.8125,-53.1729,-49.1217,-41.5751,-36.342
+Apparel (CPI),price index,quality adjusted,1996,2023,0.6797,-55.674,-57.7505,-55.8343,-48.1568,-42.1822
+Apparel (CPI),price index,quality adjusted,1996,2025,0.6937,-59.14,-61.4539,-59.02,-50.92,-45.0735
+Apparel (CPI),price index,quality adjusted,2000,2019,-1.8787,-40.0275,-42.1266,-38.3666,-33.9207,-30.0205
+Apparel (CPI),price index,quality adjusted,2000,2023,3.7526,-45.9549,-47.784,-46.4982,-41.3646,-36.4406
+Apparel (CPI),price index,quality adjusted,2000,2025,3.7671,-50.1809,-52.3611,-50.3573,-44.4899,-39.619
+Apparel (CPI),price index,quality adjusted,2010,2019,5.9984,-23.9651,-25.7605,-13.6524,-9.5884,-7.3092
+Apparel (CPI),price index,quality adjusted,2010,2023,12.0818,-31.4801,-33.0178,-25.0447,-19.7734,-15.8129
+Apparel (CPI),price index,quality adjusted,2010,2025,12.0974,-36.8379,-38.8892,-30.4512,-24.0496,-20.0228
+New vehicles (CPI),price index,quality adjusted,1984,2019,43.5889,-53.1403,-55.8766,-48.9531,-41.6547,-32.8049
+New vehicles (CPI),price index,quality adjusted,1984,2023,75.4844,-51.1927,-53.9876,-48.7843,-40.1614,-29.4611
+New vehicles (CPI),price index,quality adjusted,1984,2025,74.3838,-55.2975,-58.2899,-52.7831,-43.714,-33.4181
+New vehicles (CPI),price index,quality adjusted,1996,2019,2.6781,-46.9571,-49.5026,-45.1339,-36.9957,-31.3525
+New vehicles (CPI),price index,quality adjusted,1996,2023,25.486,-44.7525,-47.3407,-44.9524,-35.3831,-27.9365
+New vehicles (CPI),price index,quality adjusted,1996,2025,24.699,-49.3989,-52.2645,-49.2504,-39.2194,-31.979
+New vehicles (CPI),price index,quality adjusted,2000,2019,3.1825,-36.934,-39.1414,-35.1875,-30.5122,-26.4109
+New vehicles (CPI),price index,quality adjusted,2000,2023,26.1025,-34.3128,-36.5359,-34.9731,-28.7337,-22.749
+New vehicles (CPI),price index,quality adjusted,2000,2025,25.3116,-39.8373,-42.4701,-40.0503,-32.9647,-27.0825
+New vehicles (CPI),price index,quality adjusted,2010,2019,7.0724,-23.1947,-25.0083,-12.7775,-8.6723,-6.37
+New vehicles (CPI),price index,quality adjusted,2010,2023,30.8564,-20.0024,-21.7977,-12.489,-6.3348,-1.7108
+New vehicles (CPI),price index,quality adjusted,2010,2025,30.0358,-26.7304,-29.1099,-19.3217,-11.8956,-7.2245
+All durables (CPI),price index,quality adjusted,1984,2019,-0.2187,-67.4367,-69.3382,-64.5271,-59.4553,-53.3055
+All durables (CPI),price index,quality adjusted,1984,2023,21.2396,-66.2797,-68.2107,-64.6158,-58.6584,-51.2657
+All durables (CPI),price index,quality adjusted,1984,2025,17.6629,-69.8376,-71.8567,-68.1411,-62.0218,-55.0749
+All durables (CPI),price index,quality adjusted,1996,2019,-18.3819,-57.8366,-59.8599,-56.3873,-49.9183,-45.4326
+All durables (CPI),price index,quality adjusted,1996,2023,-0.8296,-56.3384,-58.3838,-56.4964,-48.9339,-43.0489
+All durables (CPI),price index,quality adjusted,1996,2025,-3.7552,-60.9453,-63.157,-60.8306,-53.0885,-47.5003
+All durables (CPI),price index,quality adjusted,2000,2019,-15.8395,-48.5604,-50.3608,-47.1358,-43.3225,-39.9772
+All durables (CPI),price index,quality adjusted,2000,2023,2.2596,-46.7327,-48.5354,-47.2681,-42.2084,-37.3552
+All durables (CPI),price index,quality adjusted,2000,2025,-0.7572,-52.353,-54.4381,-52.5217,-46.9102,-42.2516
+All durables (CPI),price index,quality adjusted,2010,2019,-5.5452,-32.2456,-33.8454,-23.0559,-19.4346,-17.4035
+All durables (CPI),price index,quality adjusted,2010,2023,14.7676,-29.8381,-31.4127,-23.2485,-17.851,-13.7955
+All durables (CPI),price index,quality adjusted,2010,2025,11.3818,-37.2411,-39.2793,-30.8952,-24.5344,-20.5334

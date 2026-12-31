@@ -1,0 +1,28 @@
+year,item,value,source
+1985,two_earner_deduction_pct,10,NBER w2231
+1985,two_earner_deduction_max,3000,NBER w2231
+1985,dep_care_max_expenses_two,4800,Minnesota House Research 020014 (rules through 2002)
+1985,dep_care_min_rate_pct,20,Minnesota House Research 020014
+1990,dep_care_max_expenses_two,4800,Minnesota House Research 020014
+1990,dep_care_min_rate_pct,20,Minnesota House Research 020014
+2000,dep_care_max_expenses_two,4800,Minnesota House Research 020014
+2000,dep_care_min_rate_pct,20,Minnesota House Research 020014
+2019,dep_care_max_expenses_two,6000,CRS RS21466
+2019,dep_care_min_rate_pct,20,CRS RS21466
+2024,dep_care_max_expenses_two,6000,CRS RS21466
+2024,dep_care_min_rate_pct,20,CRS RS21466
+1990,eitc_end,20264,Wisconsin LFB paper 12 appendix 1
+2000,eitc_end,31152,New York State Tax Department EITC table
+2000,eitc_phaseout_pct,21.06,New York State Tax Department EITC table
+2019,eitc_end,52493,New York State Tax Department EITC table
+2019,eitc_phaseout_pct,21.06,New York State Tax Department EITC table
+2024,eitc_end,62688,New York State Tax Department EITC table
+2024,eitc_phaseout_pct,21.06,New York State Tax Department EITC table
+2000,ctc_per_child,500,CRS R45124
+2019,ctc_per_child,2000,CRS R45124
+2024,ctc_per_child,2000,CRS R45124
+2019,actc_max_per_child,1400,CRS R45124
+2024,actc_max_per_child,1400,CRS R45124 and R41873 (1400 is the 2018 floor; the 2024 cap was higher and does not bind here)
+1985,eitc_end,11000,Wisconsin LFB paper 12 appendix 1
+1985,eitc_phaseout_pct,12.22,Wisconsin LFB paper 12 appendix 1
+1990,eitc_phaseout_pct,10.00,Wisconsin LFB paper 12 appendix 1
