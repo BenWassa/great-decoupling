@@ -25,7 +25,7 @@ No single definition is chosen.
 | M4 | Middle income quintile of consumer units | No | ce_shares |
 | M5 | Married couple, oldest child under six | Fixed type, but its members changed | stress test comparison |
 | M6 | Units of two or more people with one or two earners | No | household_types |
-| M7 | CBO's middle three quintiles, average income before and after transfers and taxes | Ranking only | cost_vs_middle_income |
+| M7 | CBO's middle three quintiles, average income before transfers and taxes, after federal taxes only, and after transfers and taxes | Ranking only | cost_vs_middle_income |
 
 M7 is wider than cash income. Before transfers and taxes it counts wages, employer health premiums and payroll taxes, business and capital income, Social Security and Medicare. After, it adds means-tested transfers such as Medicaid and food benefits and takes off federal taxes. So it must not be the base for a health premium, which is already inside it. It is an average, and prints end points only (1979 to 2017, 2018 and 2019).
 
@@ -35,8 +35,9 @@ Size-adjusted (equivalized) median income is not in the pack: the Census tables 
 
 - Nominal and real are separate columns. Real base is 2025 unless the column name says otherwise.
 - Three deflators are shown for income: the Census composite (R-CPI-U-RS to 1999, chained CPI after), CPI-U, and PCE. From 1984 to 2025 they give +41.3, +25.9 and +48.9 percent for median household income. The choice of deflator moves the answer by more than 20 points.
+- **2025 CPI-U, one rule for the project.** BLS did not collect October 2025. Its official 2025 average uses [the other 11 months](https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm). A result that uses that average says so beside the number. A pack may leave 2025 out, if it says that this is a choice. **Here it is used and flagged:** the saved value (321.9) is the mean of the 11 published months. It touches every CPI-U figure in 2025 dollars or ending in 2025. The Census deflator and PCE index are used as their agencies publish them. How each treats that month was not checked.
 - Cost against income uses nominal over nominal. No deflator is needed.
-- Cost against CBO income: cost growth over PCE growth, over CBO's real growth, same start and end year only. The 1979 household median in current dollars is derived: Census's real value times the Census deflator implied by median family income. The same rule is within 0.1 percent of the published value in every year from 1984 to 2012.
+- Cost against CBO income: cost growth over PCE growth, over CBO's real growth, same start and end year only. "After taxes only" is CBO's before-income growth times (1 - tax rate) at the end over (1 - tax rate) at the start, from the printed average federal tax rates. CBO defines that rate as all federal taxes over income before transfers and taxes, for the group as a whole. Its rounding range moves every printed input to the edge of its rounding. The 1979 household median in current dollars is derived: Census's real value times the Census deflator implied by median family income. The same rule is within 0.1 percent of the published value in every year from 1984 to 2012.
 - CPI components are the July value of each year. House price indexes, new-home prices, homeownership and debt service are averages of four quarters, only when all four exist.
 - Mortgage rates are annual averages: the published annual value to 2011, the mean of the weekly survey after.
 

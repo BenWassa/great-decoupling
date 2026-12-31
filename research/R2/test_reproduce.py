@@ -85,6 +85,21 @@ class Inputs(unittest.TestCase):
             self.assertAlmostEqual(v["means_tested_transfers_pct"] + v["federal_taxes_pct"], v["net_effect_pct"], delta=0.11)
             self.assertAlmostEqual(v["before_transfers_and_taxes_kusd"] * (1 + v["net_effect_pct"] / 100), v["after_transfers_and_taxes_kusd"], delta=1.4)
 
+    def test_cbo_tax_rates_sit_between_the_before_and_after_growth(self):
+        for y, rate in ((2017, 14.9), (2018, 13.7), (2019, 13.9)):
+            t = {(r["group"], r["measure"], r["year"]): float(r["value"]) for r in R.rows("CBO_tax_transfer_rates_1979_%d" % y)}
+            self.assertEqual(t["middle three quintiles", "average federal tax rate", "1979"], 19.3)
+            self.assertEqual(t["middle three quintiles", "average federal tax rate", str(y)], rate)
+            for g in ("second quintile", "middle quintile"):
+                self.assertLessEqual(t[g, "Medicaid and CHIP transfer rate", str(y)], t[g, "means-tested transfer rate", str(y)])
+            g = R.cbo_growth(y)
+            self.assertTrue(g["before"] < g["taxes_only_low"] < g["taxes_only"] < g["taxes_only_high"] < g["after_low"])
+
+    def test_2025_cpi_is_flagged_wherever_it_is_used(self):
+        for f in report.findings():
+            if "MINNFED_CPIU" in f["files"] or "with CPI-U" in f["statement"] or "CPI-U gives" in f["sensitivity"]:
+                self.assertRegex(f["sensitivity"], "11.month|11 months", f["id"])
+
     def test_derived_1979_household_median_rule(self):
         hh = R.ann("MEHOINUSA646N")
         for y in range(1984, 2013):
@@ -136,12 +151,19 @@ class Golden(unittest.TestCase):
         self.near(home["change_vs_cbo_after_transfers_taxes_pct"], -1.8)
         self.near(home["change_vs_household_pct"], 10.2)
         self.near(rent["change_vs_cbo_after_transfers_taxes_pct"], -4.7)
+        # Taxes only, by hand: 85,700 / 60,000 x 0.861 / 0.807 = 1.5239, and 1.560659 / 1.5239 = 1.0241
+        self.near(home["change_vs_cbo_after_taxes_only_pct"], 2.4)
+        self.near(home["taxes_only_rounding_low_pct"], 2.1)
+        self.near(home["taxes_only_rounding_high_pct"], 2.7)
+        self.near(rent["change_vs_cbo_after_taxes_only_pct"], -0.6)
         self.near(m("New-home median price")["change_vs_cbo_after_transfers_taxes_pct"], 9.0)
         self.near(m("Public 4-year list tuition (NCES)")["change_vs_cbo_after_transfers_taxes_pct"], 170.5)
         for y in R.CBO_ENDS:
             self.assertEqual({r["category"] for r in R.table("cost_vs_middle_income", start=1979, end=y) if r["sign_differs_household_vs_cbo_after"] == "yes"},
                              {"House price, repeat-transaction (FHFA)", "Rent (CPI)"}, y)
             self.assertLess(m("House price, repeat-transaction (FHFA)", y)["after_rounding_high_pct"], 0)
+            # Taxes alone do not flip home prices, in any edition or at any edge of the rounding
+            self.assertGreater(m("House price, repeat-transaction (FHFA)", y)["taxes_only_rounding_low_pct"], 0)
 
     def test_share_margins(self):
         e = R.one("ce_share_errors", year=2022, item="A narrow")

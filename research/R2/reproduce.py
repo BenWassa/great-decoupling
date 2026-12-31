@@ -271,16 +271,26 @@ CBO_ENDS = (2017, 2018, 2019)  # one CBO edition each, never joined
 
 def cbo_growth(end=2019):
     """Real growth factors from 1979, middle three quintiles, PCE prices, from the CBO edition for that end year.
-    Before: printed dollars. After: printed percent, with the half point its rounding allows."""
+    Before: printed dollars. After: printed percent, with the half point its rounding allows.
+    After taxes only: before x (1 - average federal tax rate). CBO's rate is all federal taxes over income before transfers
+    and taxes, so this leaves out means-tested transfers. Its range takes every printed input at the edge of its rounding."""
     v = {(r["group"], r["measure"].split()[0], r["year"]): float(r["value"]) for r in rows("CBO_middle_income_1979_%d" % end)}
     g = "middle three quintiles"
     after = v[g, "after", "1979-%d" % end]
-    return {"before": v[g, "before", str(end)] / v[g, "before", "1979"], "before_printed_pct": v[g, "before", "1979-%d" % end],
+    t = {r["year"]: float(r["value"]) for r in rows("CBO_tax_transfer_rates_1979_%d" % end)
+         if r["group"] == g and r["measure"] == "average federal tax rate"}
+    b0, b1, t0, t1 = v[g, "before", "1979"], v[g, "before", str(end)], t["1979"], t[str(end)]
+
+    def taxes_only(s):
+        """s = -1, 0 or 1: dollars moved by up to 50 and rates by up to 0.05 so that growth is lowest, central or highest."""
+        return (b1 + 50 * s) / (b0 - 50 * s) * (100 - t1 + 0.05 * s) / (100 - t0 - 0.05 * s)
+    return {"before": b1 / b0, "before_printed_pct": v[g, "before", "1979-%d" % end],
+            "taxes_only": taxes_only(0), "taxes_only_low": taxes_only(-1), "taxes_only_high": taxes_only(1),
             "after": 1 + after / 100, "after_low": 1 + (after - 0.5) / 100, "after_high": 1 + (after + 0.5) / 100}
 
 
 def cost_vs_middle_income():
-    """Costs against five income measures over the windows CBO's printed middle-income growth covers: 1979 to 2017, 2018 and 2019.
+    """Costs against six income measures over the windows CBO's printed middle-income growth covers: 1979 to 2017, 2018 and 2019.
     Later end years and the premium (first year 1996) have no matching CBO figure: those cells stay blank and the row shows
     only the real income growth that would have been needed to keep up."""
     _, pce = deflators()
@@ -293,7 +303,8 @@ def cost_vs_middle_income():
     series += [("Payment, same home (FHFA)", {y: payment(hpi[y], rate[y]) for y in ys}),
                ("Payment, median new home", {y: payment(0.8 * new[y], rate[y]) for y in ys})]
     out = [["category", "start", "end", "nominal_growth_pct", "real_growth_pce_pct"] + ["change_vs_%s_pct" % k for k in base] +
-           ["change_vs_cbo_before_transfers_taxes_pct", "change_vs_cbo_after_transfers_taxes_pct", "after_rounding_low_pct",
+           ["change_vs_cbo_before_transfers_taxes_pct", "change_vs_cbo_after_taxes_only_pct", "taxes_only_rounding_low_pct",
+            "taxes_only_rounding_high_pct", "change_vs_cbo_after_transfers_taxes_pct", "after_rounding_low_pct",
             "after_rounding_high_pct", "sign_differs_household_vs_cbo_after"]]
     for a, b in [(1979, e) for e in CBO_ENDS] + [(1979, 2025), (1996, 2019)]:
         g = cbo_growth(b) if a == 1979 and b in CBO_ENDS else None
@@ -306,7 +317,7 @@ def cost_vs_middle_income():
                 return 100 * (k / p / g[f] - 1) if g else None
             own = [100 * (k / (d[b] / d[a]) - 1) for d in base.values()]
             out.append([label, a, b, 100 * (k - 1), 100 * (k / p - 1)] + own +
-                       [vs("before"), vs("after"), vs("after_high"), vs("after_low"),
+                       [vs("before"), vs("taxes_only"), vs("taxes_only_high"), vs("taxes_only_low"), vs("after"), vs("after_high"), vs("after_low"),
                         None if vs("after") is None else ("yes" if vs("after") * own[0] < 0 else "no")])
     return out
 
