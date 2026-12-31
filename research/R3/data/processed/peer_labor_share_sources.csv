@@ -1,0 +1,67 @@
+source,measure,country,start,end,basis,change_pp
+OECD 2017,total_economy,USA,1998,2014,3-year means,-4.0
+OECD 2017,excl_housing,USA,1998,2014,3-year means,-3.7
+OECD 2017,excl_primary,USA,1998,2014,3-year means,-2.5
+OECD 2017,excl_nonmarket,USA,1998,2014,3-year means,-4.3
+Penn World Table,"whole economy, same period as OECD",USA,1998,2014,3-year means,-4.0
+JILPT 2026,comp_gni (employees only),USA,2005,2019,single years,-1.0
+JILPT 2026,comp_gni (employees only),USA,2005,2021,single years,-1.1
+JILPT 2026,comp_ni_factor_cost (employees only),USA,2005,2019,single years,-0.5
+JILPT 2026,comp_ni_factor_cost (employees only),USA,2005,2021,single years,-1.8
+Penn World Table,"whole economy, same years as JILPT",USA,2005,2019,single years,-1.4
+Penn World Table,"whole economy, same years as JILPT",USA,2005,2021,single years,-1.2
+OECD 2017,total_economy,CAN,1997,2012,3-year means,-5.3
+OECD 2017,excl_housing,CAN,1997,2012,3-year means,-5.9
+OECD 2017,excl_primary,CAN,1997,2012,3-year means,-3.4
+OECD 2017,excl_nonmarket,CAN,1997,2012,3-year means,-3.7
+Penn World Table,"whole economy, same period as OECD",CAN,1997,2012,3-year means,-2.9
+JILPT 2026,comp_gni (employees only),CAN,2005,2019,single years,1.6
+JILPT 2026,comp_gni (employees only),CAN,2005,2021,single years,0.7
+JILPT 2026,comp_ni_factor_cost (employees only),CAN,2005,2019,single years,4.1
+JILPT 2026,comp_ni_factor_cost (employees only),CAN,2005,2021,single years,0.6
+Penn World Table,"whole economy, same years as JILPT",CAN,2005,2019,single years,2.9
+Penn World Table,"whole economy, same years as JILPT",CAN,2005,2021,single years,0.6
+OECD 2017,total_economy,FRA,1995,2013,3-year means,0.9
+OECD 2017,excl_housing,FRA,1995,2013,3-year means,2.3
+OECD 2017,excl_primary,FRA,1995,2013,3-year means,2.7
+OECD 2017,excl_nonmarket,FRA,1995,2013,3-year means,3.6
+Penn World Table,"whole economy, same period as OECD",FRA,1995,2013,3-year means,-0.2
+JILPT 2026,comp_gni (employees only),FRA,2005,2019,single years,-0.5
+JILPT 2026,comp_gni (employees only),FRA,2005,2021,single years,-0.4
+JILPT 2026,comp_ni_factor_cost (employees only),FRA,2005,2019,single years,2.2
+JILPT 2026,comp_ni_factor_cost (employees only),FRA,2005,2021,single years,1.7
+Penn World Table,"whole economy, same years as JILPT",FRA,2005,2019,single years,0.1
+Penn World Table,"whole economy, same years as JILPT",FRA,2005,2021,single years,-0.7
+OECD 2017,total_economy,DEU,1995,2014,3-year means,-1.6
+OECD 2017,excl_housing,DEU,1995,2014,3-year means,-1.7
+OECD 2017,excl_primary,DEU,1995,2014,3-year means,-1.3
+OECD 2017,excl_nonmarket,DEU,1995,2014,3-year means,-1.5
+Penn World Table,"whole economy, same period as OECD",DEU,1995,2014,3-year means,-3.2
+JILPT 2026,comp_gni (employees only),DEU,2005,2019,single years,2.0
+JILPT 2026,comp_gni (employees only),DEU,2005,2021,single years,1.8
+JILPT 2026,comp_ni_factor_cost (employees only),DEU,2005,2019,single years,3.6
+JILPT 2026,comp_ni_factor_cost (employees only),DEU,2005,2021,single years,3.1
+Penn World Table,"whole economy, same years as JILPT",DEU,2005,2019,single years,3.9
+Penn World Table,"whole economy, same years as JILPT",DEU,2005,2021,single years,2.1
+OECD 2017,total_economy,GBR,1997,2014,3-year means,0.4
+OECD 2017,excl_housing,GBR,1997,2014,3-year means,3.3
+OECD 2017,excl_primary,GBR,1997,2014,3-year means,3.0
+OECD 2017,excl_nonmarket,GBR,1997,2014,3-year means,2.6
+Penn World Table,"whole economy, same period as OECD",GBR,1997,2014,3-year means,3.3
+JILPT 2026,comp_gni (employees only),GBR,2005,2019,single years,-0.4
+JILPT 2026,comp_gni (employees only),GBR,2005,2021,single years,0.9
+JILPT 2026,comp_ni_factor_cost (employees only),GBR,2005,2019,single years,2.2
+JILPT 2026,comp_ni_factor_cost (employees only),GBR,2005,2021,single years,2.0
+Penn World Table,"whole economy, same years as JILPT",GBR,2005,2019,single years,0.7
+Penn World Table,"whole economy, same years as JILPT",GBR,2005,2021,single years,0.3
+OECD 2017,total_economy,JPN,1995,2014,3-year means,-6.1
+OECD 2017,excl_housing,JPN,1995,2014,3-year means,-5.6
+OECD 2017,excl_primary,JPN,1995,2014,3-year means,-5.2
+OECD 2017,excl_nonmarket,JPN,1995,2014,3-year means,-5.5
+Penn World Table,"whole economy, same period as OECD",JPN,1995,2014,3-year means,-2.9
+JILPT 2026,comp_gni (employees only),JPN,2005,2019,single years,0.4
+JILPT 2026,comp_gni (employees only),JPN,2005,2021,single years,0.3
+JILPT 2026,comp_ni_factor_cost (employees only),JPN,2005,2019,single years,2.6
+JILPT 2026,comp_ni_factor_cost (employees only),JPN,2005,2021,single years,4.1
+Penn World Table,"whole economy, same years as JILPT",JPN,2005,2019,single years,2.8
+Penn World Table,"whole economy, same years as JILPT",JPN,2005,2021,single years,3.9

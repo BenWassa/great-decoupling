@@ -1,0 +1,38 @@
+item,source,basis,year,value,unit
+PSZ top 1 pretax,PSZ2026,level,2019,19.0,percent
+AS top 1 pretax,PSZ2026,level,2019,13.8,percent
+PSZ minus AS pretax,PSZ2026,gap,1979,1.4,pp
+PSZ minus AS pretax,PSZ2026,gap,2019,5.2,pp
+PSZ top 1 posttax,PSZ2026,level,2019,15.1,percent
+AS top 1 posttax,PSZ2026,level,2019,8.8,percent
+PSZ posttax rise 1979-2019,PSZ2026,change,2019,6.6,pp
+AS posttax rise 1979-2019,PSZ2026,change,2019,1.4,pp
+Partnership excess depreciation PSZ estimate,PSZ2026,component,2019,1.2,pp
+Partnership excess depreciation AS estimate,AS2026,component,2019,0.16,pp
+S-corporation excess depreciation PSZ estimate,PSZ2026,component,2019,0.5,pp
+S-corporation excess depreciation AS estimate,AS2026,component,2019,-0.11,pp
+Underreported income PSZ estimate,PSZ2026,component,2019,0.8,pp
+Underreported income AS estimate,AS2026,component,2019,0.0,pp
+Pension retirement income PSZ estimate,PSZ2026,component,2019,0.3,pp
+Pension retirement income AS low,AS2026,component,2019,0.0,pp
+Pension retirement income AS high,AS2026,component,2019,0.1,pp
+Corporate retained earnings PSZ estimate,PSZ2026,component,2019,0.2,pp
+Corporate retained earnings AS low,AS2026,component,2019,-0.05,pp
+Corporate retained earnings AS high,AS2026,component,2019,0.0,pp
+Consumption taxes PSZ estimate,PSZ2026,component,2019,0.8,pp
+Consumption taxes AS estimate,AS2026,component,2019,0.0,pp
+Government consumption (aftertax) PSZ estimate,PSZ2026,component,2019,1.5,pp
+Government consumption (aftertax) AS low,AS2026,component,2019,-0.40,pp
+Government consumption (aftertax) AS high,AS2026,component,2019,0.15,pp
+Government deficit (aftertax) PSZ estimate,PSZ2026,component,2019,0.1,pp
+Government deficit (aftertax) AS estimate,AS2026,component,2019,0.0,pp
+AS updated baseline pretax,AS2025,level,1979,9.40,percent
+AS updated baseline pretax,AS2025,level,2019,14.33,percent
+AS updated baseline aftertax,AS2025,level,1979,7.35,percent
+AS updated baseline aftertax,AS2025,level,2019,9.18,percent
+AS published baseline pretax,AS2025,level,2019,13.79,percent
+AS published baseline aftertax,AS2025,level,2019,8.80,percent
+AS sensitivity low pretax,AS2025,level,2022,14.0,percent
+AS sensitivity high pretax,AS2025,level,2022,15.9,percent
+AS sensitivity low aftertax,AS2025,level,2022,8.3,percent
+AS sensitivity high aftertax,AS2025,level,2022,11.1,percent
