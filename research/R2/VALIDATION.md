@@ -3,7 +3,7 @@
 Run on 2026-12-31 from the repository root with Python 3, no network. Output below is copied from the run.
 
     $ python3 research/R2/reproduce.py --check
-    OK: 146 raw files match their hashes and row counts; 24 outputs rebuilt identically
+    OK: 149 raw files match their hashes and row counts; 24 outputs rebuilt identically
     exit code 0
 
     $ python3 -m unittest discover -s research/R2 -p 'test_*.py' -v
@@ -21,7 +21,9 @@ Run on 2026-12-31 from the repository root with Python 3, no network. Output bel
     test_share_margins (test_reproduce.Golden.test_share_margins) ... ok
     test_shares (test_reproduce.Golden.test_shares) ... ok
     test_stress_claims_hold_in_every_year (test_reproduce.Golden.test_stress_claims_hold_in_every_year) ... ok
+    test_2025_cpi_is_flagged_wherever_it_is_used (test_reproduce.Inputs.test_2025_cpi_is_flagged_wherever_it_is_used) ... ok
     test_cbo_printed_dollars_and_percents_agree (test_reproduce.Inputs.test_cbo_printed_dollars_and_percents_agree) ... ok
+    test_cbo_tax_rates_sit_between_the_before_and_after_growth (test_reproduce.Inputs.test_cbo_tax_rates_sit_between_the_before_and_after_growth) ... ok
     test_childcare_instruments_are_not_joined (test_reproduce.Inputs.test_childcare_instruments_are_not_joined) ... ok
     test_derived_1979_household_median_rule (test_reproduce.Inputs.test_derived_1979_household_median_rule) ... ok
     test_expenditure_parts_sum_to_totals (test_reproduce.Inputs.test_expenditure_parts_sum_to_totals) ... ok
@@ -33,7 +35,7 @@ Run on 2026-12-31 from the repository root with Python 3, no network. Output bel
     test_check_mode_passes (test_reproduce.Text.test_check_mode_passes) ... ok
     test_no_em_dashes (test_reproduce.Text.test_no_em_dashes) ... ok
     test_register_is_complete (test_reproduce.Text.test_register_is_complete) ... ok
-    Ran 26 tests in under a second
+    Ran 28 tests in under a second
     OK
 
 ## What the checks cover
@@ -71,6 +73,7 @@ Differences explained, not changed: 2024 household income re-weighted by Census;
 - Both fetches of a page go through the same reader and often the same stored copy, so a fault in the page text would repeat. Identities and cross-publication checks cover income, spending, tuition and driving costs only.
 - Second checks sample points in most long series. They do not re-read every value.
 - The 2024 renter burden counts were read once. They agree with Harvard's published share to within a point.
+- CBO's average tax rates were read twice in all three editions. Its transfer and Medicaid rates were read from two formats for 2019 and once each for 2017 and 2018.
 - CBO's 59, 53 and 49 percent are rounded, printed without dollars or margins. They were read from two formats (2019), twice (2018) and in two places of one report (2017).
 - The 1985 and 1990 center fees rest on secondary reports.
 - Hashes prove our extracts have not changed. They do not prove the publisher's file.

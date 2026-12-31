@@ -13,8 +13,8 @@ Question: how have the costs and resilience of typical households changed relati
 | [measurement-uncertainty.md](measurement-uncertainty.md) | Breaks and method changes, margins, calculations we refuse to make |
 | [source-inventory.csv](source-inventory.csv) | Every source, with population, uncertainty and what not to compare it with |
 | [VALIDATION.md](VALIDATION.md) | Real output of the checks, mismatches found, what was not checked |
-| [review-response.md](review-response.md) | What was done about each point in the December 31 gate review |
-| `data/raw/` | 146 saved extracts, `manifest.csv` (URL, vintage, hash) and `verification.csv` (second check for every file) |
+| [review-response.md](review-response.md) | What was done about each point in the two December 31 gate reviews |
+| `data/raw/` | 149 saved extracts, `manifest.csv` (URL, vintage, hash) and `verification.csv` (second check for every file) |
 | `data/processed/` | Full annual panels, rebuilt from raw |
 
 ## Rebuild

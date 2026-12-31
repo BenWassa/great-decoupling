@@ -23,3 +23,34 @@ Answers the R2 part of the independent gate review of December 31, 2026 (`resear
 ## Still open
 
 Annual CBO income for the middle, and anything after 2019, is in spreadsheets we could not read. Whether home prices and rent outran after-tax income by 2025 is not known from this pack.
+
+## Second gate review, December 31, 2026
+
+Answers the R2 rows of the second gate review (sections 1 and 6, commit reviewed 468cf88). Not a grade.
+
+| # | Item | What was done | Where |
+|---|---|---|---|
+| 1 | Blocker: the home price result does not flip on taxes | Confirmed. CBO prints average federal tax rates for the middle three fifths of 19.3% (1979) and 13.9% (2019). Added by script as a sixth income measure: income after taxes only grew 52.4%. Same-home prices are then +2.4% (range +2.1% to +2.7% from rounding), and -1.8% only once transfers are counted. All text now says "about even", and names transfers, mostly Medicaid, as what moves the sign | Evidence pack (short answer, both lists, flips table, "Which income"); R2-E005, E009, E034; `cost_vs_middle_income.csv`; exhibits section 3; definitions M7 and section 3 |
+| 2 | How far "mostly Medicaid" is supported | CBO prints it for single fifths only: 11 of 14 percent in the second, 4 of 4 in the middle, 2019. No figure for the three fifths together, so no "without Medicaid" growth is given | R2-E034; measurement log, section 3 |
+| 3 | End years, not asked for | The 2017 and 2018 CBO editions print the same rates. Home prices stay ahead on taxes alone in both (+2.9%, +3.3%). Rent on taxes alone changes sign: +2.5%, +1.1%, then -0.6% to 2019 | R2-E009, E034 |
+| 4 | 2025 CPI-U without a flag | Read on the BLS page: 11 months, October not collected. One rule written down. Every register row that uses it now says so, and a test checks this | Definitions section 3; R2-E001, E004, E009, E012, E017, E018, E026; evidence pack |
+
+A read of every summary sentence against the tables found these too:
+
+| Statement before | Now |
+|---|---|
+| E016: list tuition rose to 11.9% of family income in 2017-18, then fell | The peak was 13.0% in 2012-13. Net tuition peaked then too (4,450). From 2010 to 2023 list tuition fell 15.4% against household income |
+| Evidence pack: Ohio home prices "flat until 2019" | They rose to 129.6 by 2005 and fell back to 100.6 |
+| E031: "the ranking changes with the base" | The order of the six countries is the same from 1985 and from 2000. Only the distances change |
+| E025: the dual-earner share "peaked in the 1990s" | The pack holds three years only. Now "lower in 2020 than in 1996" |
+| E009 title: rent rose "about as fast as income" | True from 1984 (+5.8%), not from 2000 (+13.7%). Title changed |
+| E013: KFF worker share is "flat" | Same at both ends, but 28.9% in 2016. Reworded |
+| E022 title: little change "unless childcare is full-price" | That case also has high rent. Reworded, all five years printed |
+| Evidence pack: one earner has "little left" in all five years | 1.8% to 15.7%. Range printed |
+| Short answer: premiums and list prices outran income | True from 1996 and 1984. Not of list prices since 2010. Dates added |
+| E005: new-home ratio peaked "in 2021 to 2022" | 2022 |
+| E010: "flat to slightly down since 2011" | It was 46% in 2019 and 49% in 2024. Range printed |
+| E026: 2013 was "just after a deep recession" | Removed: not in our data |
+| E015: health's budget share rose "because of" premiums | "Mostly because of": other health spending also rose |
+
+Nothing was rejected.
