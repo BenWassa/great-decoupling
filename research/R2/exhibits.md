@@ -152,11 +152,16 @@ A narrow: shelter, utilities, healthcare, education, childcare and other persona
 | 1990 | 59.70 | 147.03 | USD per week | printed nominal; SE 1.3 |
 | 1991 | 63.30 | 149.61 | USD per week | printed nominal; SE 2.4 |
 
-### Segment C2: SIPP before (2011) and after (2013) the redesign
+### Segment C2: SIPP 2008 panel wave 8: mean weekly payment
 
 | Year | Nominal | 2025 dollars (CPI-U) | Unit | Note |
 |---|---|---|---|---|
 | 2011 | 149.61 | 214.14 | USD per week | printed in 2013 USD; questionnaire changed between the 2011 and 2013 SIPP rows |
+
+### Segment C2r: SIPP 2014 panel wave 1 (redesigned): mean weekly payment
+
+| Year | Nominal | 2025 dollars (CPI-U) | Unit | Note |
+|---|---|---|---|---|
 | 2013 | 207.00 | 285.98 | USD per week | printed in 2013 USD; questionnaire changed between the 2011 and 2013 SIPP rows |
 
 ### Segment C3: CPS ASEC: mean weekly payment

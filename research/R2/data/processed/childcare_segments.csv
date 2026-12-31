@@ -19,7 +19,7 @@ C1b,"SIPP P70-36 Table J, same population, printed in current dollars",1988,54,U
 C1b,"SIPP P70-36 Table J, same population, printed in current dollars",1990,59.7,USD per week,147.0347,printed nominal; SE 1.3,
 C1b,"SIPP P70-36 Table J, same population, printed in current dollars",1991,63.3,USD per week,149.6055,printed nominal; SE 2.4,
 C2,SIPP 2008 panel wave 8: mean weekly payment,2011,149.6116,USD per week,214.1395,printed in 2013 USD,questionnaire changed between the 2011 and 2013 SIPP rows
-C2,SIPP 2014 panel wave 1 (redesigned): mean weekly payment,2013,207,USD per week,285.9798,printed in 2013 USD,questionnaire changed between the 2011 and 2013 SIPP rows
+C2r,SIPP 2014 panel wave 1 (redesigned): mean weekly payment,2013,207,USD per week,285.9798,printed in 2013 USD,questionnaire changed between the 2011 and 2013 SIPP rows
 C3,CPS ASEC: mean weekly payment,2011,126.4459,USD per week,180.9824,printed in 2013 USD,
 C3,CPS ASEC: mean weekly payment,2013,138,USD per week,190.6532,printed in 2013 USD,
 C4-0605,"CE personal services, married couple, oldest child under 6 (mean, includes families paying nothing)",1984,619,USD per year,1917.768,printed nominal,

@@ -1,150 +1,110 @@
-# R2 — Standalone descriptive evidence pack
+# R2 evidence pack: household costs and resilience
 
-**Audit snapshot:** 2026-10-24. **Owner:** issue #9. **Scope:** US national primary-source measures, with an explicit matched 2024 Washington-state comparison and geographic follow-up plan. **Not** a causal account, an integrated affordability index, a Claim Ledger, or an assertion of one official middle-class definition.
+Bold numbers are copied from [findings.md](findings.md), and a test fails if they drift. Each links to its full record there.
 
-## Research discipline
+## Short answer
 
-This pack reports distinct observational units (worker, earner, family, Census household, BLS consumer unit, occupied housing unit, student/institution, SHED adult respondent) and distinct estimands (median, mean, share, national-account total, hypothetical response, model output). Reference years are those of the underlying observation, not necessarily the publication year. No year is designated a universal breakpoint.
+- **Income:** the median household is better off in real terms than in 1984. The gain came in bursts, with long flat stretches.
+- **Costs:** they split. Home prices, health premiums, college list prices and paid childcare outran income. Food, clothing, vehicles and other durables fell behind it.
+- **Housing:** prices outran income. Monthly payments did not, measured from 1984. They did, measured from 2000.
+- **A stated basket on one median job:** it takes more weeks of pay than in 1985. After federal tax, about the same share is left.
+- **Resilience:** no single direction. Small emergencies are easier to cover than in 2013. Serious late payments jumped in 2025.
+- **What does not hold up:** "everything got less affordable". Neither does "nothing changed".
 
-Evidence status **reviewed** means that a primary publisher table or report was checked and selected numeric observations were transcribed. It does **not** mean microdata were independently reweighted or every history tab extracted. **Identified** means an original source was located but relevant longitudinal estimates have not been transcribed. [Inventory](source-inventory.csv), [observations](data/observations.csv), [definitions](definitions-methods.md), [reproducible calculations](exhibits.md), [measurement log](measurement-uncertainty.md). Individual source IDs S01–S21 reference the CSV, with direct URLs and each measure's population, vintage and disallowed comparisons.
+![Costs relative to income](exhibits/costs_vs_income.svg)
 
-## 1. Measurement grid: available historical benchmarks
+## Findings that cut against a simple decoupling story
 
-| Domain / construct | Direct observations and price basis | Permissible descriptive reading | Non-permissible reading |
-| --- | --- | --- | --- |
-| Census median **household** money income (S01) | 1984 **$22,420**, 2025 **$87,460**; nominal annual USD, Census annual CPS ASEC via [FRED table](https://fred.stlouisfed.org/data/MEHOINUSA646N) | Nominal medians across Census households, annual observation | Median individual wage; real purchasing power; fixed-structure family income |
-| Same Census underlying household series adjusted for inflation (S21) | 1984 **$61,910**, 2025 **$87,460**, both in **2025 purchasing-power dollars**; real +**41.3%**, composite pre-2000 R-CPI-U-RS and post-2000 C-CPI-U [FRED real table](https://fred.stlouisfed.org/data/MEHOINUSA672N) | Real income statistic under stated composite deflator | Unambiguous constant-composition and after-tax household prosperity |
-| **Newly built** home median sale price, US transaction (S05) | 1984-Q1 **$78,200**; 2025-Q1 **$423,100**; nominal quarterly [FRED MSPUS](https://fred.stlouisfed.org/data/MSPUS) | Different-quarter, different-mix price distribution | Price of the same property, median existing home, mortgage burden |
-| Mixed-universe new-home price / all-household income index (S05/S01) | 3.49× (1984-Q1 / 1984), 4.84× (2025-Q1 / 2025); **+1.35×** difference in annual-income multiples | Benchmark exposure index using two explicitly unlike populations | Affordability of median home for median buyer; income-to-mortgage underwriting |
-| 2024 ACS national median gross rent / annual all-HH median income (S02/S03) | Rent **$1,487/mo**; all-HH income **$81,604/year**; mechanically **21.9%** [B25064](https://data.census.gov/table/ACSDT1Y2024.B25064), [B19013](https://data.census.gov/table/ACSDT1Y2024.B19013) | Contrast in published scale only, *not* a matched ratio | Median US renter's gross-rent burden |
-| **Matched** 2024 ACS renter-unit gross-rent burden (S04) | ≥30% of household income: **51.8%** of computable US renter units; ≥50% **26.1%**; Washington state **50.7%**, **23.8%** respectively; [B25070](https://data.census.gov/table/ACSDT1Y2024.B25070) | Renter-unit cross-section computed with observed rent/income category and an explicit not-computed exclusion | All households or renter medians; a causal or historical comparison |
-| Employer **family** insurance premium (S09/S10) | 1999 total **$5,791**, employee **$1,543**; 2026 total **$28,303**, employee **$7,471**; nominal employer-survey annual means [1999 historical KFF exhibit](https://www.kff.org/wp-content/uploads/2013/04/7790.pdf), [2026 KFF](https://www.kff.org/health-costs/2026-employer-health-benefits-survey/) | Employer-sponsored covered-worker premium **components**, changing sampled-firm scope | Out-of-pocket medical bills; nationwide median household healthcare cash costs |
-| CMS national health accounts (S11) | 2024 healthcare system **18.0% of GDP**; total health expenditure approx **$5.3 trillion** [NHE Historical](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical) | Payer/system aggregate separate from family cash-flow | Individual household expenditure or employee premium |
-| Census SIPP families with employed mothers and paid childcare (S12) | 1985 **$84/week**, 2011 **$143/week**, both **constant 2011 USD**, +**70.2%** [Census press data](https://www.census.gov/newsroom/archives/2013-pr/cb13-62.html) | Historical change in mean **among the specified child-care payer family population** | Typical price per child in 2026, all families, or guaranteed same family composition |
-| Postsecondary public four-year in-state tuition/fees (S15) | 2014–15 **$10,209** to 2023–24 **$9,016**, both **constant 2023 USD**; **−11.7%** [NCES IPEDS table](https://nces.ed.gov/ipeds/search/viewtable?tableId=36558) | Specific institutional charge series and treatment | Loan burden, net attendance price, everyone facing a tuition increase |
-| Consumer spending composition (S07) | BLS CE share of all-CU expenditures: housing **33.8%→33.4%** (2021→24), health **8.1%→7.9%**, food **12.4%→12.9%** [BLS tables](https://www.bls.gov/opub/reports/consumer-expenditures/2024/home.htm) | Percentage points of mean CU expenditure *shares* over years | Changes in the same group's share of its income or household median |
-| 2024 BLS CE all-CU **means** (S07) | Annual expenditures **$78,535**, before-tax income **$104,207**, health spending **$6,197** | CE consumer-unit averages in a specified survey | Typical (median) family's spending, post-tax cash surplus, ACS/CPS statistic |
-| 2025 SHED savings/liquidity (S16/S17) | Adult respondents **63%** would use cash/equivalent for $400 hypothetical emergency, 2013 **50%**; **55%** report 3 months rainy-day savings, **30%** report inability to cover 3 months by any means | Surveyed adults' responses to distinct survey questions | Fraction of HHs insolvent; precise liquid balances; observed responses to an actual common shock |
-| Household composition (S18) | Married-couple households **66%** in 1975, **47%** in 2025; one-person households **20%→29%** [Census](https://www.census.gov/newsroom/press-releases/2025/families-and-living-arrangements.html) | Changes in household denominator composition | Automatic attribution to labor market or deliberate behavior |
-| Time use (S19) | ATUS 2025 adults living with a child under six spent **2.3 hours per day** on average on primary childcare [BLS](https://www.bls.gov/news.release/archives/atus_06252026.htm) | Primary child-care diary time among specified adults | Sum of two parents' time, unpaid childcare market value, 1984-to-2025 comparable slope |
+- Real median household income rose **41.3%** from 1984 to 2025. Other deflators give **25.9%** (CPI-U) and **48.9%** (PCE). [R2-E001](findings.md#r2-e001)
+- Median full-time pay rose **19.2%** with CPI-U and **41.0%** with PCE. [R2-E004](findings.md#r2-e004)
+- Against household income, prices fell **21.9%** for food at home, **66.9%** for clothing, **55.3%** for new vehicles and **69.8%** for durables. The last three are quality adjusted, so sticker prices fell less. [R2-E012](findings.md#r2-e012)
+- New homes grew from **1,600** to **2,540** square feet from 1984 to 2015. Real price per square foot rose **15.4%**, against **83.2%** for the price itself. [R2-E008](findings.md#r2-e008)
+- Employers' part of the family premium rose from **6,745** to **17,773** in 2025 dollars. Cash income leaves this out. [R2-E014](findings.md#r2-e014)
+- Out-of-pocket payments fell from **55.3%** to **12.7%** of health spending from 1960 to 2019. [R2-E015](findings.md#r2-e015)
+- Food fell from **16.2%** to **14.1%** of the middle budget, clothing from **6.5%** to **2.2%**. [R2-E020](findings.md#r2-e020)
+- The share of adults who would cover $400 with cash went from **50%** in 2013 to **63%** in 2025. Inflation made the test smaller. [R2-E026](findings.md#r2-e026)
+- Middle households' own basket rose **2.38%** a year, against **2.33%** for everyone. [R2-E029](findings.md#r2-e029)
 
-The prices and earnings in nominal USD **must not** be compared as changes in real levels. Two real comparisons above are permitted because their own sources state the base dollar year and deflator, with definitional limitations recorded. All calculations are reproducible, with model outputs distinct from observed estimates.
+## Findings that support it
 
-## 2. Housing: four independent analytical lenses
+- Real household income showed no significant change from 1973 to 1993, and fell from 1999 to 2014. [R2-E002](findings.md#r2-e002)
+- Family income grew **2.82%** a year from 1953 to 1973, then **0.80%** a year to 2025. [R2-E003](findings.md#r2-e003)
+- The same homes cost **47.6%** more relative to income than in 1984. [R2-E005](findings.md#r2-e005)
+- Twenty percent down on a new home went from **71.3%** to **95.0%** of a year's income. [R2-E007](findings.md#r2-e007)
+- Renters paying over 30 percent of income: **35%** in 1980, **49%** in 2024. [R2-E010](findings.md#r2-e010)
+- The family health premium went from **14.0%** to **29.5%** of median household income from 1996 to 2024. [R2-E013](findings.md#r2-e013)
+- Families paying for childcare paid **120** a week in 1985 and **205** in 2011, in 2025 dollars. [R2-E018](findings.md#r2-e018)
+- Narrow commitments went from **30.7%** to **40.2%** of the middle budget. The rise appears under every grouping tried. [R2-E019](findings.md#r2-e019)
+- Average debt of graduates who borrowed rose, though not since 2011-12. The national saving rate is below its 1970s level, though above 2005. [R2-E017](findings.md#r2-e017), [R2-E028](findings.md#r2-e028)
 
-### A. House-price exposure
+## Results that flip
 
-The Census/HUD [new-home median series](https://fred.stlouisfed.org/data/MSPUS) provides quarterly selling prices for **new** single-family houses sold; the Census CPS income series measures **all households**, renters included, in the calendar year. The illustrative benchmark 1984-Q1/1984 and 2025-Q1/2025 ratios (E1) use no unrecorded interpolation or choice of 1973. A change in size, geographic mix, construction quality, or share of buyers cannot be separated from a repeat-home price change with these two aggregates. Median sale price does not tell us the downpayment, mortgage principal, closing costs, loan rate, tax/maintenance expense, credit standards, owner tenure or interest deductibility.
+| Question | One way | The other way | What flips it |
+|---|---|---|---|
+| Payment on a median existing home, share of income | **36.4%** in 1984 to **29.0%** in 2025: down | **24.2%** in 2000 to **29.0%** in 2025: up | Start year. The 1984 rate was 13.88% [R2-E006](findings.md#r2-e006) |
+| Rent for the same unit against income | **5.8%** above household income | **-1.3%** against family income | Income measure [R2-E009](findings.md#r2-e009) |
+| Public college | List price up from **4.6%** to **9.8%** of family income | Net tuition down from **4,030** to **2,300** | List or net price [R2-E016](findings.md#r2-e016) |
+| One-earner basket | **40.4** to **44.0** weeks of pay: worse | **9.0%** to **10.4%** left after tax: no worse | Federal tax credits [R2-E021](findings.md#r2-e021) |
+| Home price against income, by state | California doubled (**199.9**) | Ohio up a quarter (**126.9**), and flat until 2019 (**100.6**) | Region [R2-E011](findings.md#r2-e011) |
 
-Mortgage-payment history can be examined using [Freddie Mac PMMS / FRED MORTGAGE30US](https://fred.stlouisfed.org/data/MORTGAGE30US), but that weekly quoted mortgage-rate population is not a direct cost for a particular household. A cash-flow model needs paired *place, purchase price, deposit, rate, term, property taxes, insurance, maintenance and buyer earnings*; a nationally median-priced newly built home is not necessarily bought by a nationally median-income household. Rates changed survey methodology in 2022; see S06 and the measurement register.
+## The matched stress test
 
-### B. Rent and observed burden
+Same-year prices, same-year median pay, same-year federal tax. A couple with two preschoolers. Inputs and flags are in [definitions-methods.md](definitions-methods.md#6-stress-test).
 
-ACS B25064 2024 median **gross** rent ($1,487) refers to **cash-rent-paying renter units**; ACS B19013 income ($81,604) refers to **all households**. Their 21.9% juxtaposition is shown explicitly as a **non-estimate** of renter cost burden, retained because it demonstrates why a plausible calculation can be statistically wrong. Do not quote it as the household's housing percentage.
+![Stress test](exhibits/stress_test.svg)
 
-Use the renter-matched [ACS B25070 detailed table](https://data.census.gov/table/ACSDT1Y2024.B25070). For the United States, total renter-occupied units **46,101,640**, category “not computed” **3,147,163**, so denominator with calculable rent-to-income ratio **42,954,477**. The sum of bins 30–34.9 (**4,056,945**), 35–39.9 (**2,966,608**), 40–49.9 (**4,012,728**), and ≥50% (**11,200,981**) is **22,237,262**. Thus **51.8%** of units *for which burden can be computed* spend **at least 30%** of income on gross rent, and **26.1%** spend at least 50%. The >=30 boundary follows Census bins; a strict “>30%” point threshold would require a different microdata calculation. Cell-specific 90% ACS MOEs, available in the underlying table and inventory, **do not** produce a derived-ratio CI by naïve addition. These values are not the median renter burden.
+- **One earner:** the base basket fits on one median job in all five years, with little left. The high-cost case fails in all five. The low-cost case works in all five.
+- **Two earners:** **48.8%** of after-tax pay was left in 1985 and **46.6%** in 2024. With high rent and a full-price center place: **26.3%** and **19.4%**. [R2-E022](findings.md#r2-e022)
+- **Losing the only job for three months:** the year goes negative in four of five test years. 2019 breaks even. [R2-E023](findings.md#r2-e023)
+- **Against real spending:** the basket is about half of what such families spend. Their actual budget would not fit on one median job in any test year. [R2-E024](findings.md#r2-e024)
 
-Washington state, computed identically from the *same* 2024 ACS 1-year table: total **1,175,739**, not computed **56,522**, denominator **1,119,217**, ≥30% count **567,874**, **50.7%**; ≥50% **23.8%**. It is one geographic counterexample to a universal national percentage, not a ranking nor independent evidence of change over time. Additional state/metro comparisons require the same ACS release and MOE review. 2024 ACS 1-year estimates do not cover very small geographies; 5-year ACS is a separate estimand.
+Read it as a yardstick, not as a family that existed. The biggest weakness: health and clothing are average spending by married parents, whose incomes rose from **29,710** to **161,271** while the median rose far less. Swapping in middle-quintile values raises the one-earner margin in every year (exhibits, section 7).
 
-### C. Owner occupancy, mortgage, stock versus flow
+## Contested or fragile points
 
-An owner’s observed monthly housing cost includes mortgage principal and interest (if any), property tax, utilities, insurance, condo fees and maintenance depending on the table. Home purchase price is a **stock acquisition price**; ongoing rental expense and mortgage debt service are **flows**. Owner *with mortgage* versus owner *without mortgage* matters. ACS [B25091](https://data.census.gov/table/ACSDT1Y2024.B25091) and [B25106](https://data.census.gov/table/ACSDT1Y2024.B25106) are identified as more suitable matched cost-burden categories, but no owner burden from those tables has been independently extracted for this pack. Comparing a house price to annual income or aggregate spending is not a substitute.
+- **Income growth and the 2013 survey change.** About 3 percent of the 1984 to 2025 gain may be the new questionnaire, plus or minus 2 points.
+- **More earners.** Couples with two earners went from **43.6%** (1967) to **60.4%** (1996), then **52.5%** (2020). Early income growth came with more earners. Later growth did not. Smaller households work the other way. [R2-E025](findings.md#r2-e025)
+- **Premiums.** They are both a cost and pay. We show both sides and add neither to income.
+- **Shares.** A bigger housing share can be pressure or choice.
+- **Childcare after 2019.** No source gives a clean trend. [R2-E033](findings.md#r2-e033)
 
-### D. Geography and selection
+## Peers
 
-A national price can conceal high-cost coastal metros, cheaper areas, jobs in a different commuting basin, and neighborhood-specific housing constraints. The two scenarios labelled low-cost/high-cost intentionally change *assumed* housing and care amounts, **without claiming to represent particular states**. The ACS table permits state-level and metro-level stratification; report each numerator, denominator and MOE separately. Current home/rent mix need not match that of historical household cohorts. No renter/owner selection correction is estimated here.
+Context only. Real house prices, 1985 = 100, in 2025: US **208**, Canada **341**, UK **329**, France **224**, Germany **105**, Japan **90**. This is not price to income: the OECD tables could not be read. [R2-E031](findings.md#r2-e031)
 
-## 3. Healthcare: separate total resources, payroll contributions and point-of-care payments
+## How the earlier review was answered
 
-The [2026 KFF Employer Health Benefits Survey](https://www.kff.org/health-costs/2026-employer-health-benefits-survey/) covers employer-sponsored insurance offered by sampled private and nonfederal public firms with **10 or more workers** and surveyed 1,937 firms. The **annual mean family premium** is **$28,303**, of which the average **covered worker contribution** is **$7,471**. For 2025, KFF reported **$26,993** total and **$6,850** worker contribution. The historical [2008 KFF survey Exhibit 6.4](https://www.kff.org/wp-content/uploads/2013/04/7790.pdf) lists **1999** total **$5,791**, worker **$1,543**.
+| Complaint | Fix | Where |
+|---|---|---|
+| No matched historical panels | Annual panels for income, housing, budget shares, health, education and resilience; same-year stress test for five years | `data/processed/`, exhibits 1 to 4 and 7 |
+| No regional comparison | All states for rent against income, 1970 to 2023; California against Ohio for prices, annually from 1984; regional price levels | `regional_rent_income.csv`, `regional_price_income.csv`, exhibit 6, R2-E011 |
+| No composition comparison | Family types with wives in paid work to 2001; one-earner and two-earner units from 1984; household size and earner shares | `income_panel.csv`, `household_types.csv`, exhibit 8, R2-E025 |
+| Childcare breaks not handled | One segment per instrument, never joined; the redesign jump measured against the CPS; 2023 marked not usable | `childcare_segments.csv`, exhibit 5, R2-E018, R2-E033 |
+| No alternative budgets | Three budget groupings and a control; low, base and high cost cases; observed, owner and middle-quintile budgets | definitions section 4, exhibits 4 and 7, R2-E019, R2-E024 |
+| No uncertainty ranges | Published margins on income, premiums, childcare and debt; a stated stand-in where none could be read | `uncertainty.csv`, exhibit 10, [measurement-uncertainty.md](measurement-uncertainty.md) |
+| Counterevidence only mentioned | Measured: home size, goods prices, employer premiums, net tuition, income under three deflators | First list above |
 
-The worker's **share** of total mean family premium is about **26.6% (1999)** and **26.4% (2026)**. This ratio cannot show whether the *dollar* worker contribution has become more/less affordable because the series is nominal and no same-worker wage series was paired. Historical survey coverage and sampled employer-firm minimum changed; it is not a clean constant-population premium index. Moreover KFF means are not necessarily the median paid by the same family types across years. Employee contributions vary by company size, geography, plan and network. Averages also omit the value of medical care and out-of-pocket deductibles, co-pays, coinsurance, unpaid bills and non-employer coverage. Those components must not be implicitly set to zero in interpreting healthcare expenses.
+## Major sources in the field
 
-[CMS NHE](https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical) shows health spending around **18.0% of GDP in 2024**: this is a national-payer definition that includes Medicare, Medicaid and other payer sources. It is not a household's direct expense. Separately, the [2024 BLS CE](https://www.bls.gov/opub/reports/consumer-expenditures/2024/home.htm) mean CU health expenditures of **$6,197** are spending based on CE definitions and coverage. Adding that amount to the *full* KFF $28,303 premium for one “average family” would double-count and combine non-matched populations. For stress tests only the KFF **employee contribution** appears as an illustrative cash expense. Other OOP costs are included (unspecified) in synthetic “other essentials”; alternative direct OOP figures can be substituted after extraction. Job loss may change employer coverage; the present job-loss test holds premium constant and flags this as a material limitation.
+| Source | Status |
+|---|---|
+| Census income reports, historical income tables | Reviewed for medians and margins. **Unreachable:** spreadsheets by number of earners, by wife's work after 2001, and size-adjusted |
+| BLS Consumer Expenditure Surveys | Reviewed, 1984 to 2025. **Unreachable:** standard-error spreadsheets. Public-use records out of scope |
+| BLS CPI, weekly earnings, time use | Reviewed. Time use for three years only |
+| FHFA price index, Census new homes, Freddie Mac rates | Reviewed |
+| National Association of Realtors | Reviewed to 2011 and from 2022. **Unreachable:** 2012 to 2021 annual medians |
+| Case-Shiller index | Not attempted: FHFA covers the same concept from 1975 |
+| American Housing Survey | **Unreachable:** early books are scanned images. ACS used |
+| ACS and decennial census | Reviewed through reprints and briefs. **Unreachable:** the table site needs JavaScript, so no owner-burden history or annual state panels |
+| Harvard Joint Center for Housing Studies | Reviewed for renter burden |
+| CBO household income data | **Unreachable:** middle-quintile income is in spreadsheets. CBO's inflation paper reviewed |
+| KFF and MEPS-IC premiums | Reviewed. KFF's full annual table is a chart image, so MEPS-IC carries the trend. Both show the premium outrunning income. They disagree on the worker share: rising in MEPS-IC, flat near 26 percent in KFF |
+| National health accounts | Reviewed to 2019 through the CDC reprint |
+| NCES, College Board | Reviewed. Net price starts in 2006-07 |
+| SIPP, NHES, CPS and price-database childcare | Reviewed, kept apart. County files out of scope |
+| Federal Reserve SHED, SCF, debt service | Reviewed. SCF medians for 2001 to 2010 not captured |
+| Panel Study of Income Dynamics, Medical Expenditure household file, Opportunity Insights | Out of scope: need person-level records |
+| MIT Living Wage, EPI Family Budget, ALICE | Out of scope: current-year models without a published historical series |
+| OECD affordable housing and price-to-income | **Unreachable:** charts and binary files. BIS real prices used |
 
-## 4. Childcare: payer populations, non-payers, and time
-
-The Census [SIPP time series](https://www.census.gov/newsroom/archives/2013-pr/cb13-62.html) reports mean childcare expenditures of **$84/week in 1985** and **$143/week in 2011**, both **2011 dollars**, for families with an employed mother and children under 15 in the report's stated care-cost population. +70.2% is therefore **a within-series real average**, not the percentage increase in the current price of a preschool slot. Changing child age, provider type, subsidization, payer selection and employment matter. In the same Census discussion, the share of families paying cash for care declined from 42% in 1997 to 32% in 2011; conditioning on payments can change a mean independently of provider prices. The 2014 SIPP redesign prevents a naïve extension of pre-2013 series to today.
-
-A household with two wage earners may pay childcare that a one-earner household does not. Conversely, **zero paid childcare** in our single-earner scenario is *not* zero economic time/resource cost. A one-earner household might still use part-time childcare; a dual-earner household might receive unpaid relative care, subsidized care, or school-day coverage. Both are separate sensitivity questions, and neither is resolved by the historical paid-payer mean.
-
-[BLS ATUS](https://www.bls.gov/news.release/archives/atus_06252026.htm) indicates adults living with children younger than six spend on average **2.3 hours/day** doing primary childcare (2025). Diaries are person-level and “primary” activities are different from supervision while doing another activity. The 2020 annual collection interruption and sampling changes limit continuous-year and subgroup claims. This pack does not monetize unpaid hours or infer total couple time from adult averages.
-
-## 5. Education: tuition, net price, attendance and borrowing
-
-[NCES Digest 2024 Table 330.10](https://nces.ed.gov/programs/digest/d24/tables/dt24_330.10.asp) supplies a long historical degree-granting institution tuition/fees/room-board series reaching back to **1963–64**, with college-type classifications and enrollment weights. For a recent definition alternative, the independently indexed [IPEDS table](https://nces.ed.gov/ipeds/search/viewtable?tableId=36558) lists public four-year *in-state* mean tuition/fees of **$10,209 in 2014–15** and **$9,016 in 2023–24**, both **constant 2023 dollars** (−11.7%). This selected real institutional-charge measure counters an unqualified assertion that tuition rises in every era under every school/residency definition.
-
-Neither **sticker tuition** nor average “tuition and fees plus room/board” is necessarily the **net price after grant aid**. Students may have different sticker fees, enrollment intensity, residency, housing arrangements or eligibility for grants. A meaningful fixed-household education burden requires observed parent/student household income and net price, separated from *student* debt balances and loan payments. The [Federal Student Aid administrative portfolio](https://studentaid.gov/data-center/student/portfolio) provides federal loan statistics, but private loans, original loan vintage, undergraduate versus graduate borrowing, repayment plan, interest accrued and borrowers versus students matter. No constructed time trend in median graduate debt appears here; it remains identified rather than verified. An aggregate balance is not a median student liability.
-
-## 6. Consumer budgets: spending share is not income share
-
-[BLS CE 2024](https://www.bls.gov/opub/reports/consumer-expenditures/2024/home.htm) gives mean annual expenditures across **consumer units** of **$78,535**, pretax CU income **$104,207**, and average 2.4 people/CU. CE consumer units are defined by shared expenditures, not precisely Census all households. 2024 housing = **33.4% of total mean spending** (2021: 33.8%; 2023: 33.0%). Transportation = 17.0% (2021: 16.4%); food = 12.9% (2021: 12.4%); healthcare = 7.9% (2021: 8.1%); education = 2.0% of all CU spending in 2024. E2 reproduces selected changes in **percentage points**, not percent growth. That a category's *share* falls does not prove its nominal spending or inflation-adjusted burden fell; the share depends on all other category spending too.
-
-CE expenses also include personal insurance/pensions distinct from medical insurance; some household “mandatory” contributions differ from modeling concepts. Tax, interest, saving and debt service can be represented differently from household cash ledger construction. Comparing $78,535 mean spending directly with $81,604 ACS median HH income or $87,460 2025 CPS median is an invalid cross-survey proxy for slack. The [BLS historical CE tables](https://www.bls.gov/cex/tables.htm) permit more extensive 1984+ annual mean and consumer-unit-earner income cells, but historical weighting, redesign and category definitions must be validated before a pooled longer series is approved.
-
-“Fixed versus variable” is a **household decision horizon**, not an invariant product label. Within one year a lease, debt contract, insurance contribution and formal childcare reservation are relatively committed; over five years even housing location, mortgage status, childcare arrangements and transport can adjust. Similarly food has an essential minimum but considerable variable component. The model puts rent, specified paid childcare, premiums and debt in fixed one-year buckets for transparency; its synthetic other essentials are conservatively held constant under a 3-month earnings loss. This is a choice, not measured elasticity.
-
-## 7. Household composition and number of earners
-
-The [Census historical household tabulations](https://www.census.gov/newsroom/press-releases/2025/families-and-living-arrangements.html) document married-couple households declining as a fraction of **all households** from 66% (1975) to 47% (2025); one-person households rising from 20% to 29%. These describe **composition of the total household population**, not necessarily individual family wellbeing. Elderly householders, cohabitants, unrelated roommates, migration, retirement, student living arrangements and adult-child moves change who is in that population.
-
-The number of **earners** is distinct from whether adults are currently **workers**, whether both work full-time, whether there are **children**, and the household unit. A 2025 nationwide *household* median already incorporates differing numbers of workers and family compositions. It cannot be substituted for “the typical worker's salary” or for a fixed two-adult one-child household. For any final time-series claim about middle-income family viability, use composition-adjusted strata of number of adults, child ages, earners, hours and tenure; track how sample weights and strata change. Relevant future primary sources include [CPS ASEC detailed income tables](https://www.census.gov/topics/income-poverty/income/data/tables.html), [ACS PUMS](https://www.census.gov/programs-surveys/acs/microdata.html), and [CE public use microdata](https://www.bls.gov/cex/pumd_data.htm), but matched-stratum reproductions are **not** claimed here.
-
-## 8. Resilience and financial shocks
-
-The Fed's [2025 SHED](https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-accessible-version.htm) has a $400 hypothetical expense question. **63%** of adult respondents would pay the expense using cash, savings or a credit card paid off at the next statement; this compares to **50%** in 2013 and **68%** in 2021 in its published survey history. **Not** using cash-equivalent payment does not automatically mean the respondent is unable to pay by any means. [2025 savings results](https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm) separately report **55%** of adults have rainy-day savings to cover three months of expenses and **30%** could not cover three months by any means measured in the question. Both are self-reports of *adults*, not precise assets or proportions of illiquid households; cohorts and question framing matter. Inflation changes what $400 buys over time, a further constraint on fixed-nominal-threshold comparisons.
-
-Our stress model deliberately tests one-time **$6,000** and **$15,000** shocks against a constructed cash balance and a hypothetical 3-month loss of earnings for each earner. These are **chosen event sizes**, not probabilities or distributions of real shocks. No disability, health-plan loss, credit-card interest rate, unemployment insurance, withdrawal restrictions, home equity, liquidity fragmentation or government support is included.
-
-## 9. Model scenarios, sensitivity and limitations
-
-Data input [scenarios.csv](data/scenarios.csv) and exact formula in [definitions-methods.md](definitions-methods.md). All annual wage figures are **hypothetical 2026 USD gross labor income**, not the 2025 household median. Case structure: two adults + one preschooler, annual direct worker contribution of **$7,471** for employer family coverage, annual debt service **$3,000**, starting liquid savings **$10,000**. Synthetic effective income/payroll-tax deductions of 18%, 20%, 22% or 24% are not computed tax liabilities. Monthly “other essentials” include transportation, food, regular health point-of-care costs and other unavoidable expenses not counted elsewhere. Home rent figures, childcare and other essentials are hypothetical.
-
-| Case | Earners/gross wage | Rent/month | Paid childcare/month | Effective tax input | Computed cash margin/month |
-| --- | --- | ---: | ---: | ---: | ---: |
-| One earner, lower wages | $60k + $0 | $1,600 | $0 | 18% | −$773 |
-| Two earners | $60k + $40k | $1,600 | $1,250 | 22% | +$77 |
-| One earner, **same gross wages** as dual | $100k + $0 | $1,600 | $0 | 22% | +$1,627 |
-| Two earners, lower synthetic cost case | $60k + $40k | $1,200 | $800 | 20% | +$1,394 |
-| Two earners, higher synthetic cost case | $60k + $40k | $2,900 | $2,100 | 24% | −$2,439 |
-
-This table is **accounting**, not a finding that one-/two-earner families actually spend these amounts; real behavior includes specialization, unpaid work, benefit eligibility, career effects, childcare subsidies, local rents, tax credits, and selective employment. For same $100k gross wages, the one-/two-earner *constructed* comparison deliberately differs in paid childcare and other essentials. Its result is conditional on those inputs. The high-cost scenario is not named as any metropolitan area. Holding all commitments constant during unemployment is an intentionally restrictive cost-response assumption; short-run childcare and insurance treatment can be rerun, not presumed. The corresponding shortfall calculations in [E3–E4](exhibits.md) reveal sensitivity to assumed liquidity, spending and which earner loses wages.
-
-**Sensitivity parameters and next runs:** repeat wage 1/2 pairs holding total income constant (e.g., 50/50, 60/40, 80/20), childcare $0–$2,500/mo, housing $1,000–$3,500/mo, liquid savings $0/$10k/$25k, loss 1/3/6 months, employer coverage continuing/ending, shock $400/$6k/$15k, taxes via actually computed federal/state filing status, and fixed versus partially adjustable other essentials. These are a specified research grid, **not yet modeled all combinations**; existing five rows already expose price and tax sensitivity, wage concentration and chosen stress sizes. Historical 1984 household expense scenarios would require genuine year-aligned local inputs and historic tax rules; no 1984 salary with a 2026 rent has been presented as observed history.
-
-## 10. Counterevidence and alternatives retained
-
-- Recent IPEDS real in-state *sticker charges fell* over the selected 2014–2023 interval, contrary to a monotonic across-every-definition tuition-cost hypothesis. Net prices and borrower costs remain open.
-- Within BLS CE all-consumer-unit spending, aggregate housing **share** declined slightly 2021–2024, despite 2024 growth in nominal housing expenditures. Neither invalidates the other; denominators differ.
-- KFF worker fraction of total family premium changed little 1999–2026, while nominal worker dollar contributions changed substantially. The ratio is not the share of household wages.
-- Median CPS household income increased **41.3% in its published inflation-adjusted series** between 1984 and 2025; this neither establishes representative individual wage growth nor fixes the household population's composition.
-- SHED cash-equivalent response share is higher in 2025 than 2013 but below 2021; no universal monotonically worsening liquidity trend is implied.
-- Tenant burden can exceed a simple ratio of national medians because one measure is based on matched **renter** income rather than the income distribution of **all households**; the unpaired ratio must not be promoted to a factual burden measure.
-- Childcare spending estimates among *paying* families coexist with declining *cash-paying participation* in the selected historical period. Neither estimates all-family care cost in isolation.
-
-## 11. Unreviewed but needed before claim certification
-
-1. **Full historical aligned affordability series:** matched state/metro ACS renter and owner burden (B25070/B25091/B25106); 1-year versus 5-year panel limits; ACS microdata age, tenure and family structure; full Census decennial historical renter burden definitions.
-2. **Owner finance:** existing-home prices, repeat-sale index, PMI/downpayments, property tax/insurance, mortgage rates and loan vintage; actual income of buyers.
-3. **Healthcare:** current and historical household-based worker contribution, OOP, deductible, uninsured and public-program strata; harmonization of KFF eligibility changes; CMS/CE scope concordance.
-4. **Childcare:** 2014 redesigned SIPP and subsequent prices/arrangements; childcare provider rates by child age and metro, subsidy coverage, unpaid care diaries with time allocation; explicitly nonspliced pre-/post-redesign bridge.
-5. **Education:** longer real tuition series by institution/residency, financial aid/net price, debt repayment burden by borrower and cohort (not only portfolio total).
-6. **Budget historical segmentation:** CE 1984+ means, income/earners/quintile cross-tabs, documented category and survey redesigns, individual household spending share distribution and income after taxes.
-7. **Shocks:** liquid wealth matched by households and demographic groups, Fed SHED question changes, SCF wealth/balance-sheet alternative, uncertainty intervals; unemployment rates and durations by family type.
-8. **Composition:** family/household/adult earners and equivalized posttax income fixed-composition panels; refusal to substitute CPS median for worker earnings.
-
-**Completion state:** all major *category families* have original-source identification and examples; **not every relevant primary series has yet been exhaustively extracted, geographically panelled or independently replicated from microdata**. Do not characterize this source-verified evidence pack as complete statistical harmonization. The audit limitations and disallowed comparisons are central research outputs, not missing-data estimates.
-
-## 12. Review and acceptance mapping
-
-| Issue #9 requirement | Evidence present | Residual qualification |
-| --- | --- | --- |
-| Standalone R2 inventory + independent primary sources | S01–S21 inventory with original locations; above reviewed example extracts | S06/S08/S13/S20 identified but incomplete |
-| Clear worker/earner/family/household concepts | Definitions-and-methods crosswalk and section 7 | Fixed official middle-income definition #2 unapproved |
-| Housing/healthcare/childcare/education, budget, composition, shocks | Sections 2–8 with contradictory measures retained | Many historical category panels not assembled |
-| Transparent single/dual-earner scenarios and sensitivity | Scenarios CSV, reproducible E3–E4, tests | Chosen inputs not representative/sampled households |
-| Real vs nominal, average vs median, region vs national | Sections 1–10, matched Washington ACS example | Broader metro stratification still needed |
-| Incompatibilities, uncertainties, no interpolation | Measurement register, exclusion notes, observed source vintages | No merged time series or imputed values |
-| No causal narrative or Claim Ledger | Only definitions, descriptive statistics, audit exclusions and arithmetic | Owner choices #1 and #2 pending |
-
-**Research boundary:** This is an auditable package of descriptive evidence and transparent constructed calculations. It does not estimate effects of policy, institutions, wage-productivity trends, employer strategies, gender, marriage or household behavior. No cross-run synthesis is attempted.
+**Needs a browser or a download by hand:** Census tables F-7, F-12, H-9 and size-adjusted income; ACS B25071 and B25091 by state and year; expenditure survey standard errors; CBO household income supplement; OECD price-to-income; NAR 2012 to 2021.

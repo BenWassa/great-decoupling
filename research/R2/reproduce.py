@@ -310,7 +310,7 @@ def childcare_panel():
     for r in rows("CENSUS_WP_sipp_redesign"):
         y, v = int(r["year"]), float(r["mean_weekly_2013usd"])
         sipp = r["survey"].startswith("SIPP")
-        out.append(["C2" if sipp else "C3", r["survey"] + ": mean weekly payment", y, v * cpi[y] / cpi[2013], "USD per week",
+        out.append([("C2" if y == 2011 else "C2r") if sipp else "C3", r["survey"] + ": mean weekly payment", y, v * cpi[y] / cpi[2013], "USD per week",
                     v * cpi[2025] / cpi[2013], "printed in 2013 USD", "questionnaire changed between the 2011 and 2013 SIPP rows" if sipp else ""])
     for code, lab in (("0605", "CE personal services, married couple, oldest child under 6 (mean, includes families paying nothing)"),
                       ("0706", "CE personal services, two or more people, two earners (mean, includes zero)"),

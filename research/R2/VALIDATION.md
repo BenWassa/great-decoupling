@@ -1,28 +1,69 @@
-# R2 validation record — 2026-10-24
+# R2 validation
 
-## Checks performed against the research branch
+Run on 2026-12-31 from the repository root with Python 3, no network. Output below is copied from the run.
 
-- Confirmed direct original-source links, units and populations in 21 per-run inventory entries (17 labelled reviewed for selected displayed facts; 4 identified but not yet extracted thoroughly).
-- Retrieved repository versions of all R2 files via GitHub after writing; observed 51 numerical observation rows, five synthetic scenario rows, 21 inventory entries.
-- Independently parsed all three CSVs as RFC-style quoted fields using a separate JavaScript checker, confirmed all records have the same column count, unique observation keys, nonnegative finite numbers, permitted 0–1 effective tax rates, and source IDs resolvable to the source inventory. **Observed: zero structural/provenance failures.**
-- Independently recomputed renter-occupied ACS 2024 US matched denominator: 46,101,640 − 3,147,163 = 42,954,477; burden ≥30% = 4,056,945 + 2,966,608 + 4,012,728 + 11,200,981 = 22,237,262; 51.8%. Washington: 567,874 / (1,175,739 − 56,522) = 50.7%; published cell MOEs do not directly imply derived-rate intervals.
-- Independently recalculated benchmark mixed-universe new-home price/income multiple (3.49× 1984-Q1, 4.84× 2025-Q1), Census/FRED real income change (+41.3%), and five scenario and shock arithmetic entries. These were placed in the frozen exhibits file using the documented formulas.
-- Inspected the committed Python 3 code structure, source links, formulas, source-to-observation references, and the frozen exhibit rendering outline. Seven regression test cases cover provenance and values, same-gross family comparison, stress monotonicity, matched-rent denominator, real-vintage observations and output determinism.
-- All committed paths are within **research/R2/**. No shared formatting, R1/R3, Claim Ledger or strategy-decision files were changed.
+    $ python3 research/R2/reproduce.py --check
+    OK: 141 raw files match their hashes and row counts; 21 outputs rebuilt identically
+    exit code 0
 
-## Execution environment limitation and exact validation commands
+    $ python3 -m unittest discover -s research/R2 -p 'test_*.py' -v
+    test_bracket_tax (test_reproduce.Formulas.test_bracket_tax) ... ok
+    test_federal_tax_by_hand_1985 (test_reproduce.Formulas.test_federal_tax_by_hand_1985) ... ok
+    test_federal_tax_by_hand_2019 (test_reproduce.Formulas.test_federal_tax_by_hand_2019) ... ok
+    test_growth_and_margin (test_reproduce.Formulas.test_growth_and_margin) ... ok
+    test_payment_known_value (test_reproduce.Formulas.test_payment_known_value) ... ok
+    test_payment_repays_the_loan (test_reproduce.Formulas.test_payment_repays_the_loan) ... ok
+    test_food_plan_backcast (test_reproduce.Golden.test_food_plan_backcast) ... ok
+    test_goods_fell_relative_to_every_income_measure (test_reproduce.Golden.test_goods_fell_relative_to_every_income_measure) ... ok
+    test_housing (test_reproduce.Golden.test_housing) ... ok
+    test_income (test_reproduce.Golden.test_income) ... ok
+    test_shares (test_reproduce.Golden.test_shares) ... ok
+    test_stress_claims_hold_in_every_year (test_reproduce.Golden.test_stress_claims_hold_in_every_year) ... ok
+    test_childcare_instruments_are_not_joined (test_reproduce.Inputs.test_childcare_instruments_are_not_joined) ... ok
+    test_expenditure_parts_sum_to_totals (test_reproduce.Inputs.test_expenditure_parts_sum_to_totals) ... ok
+    test_no_interpolation (test_reproduce.Inputs.test_no_interpolation) ... ok
+    test_raw_files_match_manifest_and_have_second_check (test_reproduce.Inputs.test_raw_files_match_manifest_and_have_second_check) ... ok
+    test_two_income_publications_agree (test_reproduce.Inputs.test_two_income_publications_agree) ... ok
+    test_bold_numbers_in_evidence_pack_exist_in_the_register (test_reproduce.Text.test_bold_numbers_in_evidence_pack_exist_in_the_register) ... ok
+    test_check_mode_passes (test_reproduce.Text.test_check_mode_passes) ... ok
+    test_no_em_dashes (test_reproduce.Text.test_no_em_dashes) ... ok
+    test_register_is_complete (test_reproduce.Text.test_register_is_complete) ... ok
+    Ran 21 tests in under a second
+    OK
+    OK: 141 raw files match their hashes and row counts; 21 outputs rebuilt identically
 
-The connected GitHub repository interface in this chat permits reading and committing UTF-8 files and opening PRs but does **not** provide a repository checkout/execute command. Therefore the following **have not been executed** against the committed Python files in this environment; static arithmetic/CSV checks **are not** a substitute for actual Python runtime execution or CI:
+## What the checks cover
 
-    python3 research/R2/reproduce.py
-    python3 -m unittest discover -s research/R2 -p 'test_*.py' -v
-    python3 research/R2/reproduce.py --check
+| Check | Result |
+|---|---|
+| Every raw file matches its hash and row count, and has a second-check row | Pass |
+| Panels, register, exhibits and charts rebuild byte for byte | Pass |
+| 14 spending groups sum to the published total within 4 dollars, 5 housing parts within 3 dollars, every year 1984 to 2024 | Pass |
+| Two Census publications give the same real income series up to one constant, 1984 to 2023 | Pass |
+| Mortgage payment repays the loan to zero; tax worked by hand for 1985 and 2019 | Pass |
+| Blank years stay blank; no childcare segment crosses a break | Pass |
+| Numbers in bold in the evidence pack appear in the register | Pass |
+| Charts looked at after drawing (rasterised locally from the SVG) | Done, one label overlap fixed |
 
-Execute these from the repository root on the PR branch before merging or presenting the exhibits as computationally verified. If the --check command reports a difference, run with --write and review the diff (including rounding/newline differences) before committing. Do not assume green checks from this note.
+## Second check of the raw data
 
-## Status boundaries
+Each file has a row in `data/raw/verification.csv`: a separate second fetch with values compared, an accounting identity, or an independent publication.
 
-- Research evidence **reviewed** at selected source-table level, not complete longitudinal census/survey microdata recomputation.
-- Long series, owner cost-burden matched history, education net price/loan cohort, local childcare, alternative inflation baskets, complete regional strata and household size/earner-equivalence panels remain evidence gaps.
-- The modeled household cash outputs are synthetic illustrations and cannot be used for population estimates.
-- Owner decisions #1 and #2 remain unresolved; #7 owns shared audit templates. No causal inference or Claim Ledger in R2.
+Problems found and fixed:
+
+| File | Problem | Fix |
+|---|---|---|
+| ATUS_childcare_leisure | 2003 leisure and housework came from an 18-and-over table, 2024 from 15-and-over | Replaced with 15-and-over values |
+| ACS_US_annual_text_values | Margin on owner share saved as 0.2, printed as 0.1 | Corrected |
+| CXUHOUSINGLB0705M | An older stored page ended in 2023 | 2024 and 2025 added |
+| NDCP prices | We had backed out a 2022 value with the wrong price index | Value removed |
+
+Differences explained, not changed: 2024 household income re-weighted by Census; 1999 family income later revised; 2024 total spending corrected by BLS by 8 dollars; a secondary table's 2025 mortgage average disagrees with Freddie Mac's own weekly values.
+
+## Not checked, or weakly checked
+
+- Both fetches of a page go through the same reader and often the same stored copy, so a fault in the page text would repeat. Identities and cross-publication checks cover income, spending, tuition and driving costs only.
+- Second checks sample points in most long series. They do not re-read every value.
+- The 2024 renter burden counts were read once. They agree with Harvard's published share to within a point.
+- The 1985 and 1990 center fees rest on secondary reports.
+- Hashes prove our extracts have not changed. They do not prove the publisher's file.

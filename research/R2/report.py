@@ -72,7 +72,7 @@ def findings():
       "Real median household income did not change significantly from 1973 to 1993 (%s plus or minus %s) and fell from 1999 to 2014 (%s plus or minus %s), in 2024 dollars." % (n0(u1["estimate"]), n0(u1["margin_90"]), n0(u2["estimate"]), n0(u2["margin_90"])),
       "1973-1993; 1999-2014", "2024 dollars", "household", "all US households", "Census composite", "CENSUS_P60286_A2_median_household",
       "years 1973, 1993, 1999, 2014", "difference; margin is the root sum of squares of the two published 90% margins",
-      "End points matter: 2007 to 2016 is a gain of %s plus or minus %s. 2019 to 2024 is %s plus or minus %s, not significant. The 2013 questionnaire change adds to later values, so the 1999 to 2014 fall is if anything understated." % (n0(U["real median household income, 2007 to 2016"]["estimate"]), n0(U["real median household income, 2007 to 2016"]["margin_90"]), n0(u3["estimate"]), n0(u3["margin_90"])),
+      "End points matter: 2007 to 2016 is a gain of %s plus or minus %s, but the 2013 questionnaire change alone is about 2,150 of that. 2019 to 2024 is %s plus or minus %s, not significant. The 2013 questionnaire change adds to later values, so the 1999 to 2014 fall is if anything understated." % (n0(U["real median household income, 2007 to 2016"]["estimate"]), n0(U["real median household income, 2007 to 2016"]["margin_90"]), n0(u3["estimate"]), n0(u3["margin_90"])),
       "1973, 1993, 1999 and 2014 are business-cycle dependent choices. Independence of samples is assumed.")
 
     a, m, b = I(1953), I(1973), I(2025)
@@ -140,7 +140,8 @@ def findings():
       "1960-2024", "percent of renter households", "renter households", "US renters", "none", "JCHS_renter_burden, ACS2024_B25070_renter_burden, ACS2019_state_rent_HIdatabook1408, ACS2023_state_rent_HIdatabook1408", "years shown",
       "published shares; the 2024 share was rebuilt from ACS table B25070 counts",
       "Flat to slightly down since 2011. Among renters whose ratio could be computed, 2024 is %s%%. The median burden rose from %.1f%% (2019) to %.1f%% (2023)." % (p1(comp), us[2019]["matched_median_renter_burden_pct"], us[2023]["matched_median_renter_burden_pct"]),
-      "The renter population changed as homeownership moved. Census and ACS are different surveys. No published margins at hand for the pre-ACS years.")
+      "The renter population changed as homeownership moved. Census and ACS are different surveys. No published margins at hand for the pre-ACS years.",
+      "verified, except the 51.8% variant, which needs verification (counts read once)")
 
     st = lambda ar, y: R.one("regional_rent_income", area=ar, year=y)["rent_to_all_household_income_pct"]
     ca, oh = row("regional_price_income", 2025)["ca_hpi_to_income_1984_100"], row("regional_price_income", 2025)["oh_hpi_to_income_1984_100"]
@@ -160,10 +161,11 @@ def findings():
       "Clothing, vehicle and durable indexes are quality adjusted: sticker prices fell less or rose.")
 
     h0, h1 = row("health_panel", 1996), row("health_panel", 2024)
+    kf = lambda y: next(100 * float(r["worker_contribution"]) / float(r["total_premium"]) for r in R.rows("KFF_EHBS_family_text_values") if int(r["year"]) == y)
     F("supports", "Family health premiums rose far faster than income",
       "The average employer family premium went from %s%% to %s%% of median household income from 1996 to 2024. The worker's share of it went from %s to %s in %s." % (p1(h0["total_pct_hh_income"]), p1(h1["total_pct_hh_income"]), n0(h0["worker_real2025_pce"]), n0(h1["worker_real2025_pce"]), S),
-      "1996-2024", "percent of income; " + S, "median household income", "private-sector employees with family coverage", "PCE", "MEPSIC_family_1996_2006, MEPSIC_RF54, MEHOINUSA646N, LEU0252881500A, DPCERG3A086NBEA", "years 1996 and 2024", "premium over income; nominal over PCE",
-      "Most of the rise came before 2013 (%s%% of income). From 2010 to 2023 the total premium grew %s%% relative to income. In weeks of median full-time pay the worker share went from %.1f to %.1f. Worker share of the premium: %s%% to %s%%. The survey's standard errors are under 2.1 percent of the worker contribution through 2006." % (p1(row("health_panel", 2013)["total_pct_hh_income"]), p1(X("Family premium, total (MEPS-IC)", 2010, 2023)[HH], True), h0["worker_contribution_weeks_of_ft_pay"], h1["worker_contribution_weeks_of_ft_pay"], p1(h0["worker_share_pct"]), p1(h1["worker_share_pct"])),
+      "1996-2024", "percent of income; " + S, "median household income", "private-sector employees with family coverage", "PCE", "MEPSIC_family_1996_2006, MEPSIC_RF54, MEHOINUSA646N, LEU0252881500A, DPCERG3A086NBEA, KFF_EHBS_family_text_values", "years 1996 and 2024", "premium over income; nominal over PCE",
+      "Most of the rise came before 2013 (%s%% of income). From 2010 to 2023 the total premium grew %s%% relative to income. In weeks of median full-time pay the worker share went from %.1f to %.1f. Worker share of the premium: %s%% to %s%%. KFF, the other main survey, shows a flat worker share: %s%% in 1999 and %s%% in 2026. The largest MEPS standard error through 2006 is %s%% of the worker contribution." % (p1(row("health_panel", 2013)["total_pct_hh_income"]), p1(X("Family premium, total (MEPS-IC)", 2010, 2023)[HH], True), h0["worker_contribution_weeks_of_ft_pay"], h1["worker_contribution_weeks_of_ft_pay"], p1(h0["worker_share_pct"]), p1(h1["worker_share_pct"]), p1(kf(1999)), p1(kf(2026)), p1(max(100 * float(r["ee_family_se"]) / float(r["ee_family"]) for r in R.rows("MEPSIC_family_1996_2006")))),
       "Only households with employer coverage pay it. Coverage content changed. 2007 was not collected.")
 
     F("against", "Employers pay most of that premium, and it is missing from income",
@@ -202,7 +204,7 @@ def findings():
     F("supports", "Families that pay for childcare paid more",
       "Working mothers' families that paid for care paid %s a week in 1985 and %s in 2011 (2025 dollars), one unchanged survey." % (n0(cc["C1", 1985]["value_2025usd_cpiu"]), n0(cc["C1", 2011]["value_2025usd_cpiu"])),
       "1985-2011", S + " per week", "family with a payment", "families with employed mothers and children under 15", "CPI-U", "SIPP_childcare_real2011, SIPP_P7036_TableJ, MINNFED_CPIU", "years 1985 and 2011", "printed real value moved to 2025 dollars",
-      "Later instruments are kept apart. 2011 to 2013: the redesigned SIPP mean jumped %s%% while the CPS mean moved %s%%, so the jump is mostly the questionnaire. Center fees per hour (NHES): %.2f in 2001 to %.2f in 2019, 2025 dollars. NHES 2023 (%.2f nominal) is not used as a trend point. Across all couples with a child under six, including those paying nothing, spending went from %s (1984) to %s (2024)." % (p1(pct(cc["C2", 2011]["value_2025usd_cpiu"], cc["C2", 2013]["value_2025usd_cpiu"])), p1(pct(cc["C3", 2011]["value_2025usd_cpiu"], cc["C3", 2013]["value_2025usd_cpiu"])), cc["C5", 2001]["value_2025usd_cpiu"], cc["C5", 2019]["value_2025usd_cpiu"], cc["C6", 2023]["value_nominal"], n0(cc["C4-0605", 1984]["value_2025usd_cpiu"]), n0(cc["C4-0605", 2024]["value_2025usd_cpiu"])),
+      "Later instruments are kept apart. 2011 to 2013: the redesigned SIPP mean jumped %s%% while the CPS mean moved %s%%, so the jump is mostly the questionnaire. Center fees per hour (NHES): %.2f in 2001 to %.2f in 2019, 2025 dollars. NHES 2023 (%.2f nominal) is not used as a trend point. Across all couples with a child under six, including those paying nothing, spending went from %s (1984) to %s (2024)." % (p1(pct(cc["C2", 2011]["value_2025usd_cpiu"], cc["C2r", 2013]["value_2025usd_cpiu"])), p1(pct(cc["C3", 2011]["value_2025usd_cpiu"], cc["C3", 2013]["value_2025usd_cpiu"])), cc["C5", 2001]["value_2025usd_cpiu"], cc["C5", 2019]["value_2025usd_cpiu"], cc["C6", 2023]["value_nominal"], n0(cc["C4-0605", 1984]["value_2025usd_cpiu"]), n0(cc["C4-0605", 2024]["value_2025usd_cpiu"])),
       "Only about a third of these families paid. Higher spending mixes price, hours, type of care and quality.")
 
     q0, q1 = C(MQ, 1984), C(MQ, 2025)
@@ -232,7 +234,8 @@ def findings():
       "With two median full-time jobs and average childcare spending, %s%% of after-tax pay was left in 1985 and %s%% in 2024. With high rent and one full-time paid center place it was %s%% and %s%%." % (p1(d85["margin_pct_after_tax"]), p1(d24["margin_pct_after_tax"]), p1(T(1985, 2, "high")["margin_pct_after_tax"]), p1(T(2024, 2, "high")["margin_pct_after_tax"])),
       "1985-2024", "percent of after-tax pay", "two median full-time earnings", "modelled family", "none: each year in its own dollars", STRESS + ", CXUHHPERSRVLB0605M, NHES_center_care_hourly, HOFFERTH_NCCS_childcare_reported, CUUR0000SEEB_JUL", "years shown", "see definitions-methods.md",
       "Low case (no paid care, Mississippi rent): %s%% to %s%%. The 1985 to 2024 change is within what one input choice can move. 2019 was %s%%." % (p1(T(1985, 2, "low")["margin_pct_after_tax"]), p1(T(2024, 2, "low")["margin_pct_after_tax"]), p1(T(2019, 2)["margin_pct_after_tax"])),
-      "The 1985 and 1990 center fees are secondary reports of early surveys. The 2024 fee is the 2019 fee moved with a CPI index.")
+      "The 1985 and 1990 center fees are secondary reports of early surveys. The 2024 fee is the 2019 fee moved with a CPI index.",
+      "base and low case verified; high case needs verification (early center fees are secondary reports)")
 
     F("mixed", "Losing a job: the one-earner budget goes negative in four of five test years",
       "In the base case, three months without the only job puts the one-earner family's year at %s in 1985 and %s in 2024 (own-year dollars). A two-earner family that loses its second job for a year and stops paying for care keeps %s in 1985 and %s in 2024." % (n0(t85["margin_3_months_without_one_job"]), n0(t24["margin_3_months_without_one_job"]), n0(d85["margin_12_months_without_second_job_no_childcare"]), n0(d24["margin_12_months_without_second_job_no_childcare"])),
@@ -316,9 +319,9 @@ SIDES = (("against", "Findings that cut against a simple decoupling story"), ("s
 
 def findings_md():
     fs = findings()
-    o = ["# R2 findings register", "", "Generated by `reproduce.py --write`. Every number is computed from `data/raw`. Descriptive only: no finding here states a cause.",
+    o = ["# R2 findings register", "", "Generated by `reproduce.py --write`. Numbers are computed from `data/raw`; a few published values in the sensitivity notes are quoted as printed. Descriptive only: no finding here states a cause.",
          "\"Decoupling story\" means only the claim that living costs outran typical household income and left households less secure.", "",
-         "Status values: **verified** means the inputs passed a second check (`data/raw/verification.csv`) and the arithmetic is tested. **not usable** means the series exists but should not be read as a trend.", ""]
+         "Status values: **verified** means the inputs passed a second check (`data/raw/verification.csv`) and the arithmetic is tested. **needs verification** marks a part that rests on a single or secondary reading. **not usable** means the series exists but should not be read as a trend.", ""]
     for side, head in SIDES:
         o += ["## " + head, ""]
         o += ["- [%s](#%s) %s" % (f["id"], f["id"].lower(), f["title"]) for f in fs if f["side"] == side] + [""]
@@ -370,7 +373,7 @@ def exhibits():
     seg = R.table("childcare_segments")
     for s in dict.fromkeys(r["segment"] for r in seg):
         rs = [r for r in seg if r["segment"] == s and (not s.startswith("C4") or r["year"] in (1984, 1990, 2000, 2010, 2019, 2024))]
-        o += ["### Segment %s: %s" % (s, rs[0]["instrument_and_population"] if s not in ("C2", "C7") else {"C2": "SIPP before (2011) and after (2013) the redesign", "C7": "National Database of Childcare Prices 2022, center prices by age"}[s]), ""]
+        o += ["### Segment %s: %s" % (s, rs[0]["instrument_and_population"] if s != "C7" else {"C7": "National Database of Childcare Prices 2022, center prices by age"}[s]), ""]
         o += md(["Year", "Nominal", "2025 dollars (CPI-U)", "Unit", "Note"], [[r["year"], g(r["value_nominal"], 2), g(r["value_2025usd_cpiu"], 2), r["unit"], "; ".join(x for x in ((r["instrument_and_population"].split(", ")[-1] if s == "C7" else ""), r["basis_note"], r["break_note"]) if x)] for r in rs])
     o += ["## 6. Rent and prices by state", "", "Rent x 12 over median income of all households. Matched burden is the ACS median for renters only.", ""]
     st = {}

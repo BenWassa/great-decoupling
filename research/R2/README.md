@@ -1,42 +1,33 @@
-# R2 — Household costs, affordability, and financial resilience
+# R2: Household costs and resilience
 
-**Research-only evidence pack · snapshot 2026-10-24 · issue #9 · independent of R1 and R3**
+Question: how have the costs and resilience of typical households changed relative to income? Descriptive only. No causes. US first, with states and peers where comparable. Issue #9.
 
-## Navigation
+**Start here:** [evidence-pack.md](evidence-pack.md), then [findings.md](findings.md) for the full record behind each number.
 
-- [Evidence pack](evidence-pack.md): descriptive observations, comparisons, disagreements, exclusions, and follow-up tests.
-- [Source inventory](source-inventory.csv): source-level audit records with direct primary URLs, vintages, units, extraction routes, uncertainty and prohibited comparisons.
-- [Definitions and methods](definitions-methods.md): worker/earner/family/household/consumer unit crosswalk; sampling, deflators, estimands, historical constraints and scenario formulas.
-- [Measurement and uncertainty register](measurement-uncertainty.md): breaks, sampling and construct uncertainty, rejected or unresolved interpretations.
-- [Data extract](data/observations.csv): small **transcribed, provenance-linked benchmark extract**, not a harmonized panel or a microdata sample.
-- [Scenarios](data/scenarios.csv): separately flagged *illustrative input assumptions*, not observed national costs.
-- [Calculator](reproduce.py): Python 3 standard-library computation; [unit tests](test_reproduce.py).
-- [Reproducible exhibits](exhibits.md): frozen calculations traceable to the two input CSV files.
+| File | What it holds |
+|---|---|
+| [evidence-pack.md](evidence-pack.md) | What holds up, what cuts against and for a simple story, contested points, fixes to the earlier review, major sources |
+| [findings.md](findings.md) | Generated register: R2-E001 on, each with period, unit, denominator, population, deflator, files, sensitivity and limit |
+| [exhibits.md](exhibits.md) | Generated tables and charts |
+| [definitions-methods.md](definitions-methods.md) | Units, definitions of "middle", budget groupings, deflators, stress test inputs |
+| [measurement-uncertainty.md](measurement-uncertainty.md) | Breaks and method changes, margins, calculations we refuse to make |
+| [source-inventory.csv](source-inventory.csv) | Every source, with population, uncertainty and what not to compare it with |
+| [VALIDATION.md](VALIDATION.md) | Real output of the checks, mismatches found, what was not checked |
+| `data/raw/` | 140-plus saved extracts, `manifest.csv` (URL, vintage, hash) and `verification.csv` (second check for every file) |
+| `data/processed/` | Full annual panels, rebuilt from raw |
 
-## Reproduction
+## Rebuild
 
-From the repository root:
+From the repository root. Python 3 standard library, no network.
 
-    python3 research/R2/reproduce.py
-    python3 -m unittest discover -s research/R2 -p 'test_*.py' -v
     python3 research/R2/reproduce.py --check
+    python3 -m unittest discover -s research/R2 -p 'test_*.py' -v
 
-The script reads only checked-in CSVs, uses no network or third-party packages, emits all numeric exhibits to stdout and, under --check, compares generated output byte-for-byte to exhibits.md. To refresh after deliberate data review, run with --write, inspect changes, and retain the cited source vintage.
+`--check` fails if any hash, row count, processed panel, exhibit, finding or chart differs. `--write` rebuilds them after a reviewed change to `data/raw`.
 
-## Scope and gates
+## Rules used
 
-This package holds multiple measures side-by-side rather than naming a single representative middle-class household. Geography is **US primary-data exploratory**, not a decision for the full project. Earliest available ranges vary substantially by series. No imposed 1973 starting year or changepoint. Owner decisions [#1](https://github.com/BenWassa/great-decoupling/issues/1) (geography/time) and [#2](https://github.com/BenWassa/great-decoupling/issues/2) (middle-income definition) remain **pending**.
-
-Do not treat modeled household examples as population incidence, infer a historical representative family from unrelated marginal medians, equate consumer units with Census households, or combine cash premium contributions with full employer premium as an additional household payment. Neither a causal account nor a Claim Ledger is present. No conclusion about direction of an overall affordability index is made.
-
-## Source-audit coordination
-
-Issue [#7](https://github.com/BenWassa/great-decoupling/issues/7) owns the shared templates, **not this branch**. The per-run CSV includes that issue's requested attributes (publisher, provenance, geography, population/unit, measurement, denominator, price basis, vintage, extraction, uncertainty, comparability, status, rights). Its final template can be mapped into this workspace later without modifying shared files. Every path in this PR must begin with research/R2/.
-
-## Audit state
-
-Primary publisher pages were inspected on 2026-10-24; a limited number of point observations were transcribed and checked against direct tables. These are **reviewed at the displayed-table level**, not independently replicated from confidential survey microdata. Sources without transcribed numbers remain **identified, not fully extracted**. In particular, complete longitudinal ACS, CE, NCES and CMS panels, matched longitudinal samples, and measured local childcare budgets remain further-work items. See evidence-pack.md for the distinction.
-
-## Licensing
-
-Numerical excerpts and original paraphrases are included with attribution. US-government datasets are generally public-domain works; individual hosted data, KFF survey material, and Federal Reserve Bank presentation can have distinct terms. Do not mirror third-party PDFs or redistribute an entire series without reviewing its terms.
+- Missing stays missing. Nothing is interpolated.
+- Series with different definitions are never joined. Where an input is moved a short way with a price index (stress test only), it is flagged.
+- Hashes cover our saved extracts, not the publishers' files: pages were read as text and transcribed.
+- Working defaults the owner has not confirmed: the peer list, 1984 as the main start year (first year of the household income and expenditure series), and the 30 percent rent line.
