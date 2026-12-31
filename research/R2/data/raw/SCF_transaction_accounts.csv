@@ -1,0 +1,8 @@
+year,cond_median_all,dollar_basis,cond_median_p40_60,pct_holding,source
+1995,2300,1998 USD,,87.0,oss2/98 bull0100.pdf table 5
+1998,3100,1998 USD,,90.5,oss2/98 bull0100.pdf table 5
+2004,4100,2007 USD,,91.3,Bulletin 2009 SCF default.htm
+2007,4200,2010 USD,2900,92.1,scf12.pdf table 6
+2010,3500,2010 USD,2800,92.5,scf12.pdf table 6
+2022,8800,2025 USD,,98.6,scf26.pdf table 3
+2025,8200,2025 USD,,98.7,scf26.pdf table 3
