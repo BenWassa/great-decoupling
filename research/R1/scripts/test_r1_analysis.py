@@ -103,10 +103,14 @@ class BreakTests(unittest.TestCase):
     def test_multiple_testing_adjustment(self):
         gr = [{"series": "gap: %d" % i, "trim": "10%", "sample": "x", "best_year": 1, "p_ar1_bootstrap": p}
               for i, p in enumerate((0.01, 0.04, 0.03, 0.5))]
-        out = r1.multiple_testing(gr)
+        hi = [{"series": r["series"], "sample": "x", "best_year": 1, "p_ar1_bootstrap": 0.02,
+               "p_random_walk_null": 0.5} for r in gr]
+        out = r1.multiple_testing(gr, hi)
+        self.assertEqual(len(out), 12)
+        self.assertAlmostEqual(out[4]["p_holm"], 0.08)
         for got, want in zip(out, ((0.01, 0.04, 0.04), (0.03, 0.09, 0.16 / 3), (0.04, 0.09, 0.16 / 3),
                                    (0.5, 0.5, 0.5))):
-            self.assertAlmostEqual(got["p_ar1_bootstrap"], want[0])
+            self.assertAlmostEqual(got["p_value"], want[0])
             self.assertAlmostEqual(got["p_holm"], want[1])
             self.assertAlmostEqual(got["q_benjamini_hochberg"], want[2])
 
@@ -167,6 +171,32 @@ class Golden(unittest.TestCase):
                 men = "median FT men" in r["series"]
                 self.assertEqual(r["best_year"] == "1973", men, r["series"])
                 self.assertGreater(float(r["p_ar1_bootstrap"]), 0.05, r["series"])
+
+    def test_both_break_tests_give_the_counts_the_readme_states(self):
+        """22 gap series span 1973. Growth test: 0 pass. Slope test: 11, and 2 under both nulls."""
+        spans = lambda r: (r["series"].startswith("gap") and "median hourly" not in r["series"]
+                           and "weekly" not in r["series"])
+        growth, slope = {}, {}
+        for f, out in (("break_tests_growth.csv", growth), ("break_tests_level_hinge.csv", slope)):
+            for r in r1.read_csv(r1.PROC / f):
+                if spans(r) and r.get("trim", "10%") == "10%":
+                    out.setdefault(r["series"], r)      # longest sample comes first
+        self.assertEqual((len(growth), len(slope)), (22, 22))
+        ok = lambda r, c: float(r[c]) <= 0.05
+        self.assertEqual(sum(ok(r, "p_ar1_bootstrap") for r in growth.values()), 0)
+        first = {s: r for s, r in slope.items() if ok(r, "p_ar1_bootstrap")}
+        self.assertEqual(len(first), 11)
+        self.assertEqual((min(int(r["best_year"]) for r in first.values()),
+                          max(int(r["best_year"]) for r in first.values())), (1968, 2000))
+        both = {s: r["best_year"] for s, r in first.items() if ok(r, "p_random_walk_null")}
+        self.assertEqual(both, {"gap: NFB productivity - median FT men, CPI-U-RS (P60-249)": "1978",
+                                "gap: NFB productivity - median FT women, CPI-U-RS (P60-249)": "1997"})
+
+    def test_no_gap_series_survives_the_multiple_testing_correction(self):
+        rows = [r for r in r1.read_csv(r1.PROC / "multiple_testing.csv") if r["family"] == "gap"]
+        self.assertEqual(len(rows), 75)                 # 25 series, three p-values each
+        self.assertGreater(min(float(r["p_holm"]) for r in rows), 0.05)
+        self.assertGreater(min(float(r["q_benjamini_hochberg"]) for r in rows), 0.05)
 
     def test_epi_lines_rebuild_from_the_named_deflator(self):
         at = {(r["line"], r["version"].split(" / ")[-1], r["start"], r["end"]): r["growth_pct"]

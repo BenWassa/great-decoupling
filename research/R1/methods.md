@@ -5,7 +5,7 @@ All steps are in [scripts/r1_analysis.py](scripts/r1_analysis.py). Standard libr
 ## Data handling
 
 - **Capture.** The research shell has no route to data sites. Each page was read with a web reader and its values were transcribed to CSV. Hashes therefore protect our extract, not the publisher's file. Every extract has a second check in [verification.csv](data/raw/verification.csv).
-- **Annual values.** Mean of four quarters or twelve months. A year with a missing period is dropped. CPI-U has no 2025 value for that reason. BLS fills October 2025 itself inside its real compensation series.
+- **Annual values.** Mean of four quarters or twelve months. A year with a missing period is dropped. That is this pack's rule, and it leaves out the 2025 CPI-U average that BLS publishes from 11 months (October 2025 was not collected). BLS fills October 2025 itself inside its real compensation series.
 - **No splices of ours.** The chained CPI and CPI-U-RS splices were made by Census and BLS.
 - **Census medians by sex.** Three tables are used, never spliced. P60-249 (2013 dollars) and the 2021-dollar table are used as printed. The 2022-dollar table is turned back into each year's own dollars with the Census index, so that PCE and output prices can be applied. The error from this step is below 0.2% of the level over any span (source_checks.csv). Series ending in `_joined` add 2023, 2024 and 2025 from three later reports, each in its own year's dollars as first published. They are kept apart from the single-table series.
 - **EPI median.** Published as cumulative real change since 1979. It is multiplied by the chained CPI to recover a nominal index, then deflated by each price index. EPI says it uses an extended chained CPI-U. That it equals the Census splice is our assumption.
@@ -50,7 +50,7 @@ This has the form of the Bivens and Mishel (2015) and Stansbury and Summers (201
 
 A break year *k* means the old regime ends in *k*. Seeds are fixed. The same tests run on productivity and pay separately, to show which side moved. Mean pay is also tested from 1960, to match the Census years.
 
-**Many tests.** The main test (10% trimming, longest sample) is run on 25 gap series and 14 pay or productivity series. [multiple_testing.csv](data/processed/multiple_testing.csv) gives Holm's correction and the Benjamini-Hochberg false discovery rate inside each group. If the smallest of 25 p-values is 0.05, Holm turns it into 1.00. With 25 tests and no true breaks, about one result at or below 0.05 is expected. The series overlap heavily, so Holm is cautious here. Even counting only the two sexes, 0.055 becomes 0.11.
+**Many tests.** Each test (10% trimming, longest sample) is run on 25 gap series and 14 pay or productivity series. Of the 25, 22 reach back to 1973. [multiple_testing.csv](data/processed/multiple_testing.csv) covers the growth test and the slope test under both nulls, and gives Holm's correction and the Benjamini-Hochberg false discovery rate inside each group. It does not also correct for running two tests, so it is lenient on that point. If the smallest of 25 p-values is 0.05, Holm turns it into 1.00. With 25 tests and no true breaks, about one result at or below 0.05 is expected. The series overlap heavily, so Holm is cautious here. Even counting only the two sexes, 0.055 becomes 0.11.
 
 ## Co-movement
 

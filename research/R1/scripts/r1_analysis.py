@@ -585,31 +585,39 @@ def census_break_series(d, gap, L):
     return out
 
 
-def multiple_testing(gr):
-    """Holm and Benjamini-Hochberg adjustment over the main test of every series (10% trim, longest
-    sample). Tests are strongly related, so Holm is cautious here."""
+MUL_TESTS = (  # test, null, p-value column, taken from
+    ("growth shift", "AR(1) growth", "p_ar1_bootstrap", "growth"),
+    ("slope change", "gap returns to trend", "p_ar1_bootstrap", "slope"),
+    ("slope change", "gap wanders", "p_random_walk_null", "slope"))
+
+
+def multiple_testing(gr, hi):
+    """Holm and Benjamini-Hochberg adjustment for both break tests, over the main version of every
+    series (10% trim, longest sample). Tests are strongly related, so Holm is cautious here."""
     out = []
-    for fam in ("gap", "component"):
-        rs, seen = [], set()
-        for r in gr:
-            if r["series"].startswith(fam) and r["trim"] == "10%" and r["series"] not in seen:
-                seen.add(r["series"])
-                rs.append(r)
-        rs.sort(key=lambda r: r["p_ar1_bootstrap"])
-        n, worst, q = len(rs), 0.0, [0.0] * len(rs)
-        low = 1.0
-        for i in range(n - 1, -1, -1):
-            low = min(low, rs[i]["p_ar1_bootstrap"] * n / (i + 1))
-            q[i] = low
-        for i, r in enumerate(rs):
-            worst = max(worst, min(1.0, r["p_ar1_bootstrap"] * (n - i)))
-            out.append({"family": fam, "n_tests": n, "series": r["series"], "sample": r["sample"],
-                        "best_year": r["best_year"], "p_ar1_bootstrap": r["p_ar1_bootstrap"],
-                        "p_holm": worst, "q_benjamini_hochberg": q[i]})
+    for test, null, col, src in MUL_TESTS:
+        table = [r for r in gr if r["trim"] == "10%"] if src == "growth" else hi
+        for fam in ("gap", "component"):
+            rs, seen = [], set()
+            for r in table:         # the longest sample comes first for every series
+                if r["series"].startswith(fam) and r["series"] not in seen:
+                    seen.add(r["series"])
+                    rs.append(r)
+            rs.sort(key=lambda r: r[col])
+            n, worst, q = len(rs), 0.0, [0.0] * len(rs)
+            low = 1.0
+            for i in range(n - 1, -1, -1):
+                low = min(low, rs[i][col] * n / (i + 1))
+                q[i] = low
+            for i, r in enumerate(rs):
+                worst = max(worst, min(1.0, r[col] * (n - i)))
+                out.append({"test": test, "null": null, "family": fam, "n_tests": n,
+                            "series": r["series"], "sample": r["sample"], "best_year": r["best_year"],
+                            "p_value": r[col], "p_holm": worst, "q_benjamini_hochberg": q[i]})
     return out
 
 
-MUL_F = ("family", "n_tests", "series", "sample", "best_year", "p_ar1_bootstrap", "p_holm",
+MUL_F = ("test", "null", "family", "n_tests", "series", "sample", "best_year", "p_value", "p_holm",
          "q_benjamini_hochberg")
 
 
@@ -1095,7 +1103,7 @@ def build_all():
         "data/processed/break_tests_growth.csv": csv_text(BRK_F, gr),
         "data/processed/break_tests_level_hinge.csv": csv_text(HIN_F, hi),
         "data/processed/break_profiles.csv": csv_text(PRO_F, pr),
-        "data/processed/multiple_testing.csv": csv_text(MUL_F, multiple_testing(gr)),
+        "data/processed/multiple_testing.csv": csv_text(MUL_F, multiple_testing(gr, hi)),
         "data/processed/epi_deflator_check.csv": csv_text(EPI_F, epi_deflator_rows(d)),
         "data/processed/comovement.csv": csv_text(COM_F, comovement_rows(d)),
         "data/processed/peer_uk_us.csv": csv_text(PEER_F, peer_rows(d)),
