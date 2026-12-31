@@ -15,7 +15,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > From 1973 to 2025, output per hour in US nonfarm business rose 158%, while average (mean) hourly pay with benefits rose 120% measured in output prices, 93% in PCE consumer prices, 80% in chained CPI and 64% in BLS consumer prices. This is the average over all workers, not the typical worker, and from 2010 to 2019 alone the gap was about zero with PCE or output prices.
 
-**Direction:** supports a split. **Status:** proposed. **Confidence:** high. Official series, read twice, and the sign is the same with every index. The size is not.
+**Direction:** supports a split. **Status:** validated. **Confidence:** high. Official series, read twice, and the sign is the same with every index. The size is not.
 
 **How it is worked out.** Real output per hour of all persons, before depreciation, against compensation per hour (wages, employer benefits and taxes, imputed pay of the self-employed). Growth between two yearly averages. Unit and population: Cumulative percent growth; everyone working in nonfarm business, the self-employed included. Period: 1973 to 2025; 2010 to 2019.
 
@@ -48,7 +48,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > For average pay with benefits in US nonfarm business, the yearly gap behind output per hour, measured to 2025, is positive from every start year from 1947 to 2010 and lies between 0.2 and 1.1 percentage points, depending on the start year and on whether output, PCE, chained CPI or BLS consumer prices are used. From 2010 to 2019 it was about zero with PCE (-0.03) and output prices (-0.06), and 0.27 points a year with BLS consumer prices.
 
-**Direction:** depends on the measure. **Status:** proposed. **Confidence:** high. Official series. All 64 start years were computed for each price index.
+**Direction:** depends on the measure. **Status:** validated. **Confidence:** high. Official series. All 64 start years were computed for each price index.
 
 **How it is worked out.** Growth of output per hour minus growth of compensation per hour. Unit and population: Percentage points a year of average log growth; everyone working in nonfarm business. Period: 1947 to 2025, every start year to 2010; 2010 to 2019.
 
@@ -78,7 +78,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > From 1979 to 2025, the median hourly wage in the US rose 39% in PCE prices, 30% in chained CPI and 21% in BLS consumer prices, while output per hour in nonfarm business rose 140%. This counts wages only, not benefits; for full-time workers the official median of weekly pay shows almost the same gap (1.50 against 1.48 percentage points a year, BLS consumer prices).
 
-**Direction:** supports a split. **Status:** proposed. **Confidence:** medium. The median wage is a research construction, though a separate official series agrees. The median worker's benefits are not observed.
+**Direction:** supports a split. **Status:** validated. **Confidence:** medium. The median wage is a research construction, though a separate official series agrees. The median worker's benefits are not observed.
 
 **How it is worked out.** EPI median hourly wage from Census survey records; BLS median usual weekly earnings; nonfarm business output per hour. Unit and population: Cumulative percent growth; wage and salary workers (hourly median), full-time wage and salary workers (weekly median). Period: 1979 to 2025.
 
@@ -110,7 +110,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > From 1973 to 2025, median yearly pay of US men working full time all year changed by -3%, +7% and +14%, and that of women by +44%, +58% and +69% (BLS consumer prices, chained CPI, PCE), against a 158% rise in output per hour in nonfarm business. Pay here leaves out employer benefits, and no median for both sexes together is printed.
 
-**Direction:** supports a split. **Status:** proposed. **Confidence:** medium. Official medians, but the three latest years come from later reports than the rest.
+**Direction:** supports a split. **Status:** validated. **Confidence:** medium. Official medians, but the three latest years come from later reports than the rest.
 
 **How it is worked out.** Census median yearly earnings: wages and self-employment income, before tax, no employer benefits. Unit and population: Cumulative percent growth; people working full time (35 hours or more) all year (50 weeks or more), by sex. Period: 1973 to 2025.
 
@@ -138,7 +138,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > From 1973 to 2025, EPI's estimate of hourly pay with benefits for production and nonsupervisory workers in the US rose 32%, against 94% for its measure of net output per hour in the whole economy. Both lines use the same consumer price index, so the second figure is not growth in real net output, and the pay line is an estimate for a job group, not a median.
 
-**Direction:** supports a split. **Status:** proposed. **Confidence:** medium. One research group's construction. EPI changed its method, and the date and full reason are not known.
+**Direction:** supports a split. **Status:** validated. **Confidence:** medium. One research group's construction. EPI changed its method, and the date and full reason are not known.
 
 **How it is worked out.** EPI typical-worker compensation; EPI net productivity: net domestic product per hour, deflated by a spliced consumer price index. Unit and population: Cumulative percent growth; production and nonsupervisory workers in private payroll jobs, against all hours worked in the economy. Period: 1973 to 2025.
 
@@ -166,7 +166,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > In an accounting split of the 1973 to 2025 gap for average pay in US nonfarm business, the difference between output prices and consumer prices makes up 65% of the gap with BLS consumer prices and 46% with PCE prices, and the rest is a lower share of output going to pay. From 2000 to 2025 the price part is smaller, 45% and 18%.
 
-**Direction:** cuts against a simple split. **Status:** proposed. **Confidence:** high. It is an identity on official series. It holds by construction.
+**Direction:** cuts against a simple split. **Status:** validated. **Confidence:** high. It is an identity on official series. It holds by construction.
 
 **How it is worked out.** Gap = change in the ratio of consumer prices to output prices + fall in the labor share, in log growth. Unit and population: Percent of the yearly gap; everyone working in nonfarm business. Period: 1973 to 2025; 2000 to 2025.
 
@@ -221,7 +221,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > Of 22 US series of the gap between productivity and pay that reach back to 1973, 0 show a significant change in the growth of the gap in any year; the trend line of the gap bends significantly in 11 if the gap tends to return to its trend, but in only 1 or 2 if it can wander. The best years of those bends run from 1968 to 2000, 0 results of either test survive a correction for testing many series, and the tests have low power, so this is not proof that nothing changed.
 
-**Direction:** cuts against a simple split. **Status:** proposed. **Confidence:** medium. Every table value was recomputed in review. One result sits on the line, and the tests miss real changes often.
+**Direction:** cuts against a simple split. **Status:** validated. **Confidence:** medium. Every table value was recomputed in review. One result sits on the line, and the tests miss real changes often.
 
 **How it is worked out.** Two tests with the year searched for. Growth test: did the yearly growth of the gap shift? Slope test: did the trend line of the gap bend? Significance at the 5% level. Unit and population: Count of series; mean pay, production-worker pay, EPI typical pay and full-time medians by sex. Period: Series that reach back to 1973, starting 1947 to 1964 and ending 2013 to 2025; each on its longest sample.
 
@@ -282,7 +282,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > From 1973 to 2025, in years when US output per hour grew 1 point faster, average pay with benefits grew 0.7 to 0.8 points faster, and from 1979 to 2025 the median hourly wage grew 0.5 to 0.6 points faster, depending on the price index. To 2019 the links are weaker (0.6 and 0.4), and this is a correlation without controls that shared data partly create.
 
-**Direction:** cuts against a simple split. **Status:** proposed. **Confidence:** medium. Computed on official series, but the slopes carry wide intervals and no controls.
+**Direction:** cuts against a simple split. **Status:** validated. **Confidence:** medium. Computed on official series, but the slopes carry wide intervals and no controls.
 
 **How it is worked out.** Slope of yearly pay growth on yearly productivity growth. Unit and population: Percentage points of pay growth per point of productivity growth, year to year; nonfarm business workers, and wage and salary workers for the median. Period: 1973 to 2025; 1979 to 2025; the same to 2019.
 
@@ -309,7 +309,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > Real median household income in the US, before taxes, rose 41% from 1984 to 2025 with the Census price index, 26% with CPI-U and 49% with PCE prices (the 2025 CPI-U average covers 11 months). The start year matters: to 2024, with the Census index, the rise is 39% from 1984, 35% from 1973 and 16% from 1999.
 
-**Direction:** cuts against a simple split. **Status:** proposed. **Confidence:** high. Official medians with small margins. Size depends on the price index and start year.
+**Direction:** cuts against a simple split. **Status:** validated. **Confidence:** high. Official medians with small margins. Size depends on the price index and start year.
 
 **How it is worked out.** Census money income before tax, median household. No taxes, tax credits, noncash benefits or employer health premiums. Unit and population: Cumulative percent growth; all US households. Period: 1984 to 2025; 1973 and 1999 to 2024.
 
@@ -336,7 +336,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > Real median household income in the US did not change significantly from 1973 to 1993 (a rise of $550, margin $619) and fell by $2,920 (margin $997) from 1999 to 2014, in 2024 dollars, before taxes, with the Census price index. Median income of families, a different group from households, grew 2.8% a year from 1953 to 1973 and 0.8% a year from 1973 to 2025; no break year is claimed.
 
-**Direction:** supports a split. **Status:** proposed. **Confidence:** high. Published margins cover the household figures. The family slowdown shows with PCE prices as well.
+**Direction:** supports a split. **Status:** validated. **Confidence:** high. Published margins cover the household figures. The family slowdown shows with PCE prices as well.
 
 **How it is worked out.** Difference of two medians with the survey's 90% margin; compound yearly growth of the family median. Unit and population: 2024 dollars, and percent a year; all US households, and families of two or more related people. Period: 1973 to 1993; 1999 to 2014 (2024 dollars); families 1953 to 1973 and 1973 to 2025.
 
@@ -363,7 +363,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > The price of the same US homes rose 48% more than median pretax household income from 1984 to 2025. Against the average income of the middle three fifths of households, which can be compared only from 1979 to 2019, it rose 9.3% more before taxes and transfers and 2.4% more after federal taxes (our calculation), and 1.8% less once transfers are counted too, with Medicaid at its cost to government.
 
-**Direction:** depends on the measure. **Status:** proposed. **Confidence:** medium. Good price and income data, but the after-tax version stops in 2019, before the largest rise.
+**Direction:** depends on the measure. **Status:** validated. **Confidence:** medium. Good price and income data, but the after-tax version stops in 2019, before the largest rise.
 
 **How it is worked out.** FHFA repeat-transaction index over nominal income. The after-tax version takes CBO's printed average federal tax rates off its income before transfers and taxes. Unit and population: Percent change in the ratio of price to income; homes sold more than once, against all households or the middle three fifths. Period: 1984 to 2025; 1979 to 2019.
 
@@ -394,7 +394,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > For a hypothetical US buyer with 20% down and a 30-year loan, principal and interest on the median existing home took 36% of median pretax household income in 1984, 24% in 2000 and 29% in 2025, so the direction depends on the start year. The 20% down payment on a median new home rose from 71% to 95% of a year's pretax household income from 1984 to 2025.
 
-**Direction:** depends on the measure. **Status:** proposed. **Confidence:** medium. Plain arithmetic on published medians, but the buyer is a model and the two home series differ.
+**Direction:** depends on the measure. **Status:** validated. **Confidence:** medium. Plain arithmetic on published medians, but the buyer is a model and the two home series differ.
 
 **How it is worked out.** Payment on the median price less 20% down at the year's average 30-year fixed rate, for a year, over median pretax household income. Down payment: 20% of the median new-home price. Unit and population: Percent of median household income; a buyer at the medians, not an observed one. Period: 1984 to 2025; 2000 to 2025.
 
@@ -426,7 +426,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > Rent for the same US home, in the consumer price index, rose 5.8% more than median pretax household income from 1984 to 2025 and 13.7% more from 2000 to 2025. Against the average income of the middle three fifths of households, 1979 to 2019, it rose 6.1% more before taxes and transfers, 0.6% less after federal taxes (our calculation) and 4.7% less with transfers counted, Medicaid at its cost to government; all of these use the income of all households, not of renters.
 
-**Direction:** depends on the measure. **Status:** proposed. **Confidence:** medium. The rent index tracks the same homes, but the income is not that of renters.
+**Direction:** depends on the measure. **Status:** validated. **Confidence:** medium. The rent index tracks the same homes, but the income is not that of renters.
 
 **How it is worked out.** CPI rent of primary residence, July values, over nominal income. Unit and population: Percent change in the ratio of rent to income; rented homes in cities, against all households or the middle three fifths. Period: 1984 to 2025; 2000 to 2025; 1979 to 2019.
 
@@ -488,7 +488,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > List tuition at US public four-year colleges rose from 4.6% of median pretax family income in the school year starting in 1984 to a peak of 13.0% in 2012, then fell to 9.8% in 2023. Average net tuition after grants, for in-state full-time students in their first year, went from $4,030 in 2006 to $4,450 in 2012 and $2,300 in 2025, in 2025 dollars, and the latest values are projections.
 
-**Direction:** depends on the measure. **Status:** proposed. **Confidence:** medium. List prices are official. Net prices start in 2006 and end in projections.
+**Direction:** depends on the measure. **Status:** validated. **Confidence:** medium. List prices are official. Net prices start in 2006 and end in projections.
 
 **How it is worked out.** NCES average list tuition and fees over median family income; College Board average net tuition after grants, in 2025 dollars by its own CPI-U adjustment. Unit and population: Percent of median family income; 2025 dollars per student; public four-year colleges. Period: 1984 to 2025, by the year the school year starts.
 
@@ -520,7 +520,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > Among US families with a working mother that paid for childcare, a minority of such families, the average weekly payment rose from $120 in 1985 to $205 in 2011 in 2025 dollars (CPI-U, whose 2025 average covers 11 months). Median pretax household income rose 1.4% over the same years with the same price index.
 
-**Direction:** supports a split. **Status:** proposed. **Confidence:** medium. One unchanged survey, but it ends in 2011 and later surveys cannot be joined to it.
+**Direction:** supports a split. **Status:** validated. **Confidence:** medium. One unchanged survey, but it ends in 2011 and later surveys cannot be joined to it.
 
 **How it is worked out.** SIPP average weekly childcare payment, one unchanged survey; Census median household income, both by CPI-U. Unit and population: 2025 dollars a week; families with an employed mother and a child under 15 that made a payment. Period: 1985 to 2011 (2025 dollars).
 
@@ -544,7 +544,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > From 1984 to 2025, US prices fell relative to median pretax household income by 22% for food at home, 67% for clothing, 55% for new vehicles and 70% for all durable goods. Except for food, these price indexes are adjusted for quality, so sticker prices fell less or rose.
 
-**Direction:** cuts against a simple split. **Status:** proposed. **Confidence:** medium. The direction holds for every income measure and start year tested, but quality adjustment is an estimate.
+**Direction:** cuts against a simple split. **Status:** validated. **Confidence:** medium. The direction holds for every income measure and start year tested, but quality adjustment is an estimate.
 
 **How it is worked out.** CPI item indexes, July values, over nominal median household income. Unit and population: Percent change in the ratio of price to income; urban consumers, all households. Period: 1984 to 2025.
 
@@ -576,7 +576,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > For US households in the middle fifth by income, shelter, utilities, health care, education and childcare took 31% of all spending in 1984 and 40% in 2025, while food fell from 16% to 14% and clothing from 6.5% to 2.2%. These are shares of spending, not of income, and the rise from 2012 to 2022 alone (1.4 points, margin 1.5) is not significant.
 
-**Direction:** supports a split. **Status:** proposed. **Confidence:** medium. The long rise is far above survey error and shows under each grouping tried. Error figures exist only for 2012 to 2022.
+**Direction:** supports a split. **Status:** validated. **Confidence:** medium. The long rise is far above survey error and shows under each grouping tried. Error figures exist only for 2012 to 2022.
 
 **How it is worked out.** BLS Consumer Expenditure Survey, narrow set of commitments: shelter, utilities, health care, education, personal services. Unit and population: Percent of total spending; consumer units in the middle fifth by income. Period: 1984 to 2025; 2012 to 2022.
 
@@ -610,7 +610,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > In a modelled US family, a couple with two preschool children and one median full-time job, a stated list of basics cost 40.4 weeks of pay in 1985 and 44.0 in 2024. The share of pay left after federal taxes and that list was 9.0% in 1985, 1.8% in 1990, 9.1% in 2000, 15.7% in 2019 and 10.4% in 2024, with no steady direction.
 
-**Direction:** depends on the measure. **Status:** proposed. **Confidence:** low. Our own model with a handful of inputs, two of which are average spending and not a fixed list.
+**Direction:** depends on the measure. **Status:** validated. **Confidence:** low. Our own model with a handful of inputs, two of which are average spending and not a fixed list.
 
 **How it is worked out.** US median rent, low-cost food plan, one car, health care and clothing, against a year of median full-time pay less federal income and payroll tax, each year in its own dollars. Unit and population: Weeks of median full-time pay; percent of pay after federal tax; one modelled family, not an observed one. Period: 1985, 1990, 2000, 2019 and 2024.
 
@@ -638,7 +638,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > The share of US adults who would pay a $400 expense with cash or its equivalent was 50% in 2013, 68% in 2021 and 63% in 2025. The $400 was never adjusted for prices, so by 2025 the test was smaller: it was worth $290 in 2013 dollars (CPI-U, whose 2025 average covers 11 months).
 
-**Direction:** cuts against a simple split. **Status:** proposed. **Confidence:** medium. One consistent survey question, but it records an intention and its margin is not printed.
+**Direction:** cuts against a simple split. **Status:** validated. **Confidence:** medium. One consistent survey question, but it records an intention and its margin is not printed.
 
 **How it is worked out.** Federal Reserve SHED: would pay an unexpected $400 expense with cash or its equivalent. Unit and population: Percent of adults; online panel of US adults. Period: 2013 to 2025.
 
@@ -663,7 +663,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > Among US families with debt, the share 60 days or more late on a payment was 6.9% in 2013, 4.6% in 2019 and 8.2% in 2025. The median share of income going to debt payments was about the same at the ends of the record, 15.9% in 1989 and 15.4% in 2025, with a high of 17.6% in 1998 among the survey years read.
 
-**Direction:** depends on the measure. **Status:** proposed. **Confidence:** medium. Official survey, but the standard errors for these rows were not captured and the 2001 to 2010 medians are missing.
+**Direction:** depends on the measure. **Status:** validated. **Confidence:** medium. Official survey, but the standard errors for these rows were not captured and the 2001 to 2010 medians are missing.
 
 **How it is worked out.** Survey of Consumer Finances: families 60 days or more late; ratio of debt payments to income. Unit and population: Percent of families with debt; median percent of income. Period: 2013 to 2025; 1989 to 2025.
 
@@ -690,7 +690,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > From 2000 to 2025, labor's share of US income fell under all 16 definitions that reach 2025, by 4.6 to 11.4 percentage points; in the BLS measure for nonfarm business it went from 63.1% to 54.6%. A stricter test, of the average yearly change, is significant for only 1 or 2 of the 16, and the figures do not say who received the rest.
 
-**Direction:** supports a split. **Status:** proposed. **Confidence:** high. All definitions agree on the fall, and the BLS level comes from its September 2026 table. The strict test is the caution.
+**Direction:** supports a split. **Status:** validated. **Confidence:** high. All definitions agree on the fall, and the BLS level comes from its September 2026 table. The strict test is the caution.
 
 **How it is worked out.** Pay with benefits over output or income, several versions: before or after depreciation, with or without the self-employed, whole economy or corporations. Unit and population: Percentage points of the stated income total; nonfarm business (BLS), whole economy and corporations (BEA). Period: 2000 to 2025.
 
@@ -725,7 +725,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > Before 2000 the answer depends on the definition and the start year: from 1948 to 2000, labor's share fell 1.6 percentage points in the BLS measure for US nonfarm business, which counts the self-employed at employees' hourly pay, and rose 7.5 points in nonfinancial corporations after depreciation. From 1970 to 2000 the changes are -1.3 and +2.5 points.
 
-**Direction:** cuts against a simple split. **Status:** proposed. **Confidence:** high. Official series. The two measures named are the ends of the range among the main definitions.
+**Direction:** cuts against a simple split. **Status:** validated. **Confidence:** high. Official series. The two measures named are the ends of the range among the main definitions.
 
 **How it is worked out.** Pay with benefits (BLS: with imputed pay of the self-employed) over output; for corporations, over net value added. Unit and population: Percentage points; nonfarm business, and nonfinancial corporations. Period: 1948 to 2000; 1970 to 2000.
 
@@ -750,7 +750,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > As a share of US gross domestic income, employee pay with benefits went from 57.2% in 1979 to 56.6% in 2000 and 50.9% in 2025, while corporate profit after tax went from 5.2% to 4.3% and 9.3%. This is an accounting match, not an explanation, and 2000 was a low year for profit.
 
-**Direction:** supports a split. **Status:** proposed. **Confidence:** high. Published components that add up in each year.
+**Direction:** supports a split. **Status:** validated. **Confidence:** high. Published components that add up in each year.
 
 **How it is worked out.** BEA income components, which add to 100%; after-tax profit is net dividends plus undistributed profit. Unit and population: Percent of gross domestic income; whole domestic economy. Period: 1979 to 2025.
 
@@ -782,7 +782,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > The share of US income before tax going to the top 1% rose from 1979 to 2019 in all three sources: by 8.2 percentage points in the World Inequality Database, 4.9 in Auten and Splinter and 6.9 in CBO's figures, which count people and income differently and disagree on the size. The late 1970s were near the low point; from 2000 to 2019 the changes are +1.7, +0.9 and -1.7 points.
 
-**Direction:** supports a split. **Status:** proposed. **Confidence:** medium. The direction from 1979 is agreed. The size is disputed, and all three estimate income that is not on tax returns.
+**Direction:** supports a split. **Status:** validated. **Confidence:** medium. The direction from 1979 is agreed. The size is disputed, and all three estimate income that is not on tax returns.
 
 **How it is worked out.** Share of national income, or for CBO of household income before transfers and taxes with capital gains. Unit and population: Percentage points of income before tax; adults (World Inequality Database), individuals (Auten and Splinter), households (CBO). Period: 1979 to 2019; 2000 to 2019 (late 1970s as the low point).
 
@@ -839,7 +839,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > In the Federal Reserve's accounts (December 2026 release), the top 1% held 22.8% of US household wealth in 1990, 27.3% in 1998, 30.6% in 2017 and 28.2% in 2025, as yearly averages, with values between surveys modelled. That release cut the reading for the second quarter of 2026 from 32.5% to 29.1%.
 
-**Direction:** depends on the measure. **Status:** proposed. **Confidence:** medium. Official, but one release moved the latest reading by 3.4 percentage points, about as much as many years of change.
+**Direction:** depends on the measure. **Status:** validated. **Confidence:** medium. Official, but one release moved the latest reading by 3.4 percentage points, about as much as many years of change.
 
 **How it is worked out.** Distributional Financial Accounts, net worth of the top 1%, average of the quarters in each year. Unit and population: Percent of household net worth; US households. Period: 1990 to 2026.
 
@@ -873,7 +873,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > At the 350 largest US firms by sales, EPI puts average CEO pay at 21 times worker pay in 1965, 60 in 1989, 380 in 2000, 408 in 2021 and 325 in 2025 when options count as they are exercised, and at 15, 45, 393, 273 and 247 when they count as they are awarded. The 2025 values are projections, and both are below 2000 and far above 1989.
 
-**Direction:** depends on the measure. **Status:** proposed. **Confidence:** low. One advocacy source, contested method, projected last year. The direction over the long run is not in doubt.
+**Direction:** depends on the measure. **Status:** validated. **Confidence:** low. One advocacy source, contested method, projected last year. The direction over the long run is not in doubt.
 
 **How it is worked out.** EPI realized and granted ratios. Before 1992 only a few benchmark years are data. Unit and population: Ratio of average CEO pay to average pay of production and nonsupervisory workers in the same industries. Period: 1965 to 2025.
 
@@ -1014,7 +1014,7 @@ Jump to: [A01](#a01) [A02](#a02) [A03](#a03) [A04](#a04) [A05](#a05) [A06](#a06)
 
 > In the Penn World Table, the US labor share fell 4.5 percentage points from 2000 to 2019, the most of the countries compared (US, Canada, France, Germany, Japan, UK), but from 1980 to 2019 it fell 3.3 points against 7.4 in France. In OECD figures from the late 1990s to 2012-2014, the US fall of 4.0 points is smaller than Canada's 5.3 and Japan's 6.1.
 
-**Direction:** context. **Status:** proposed. **Confidence:** low. The two sources disagree on Canada and Japan by several points, and rules for the self-employed differ.
+**Direction:** context. **Status:** validated. **Confidence:** low. The two sources disagree on Canada and Japan by several points, and rules for the self-employed differ.
 
 **How it is worked out.** Penn World Table 11.0 labor share of GDP; OECD whole-economy labor share, three-year averages. Unit and population: Percentage points of labor's share; whole economy, the self-employed included. Period: 1980 to 2019; 2000 to 2019; late 1990s to 2012-2014 (OECD, periods differ by country).
 
