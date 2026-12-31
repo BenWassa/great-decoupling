@@ -252,6 +252,99 @@ def cost_vs_income():
     return out
 
 
+def household_nominal_1979():
+    """Median household income, 1979, current dollars, derived. Our nominal series starts in 1984. Census prints the real
+    1979 value, and the family series gives the same year's Census deflator, so nominal = real x family nominal / family real.
+    The same rule lands within 0.1 percent of the published nominal value in every year from 1984 to 2012 (tested)."""
+    return household_nominal_from_real(1979)
+
+
+def household_nominal_from_real(y):
+    p60 = {int(r["year"]): float(r["median_income_2024usd"]) for r in rows("CENSUS_P60286_A2_median_household") if r["series_note"] == ""}
+    famn, famr, hhr = ann("MEFAINUSA646N"), ann("MEFAINUSA672N"), ann("MEHOINUSA672N")
+    to2025 = statistics.mean(hhr[z] / p60[z] for z in range(1984, 2013))
+    return p60[y] * to2025 * famn[y] / famr[y]
+
+
+CBO_ENDS = (2017, 2018, 2019)  # one CBO edition each, never joined
+
+
+def cbo_growth(end=2019):
+    """Real growth factors from 1979, middle three quintiles, PCE prices, from the CBO edition for that end year.
+    Before: printed dollars. After: printed percent, with the half point its rounding allows."""
+    v = {(r["group"], r["measure"].split()[0], r["year"]): float(r["value"]) for r in rows("CBO_middle_income_1979_%d" % end)}
+    g = "middle three quintiles"
+    after = v[g, "after", "1979-%d" % end]
+    return {"before": v[g, "before", str(end)] / v[g, "before", "1979"], "before_printed_pct": v[g, "before", "1979-%d" % end],
+            "after": 1 + after / 100, "after_low": 1 + (after - 0.5) / 100, "after_high": 1 + (after + 0.5) / 100}
+
+
+def cost_vs_middle_income():
+    """Costs against five income measures over the windows CBO's printed middle-income growth covers: 1979 to 2017, 2018 and 2019.
+    Later end years and the premium (first year 1996) have no matching CBO figure: those cells stay blank and the row shows
+    only the real income growth that would have been needed to keep up."""
+    _, pce = deflators()
+    hh = dict(ann("MEHOINUSA646N"))
+    hh[1979] = household_nominal_1979()
+    base = {"household": hh, "family": ann("MEFAINUSA646N"), "full_time_pay": ann("LEU0252881500A")}
+    rate, hpi, new = mortgage_rates(), qavg("USSTHPI"), qavg("MSPUS")
+    series = [(c[0], c[1]()) for c in CATS if c[0] != "Childcare outlay, couples with child under 6 (CE)"]
+    ys = [y for y in rate if y in hpi]
+    series += [("Payment, same home (FHFA)", {y: payment(hpi[y], rate[y]) for y in ys}),
+               ("Payment, median new home", {y: payment(0.8 * new[y], rate[y]) for y in ys})]
+    out = [["category", "start", "end", "nominal_growth_pct", "real_growth_pce_pct"] + ["change_vs_%s_pct" % k for k in base] +
+           ["change_vs_cbo_before_transfers_taxes_pct", "change_vs_cbo_after_transfers_taxes_pct", "after_rounding_low_pct",
+            "after_rounding_high_pct", "sign_differs_household_vs_cbo_after"]]
+    for a, b in [(1979, e) for e in CBO_ENDS] + [(1979, 2025), (1996, 2019)]:
+        g = cbo_growth(b) if a == 1979 and b in CBO_ENDS else None
+        for label, s in series:
+            if a not in s or b not in s or (a == 1996 and "premium" not in label):
+                continue
+            k, p = s[b] / s[a], pce[b] / pce[a]
+
+            def vs(f):
+                return 100 * (k / p / g[f] - 1) if g else None
+            own = [100 * (k / (d[b] / d[a]) - 1) for d in base.values()]
+            out.append([label, a, b, 100 * (k - 1), 100 * (k / p - 1)] + own +
+                       [vs("before"), vs("after"), vs("after_high"), vs("after_low"),
+                        None if vs("after") is None else ("yes" if vs("after") * own[0] < 0 else "no")])
+    return out
+
+
+def income_start_years():
+    """Real median household income to 2024 from every start year Census prints. Unrevised 2013 and 2017 rows are used as starts."""
+    p = {int(r["year"]): (float(r["median_income_2024usd"]), float(r["moe90_usd"])) for r in rows("CENSUS_P60286_A2_median_household") if r["series_note"] == ""}
+    x1, m1 = p[2024]
+    out = [["start", "end", "growth_pct", "margin90_pct_points", "annual_rate_pct"]]
+    for y in sorted(p):
+        if y < 2024:
+            x0, m0 = p[y]
+            out.append([y, 2024, growth(x0, x1), 100 * diff_moe(m1 / x0, m0 * x1 / x0 ** 2), 100 * ((x1 / x0) ** (1.0 / (2024 - y)) - 1)])
+    return out
+
+
+NARROW = ["SHELTER", "UTILS", "HEALTH", "EDUCATN", "HHPERSRV"]
+
+
+def ce_share_errors():
+    """90 percent margins on middle-quintile shares from BLS published standard errors, 2012 to 2022.
+    BLS prints errors for dollar means, not for shares or sums. Share = N / (N + R), with N and the rest R taken as independent.
+    'low' adds the parts of N as independent, 'high' as moving together."""
+    d = {}
+    for r in rows("BLS_CE_standard_errors_middle_quintile"):
+        d.setdefault(int(r["year"]), {})[r["item"]] = (float(r["mean_usd"]), float(r["se_usd"]))
+    out = [["year", "item", "share_pct", "margin90_low", "margin90_high"]]
+    for y in sorted(d):
+        t, st = d[y]["TOTALEXP"]
+        for lab, ks in (("food", ["FOODTOTL"]), ("housing", ["HOUSING"]), ("clothing", ["APPAREL"]), ("transport", ["TRANS"]), ("healthcare", ["HEALTH"]), ("A narrow", NARROW)):
+            p = sum(d[y][k][0] for k in ks) / t
+            m = []
+            for vn in (sum(d[y][k][1] ** 2 for k in ks), sum(d[y][k][1] for k in ks) ** 2):
+                m.append(164.5 * ((1 - p) ** 2 * vn + p * p * max(st ** 2 - vn, 0.0)) ** 0.5 / t)
+            out.append([y, lab, 100 * p] + m)
+    return out
+
+
 MAJOR = "FOODTOTL ALCBEVG HOUSING APPAREL TRANS HEALTH ENTRTAIN PERSCARE READING EDUCATN TOBACCO MISC CASHCONT INSPENSN".split()
 MID = "FOODTOTL HOUSING SHELTER UTILS APPAREL TRANS HEALTH EDUCATN ENTRTAIN HHPERSRV INSPENSN PENSIONS".split()
 
@@ -265,7 +358,7 @@ def ce_shares():
             "transportation", "healthcare", "education", "entertainment", "personal_services", "insurance_pensions",
             "def_A_narrow", "def_B_broad", "def_C_necessities", "def_A_share_of_non_pension_spending",
             "spending_to_income_after_tax_pct", "food_at_home", "health_insurance"]]
-    narrow = ["SHELTER", "UTILS", "HEALTH", "EDUCATN", "HHPERSRV"]
+    narrow = NARROW
     for g, code in (("all consumer units", "0101"), ("middle income quintile", "0104")):
         d = {k: ce(k, code) for k in ["TOTALEXP", "INCAFTTX"] + MID}
         fah, hi = (ce("FOODHOME"), ce("HLTHINSR")) if code == "0101" else ({}, {})
@@ -570,6 +663,8 @@ def uncertainty_panel():
     chg(2019, 2024, "real median household income, 2019 to 2024")
     chg(2013, 2013, "2013 questionnaire change (new minus old, same year)", False, True)
     chg(2017, 2017, "2017 processing change (new minus old, same year)", False, True)
+    gain, q = out[1][1], [r for r in out if r[0].startswith("2013 quest")][0]
+    out.append(["2013 questionnaire change as a share of the 1984 to 2024 gain", 100 * q[1] / gain, 100 * q[2] / gain, "percent", "gain taken as fixed; the 2013 jump need not have stayed the same size later"])
     for r in rows("NHES_center_care_hourly"):
         out.append(["NHES center fee " + r["year"], float(r["center"]), 1.645 * float(r["center_se"]), r["dollar_basis"], "1.645 x published SE"])
     for r in rows("SIPP_P7036_TableJ"):
@@ -587,6 +682,11 @@ def uncertainty_panel():
             sd = statistics.pstdev(d2) / 6 ** 0.5
             out.append(["CE share change, %s, %s" % (g, col), s[-1] - s[0], 1.645 * sd * 2 ** 0.5, "percentage points, first to last year",
                         "margin from year-to-year wobble (second differences), not a published SE"])
+    er = {(r[0], r[1]): r for r in ce_share_errors()[1:]}
+    for lab in ("food", "housing", "clothing", "transport", "healthcare", "A narrow"):
+        a, b = er[2012, lab], er[2022, lab]
+        out.append(["CE share change 2012 to 2022, middle income quintile, " + lab, b[2] - a[2], diff_moe(a[3], b[3]), "percentage points",
+                    "from published BLS standard errors; %.2f if the parts move together" % diff_moe(a[4], b[4])])
     return out
 
 
@@ -610,6 +710,7 @@ def to_csv(table):
 
 PANELS = {
     "income_panel": income_panel, "housing_panel": housing_panel, "cost_vs_income": cost_vs_income, "ce_shares": ce_shares,
+    "cost_vs_middle_income": cost_vs_middle_income, "income_start_years": income_start_years, "ce_share_errors": ce_share_errors,
     "childcare_segments": childcare_panel, "health_panel": health_panel, "education_panel": education_panel,
     "regional_rent_income": regional_panel, "regional_price_income": regional_price_income, "stress_test": stress_rows,
     "stress_test_vs_observed": stress_validation, "resilience_panel": resilience_panel, "household_types": household_types,

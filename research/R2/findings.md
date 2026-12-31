@@ -21,7 +21,7 @@ Status values: **verified** means the inputs passed a second check (`data/raw/ve
 
 - [R2-E002](#r2-e002) Long flat stretches inside that rise
 - [R2-E003](#r2-e003) Family income growth slowed after 1973
-- [R2-E005](#r2-e005) Home prices rose faster than income
+- [R2-E005](#r2-e005) Home prices rose faster than pretax income
 - [R2-E007](#r2-e007) The down payment grew relative to income
 - [R2-E010](#r2-e010) More renters pay over 30 percent of income
 - [R2-E013](#r2-e013) Family health premiums rose far faster than income
@@ -34,15 +34,16 @@ Status values: **verified** means the inputs passed a second check (`data/raw/ve
 
 - [R2-E006](#r2-e006) Monthly payments tell a different story from prices
 - [R2-E009](#r2-e009) Rent for the same unit rose about as fast as income
-- [R2-E011](#r2-e011) The housing squeeze is regional
-- [R2-E016](#r2-e016) College list prices soared, then fell; net tuition is lower than in 2006
+- [R2-E011](#r2-e011) Housing costs rose more against income in some states
+- [R2-E016](#r2-e016) College list prices rose, then fell; net tuition is lower than in 2006
 - [R2-E021](#r2-e021) Matched test, one earner: the basket takes more pay, but taxes fell
 - [R2-E022](#r2-e022) Matched test, two earners: little change unless childcare is full-price
 - [R2-E023](#r2-e023) Losing a job: the one-earner budget goes negative in four of five test years
 - [R2-E024](#r2-e024) Real families spend about twice the modelled basket
 - [R2-E025](#r2-e025) More earners, smaller households
-- [R2-E027](#r2-e027) Debt payments are not unusually high, but missed payments jumped in 2025
+- [R2-E027](#r2-e027) Debt payments are not unusually high, but missed payments rose in 2025
 - [R2-E030](#r2-e030) Parents spend more time with young children, not less
+- [R2-E034](#r2-e034) After transfers and taxes, middle income grew faster, and two housing results flip
 
 ## Peer context
 
@@ -71,9 +72,9 @@ Real median household income rose 41.3% from 1984 to 2025 (61,910 to 87,460 in 2
 | Files | MEHOINUSA672N, MEHOINUSA646N, CENSUS_P60286_A2_median_household |
 | Rows | years 1984 and 2025 |
 | Calculation | ratio of the two real medians minus one |
-| Sensitivity | CPI-U gives 25.9%, PCE gives 48.9%. 1984 to 2024 change is 23,310 plus or minus 1,143 (90%, 2024 dollars). The 2013 questionnaire change alone raised the level by 2,150 plus or minus 1,524, about 3%. |
+| Sensitivity | CPI-U gives 25.9%, PCE gives 48.9%. 1984 to 2024 change is 23,310 plus or minus 1,143 (90%, 2024 dollars). The 2013 questionnaire change alone raised the level by 2,150 plus or minus 1,524: about 3% of the level, or about 9% of the gain (range 3 to 16). START YEAR: growth to 2024 is 38.6% from 1984, 34.7% from 1973 and 34.7% from 1979. Every start from 1973 to 1985 gives between 34.5% and 42.8%. From 1999 it is 16.3%. |
 | Status | verified |
-| Inference limit | Household size and earners changed. Pre-tax cash income: no taxes, tax credits, or employer health benefits. |
+| Inference limit | Household size and earners changed. Pre-tax cash income: no taxes, tax credits, or employer health benefits. R2-E034 gives the after-tax figure. |
 
 <a id="r2-e002"></a>
 ### R2-E002 Long flat stretches inside that rise
@@ -136,22 +137,22 @@ Median weekly pay of full-time workers rose 19.2% from 1984 to 2025 with CPI-U a
 | Inference limit | Workforce mix changes with recessions (2020 jumped on job losses). Excludes benefits. |
 
 <a id="r2-e005"></a>
-### R2-E005 Home prices rose faster than income
+### R2-E005 Home prices rose faster than pretax income
 
-Median existing-home price went from 3.23 to 4.74 times median household income, and new-home price from 3.57 to 4.75 times, 1984 to 2025. The price of the same homes (FHFA) rose 47.6% relative to household income.
+Median existing-home price went from 3.23 to 4.74 times median household income, and new-home price from 3.57 to 4.75 times, 1984 to 2025. The price of the same homes (FHFA) rose 47.6% relative to pretax household income. Over 1979 to 2019 that lead was 10.2%, and it was -1.8% (no lead) against middle income after transfers and taxes.
 
 | Field | Value |
 |---|---|
-| Period | 1984-2025 |
+| Period | 1984-2025; 1979-2019 |
 | Unit | ratio of nominal values |
 | Denominator | median household income |
 | Population | homes sold; all households |
 | Deflator | none needed (both nominal) |
-| Sources | S01, S05, S28, S34 |
-| Files | MSPUS, USSTHPI, HUD_USHMC4Q11_EXH9_existing_prices, NAR_existing_home_median_recent, MEHOINUSA646N |
-| Rows | years 1984 and 2025 |
+| Sources | S01, S05, S28, S34, S59 |
+| Files | MSPUS, USSTHPI, HUD_USHMC4Q11_EXH9_existing_prices, NAR_existing_home_median_recent, MEHOINUSA646N, CBO_middle_income_1979_2019 |
+| Rows | years 1979, 1984, 2019 and 2025 |
 | Calculation | annual average price over annual median income |
-| Sensitivity | With family income: existing 2.74 to 3.75, FHFA +37.7%. New-home ratio peaked at 5.81 in 2021 to 2022 and has eased. No existing-home values for 2012 to 2021 were readable. |
+| Sensitivity | FLIPS WITH TAXES AND THE END YEAR (R2-E034). Much of the lead is recent: FHFA over household income was +17.3% from 1984 to 2019. With family income: existing 2.74 to 3.75, FHFA +37.7%. New-home ratio peaked at 5.81 in 2021 to 2022 and has eased. No existing-home values for 2012 to 2021 were readable. |
 | Status | verified |
 | Inference limit | Buyers are not typical households. New homes changed in size and place. The existing series has a 1989 break (condos added). |
 
@@ -218,7 +219,7 @@ The median new single-family home grew from 1,600 to 2,540 square feet from 1984
 <a id="r2-e009"></a>
 ### R2-E009 Rent for the same unit rose about as fast as income
 
-CPI rent rose 33.2% relative to all consumer prices from 1984 to 2025, and 5.8% relative to median household income.
+CPI rent rose 33.2% relative to all consumer prices from 1984 to 2025, and 5.8% relative to median pretax household income. Against middle income after transfers and taxes it fell: -4.7% from 1979 to 2019.
 
 | Field | Value |
 |---|---|
@@ -227,11 +228,11 @@ CPI rent rose 33.2% relative to all consumer prices from 1984 to 2025, and 5.8% 
 | Denominator | nominal income or price index |
 | Population | renter-occupied units, urban US |
 | Deflator | relative to income, CPI-U |
-| Sources | S01, S27 |
-| Files | CUUR0000SEHA_JUL, MINNFED_CPIU, MEHOINUSA646N |
-| Rows | July 1984 and July 2025; annual income |
+| Sources | S01, S27, S59 |
+| Files | CUUR0000SEHA_JUL, MINNFED_CPIU, MEHOINUSA646N, CBO_middle_income_1979_2019 |
+| Rows | July 1979, 1984, 2019 and 2025; annual income |
 | Calculation | ratio of ratios |
-| Sensitivity | FLIPS WITH THE INCOME MEASURE: -1.3% against family income, +11.8% against one full-time worker's pay. From 2000: +13.7% against household income. From 2010: -1.5%. |
+| Sensitivity | FLIPS WITH THE INCOME MEASURE: -1.3% against family income, +11.8% against one full-time worker's pay (1984 to 2025). From 1979 to 2019: +7.0% household, +6.1% CBO before transfers and taxes, -4.7% after. From 2000: +13.7% against household income. From 2010: -1.5%. |
 | Status | verified |
 | Inference limit | Income is for all households. Renters' own incomes grew differently, which is why the burden data below look worse. |
 
@@ -256,7 +257,7 @@ The share of renters paying more than 30 percent of income on rent and utilities
 | Inference limit | The renter population changed as homeownership moved. Census and ACS are different surveys. No published margins at hand for the pre-ACS years. |
 
 <a id="r2-e011"></a>
-### R2-E011 The housing squeeze is regional
+### R2-E011 Housing costs rose more against income in some states
 
 From 1984 to 2025 same-home prices doubled relative to state median income in California (index 199.9) and rose about a quarter in Ohio (index 126.9). Median rent as a share of median household income went from 18.6% to 25.0% in California and from 15.2% to 18.0% in Ohio, 1980 to 2023.
 
@@ -287,11 +288,11 @@ Relative to median household income, prices fell 21.9% for food at home, 66.9% f
 | Denominator | median household income |
 | Population | urban consumers |
 | Deflator | relative to nominal income |
-| Sources | S01, S27 |
-| Files | CUUR0000SAF11_JUL, CPIAPPNS_JUL, CUUR0000SETA01_JUL, CUUR0000SAD_JUL, MEHOINUSA646N |
+| Sources | S01, S27, S59 |
+| Files | CUUR0000SAF11_JUL, CPIAPPNS_JUL, CUUR0000SETA01_JUL, CUUR0000SAD_JUL, MEHOINUSA646N, CBO_middle_income_1979_2019 |
 | Rows | July 1984 and July 2025 |
 | Calculation | ratio of ratios |
-| Sensitivity | Against one worker's pay: food -17.5%, clothing -65.1%, vehicles -52.8%, durables -68.1%. Food is roughly unchanged against CPI-U (-1.6%), so its fall relative to income is income growth, not cheap food. The sign does not change for any income measure or start year tested. |
+| Sensitivity | Against one worker's pay: food -17.5%, clothing -65.1%, vehicles -52.8%, durables -68.1%. Food is roughly unchanged against CPI-U (-1.6%), so its fall relative to income is income growth, not cheap food. The sign does not change for any income measure or start year tested, including income after transfers and taxes (1979 to 2019: food -37.7%, clothing -68.9%, vehicles -61.9%, durables -70.4%). |
 | Status | verified |
 | Inference limit | Clothing, vehicle and durable indexes are quality adjusted: sticker prices fell less or rose. |
 
@@ -307,13 +308,13 @@ The average employer family premium went from 14.0% to 29.5% of median household
 | Denominator | median household income |
 | Population | private-sector employees with family coverage |
 | Deflator | PCE |
-| Sources | S01, S09, S24, S26, S41 |
-| Files | MEPSIC_family_1996_2006, MEPSIC_RF54, MEHOINUSA646N, LEU0252881500A, DPCERG3A086NBEA, KFF_EHBS_family_text_values |
+| Sources | S01, S09, S24, S26, S41, S59 |
+| Files | MEPSIC_family_1996_2006, MEPSIC_RF54, MEHOINUSA646N, LEU0252881500A, DPCERG3A086NBEA, KFF_EHBS_family_text_values, CBO_middle_income_1979_2019 |
 | Rows | years 1996 and 2024 |
 | Calculation | premium over income; nominal over PCE |
-| Sensitivity | Most of the rise came before 2013 (29.9% of income). From 2010 to 2023 the total premium grew +5.5% relative to income. In weeks of median full-time pay the worker share went from 2.6 to 6.2. Worker share of the premium: 25.7% to 29.4%. KFF, the other main survey, shows a flat worker share: 26.6% in 1999 and 26.4% in 2026. The largest MEPS standard error through 2006 is 2.2% of the worker contribution. |
+| Sensitivity | Most of the rise came before 2013 (29.9% of income). From 2010 to 2023 the total premium grew +5.5% relative to income. In weeks of median full-time pay the worker share went from 2.6 to 6.2. Worker share of the premium: 25.7% to 29.4%. KFF, the other main survey, shows a flat worker share: 26.6% in 1999 and 26.4% in 2026. The largest MEPS standard error through 2006 is 2.2% of the worker contribution. No CBO income figure exists for 1996, so the after-tax version cannot be computed. It would not flip: the premium rose 176.5% in real terms from 1996 to 2019, and middle income after transfers and taxes rose 59% over the longer span from 1979. |
 | Status | verified |
-| Inference limit | Only households with employer coverage pay it. Coverage content changed. 2007 was not collected. |
+| Inference limit | Only households with employer coverage pay it. Coverage content changed. 2007 was not collected. Dividing a premium by CBO income would count it twice, because employer premiums are part of CBO income. |
 
 <a id="r2-e014"></a>
 ### R2-E014 Employers pay most of that premium, and it is missing from income
@@ -356,7 +357,7 @@ Out-of-pocket payments fell from 55.3% of personal health spending in 1960 to 12
 | Inference limit | Excludes premiums. A mean: hides very large bills for a few. The per-person figure is derived from three rounded published numbers. |
 
 <a id="r2-e016"></a>
-### R2-E016 College list prices soared, then fell; net tuition is lower than in 2006
+### R2-E016 College list prices rose, then fell; net tuition is lower than in 2006
 
 Public four-year list tuition rose from 4.6% of median family income in 1984-85 to 11.9% in 2017-18, then fell to 9.8% in 2023-24. Average net tuition after grants fell from 4,030 in 2006-07 to 2,300 in 2025-26 (2025 dollars).
 
@@ -367,11 +368,11 @@ Public four-year list tuition rose from 4.6% of median family income in 1984-85 
 | Denominator | median family income; student |
 | Population | public four-year institutions; net price is in-state, full-time, first-time |
 | Deflator | none; CPI-U (College Board) |
-| Sources | S14, S22, S42 |
-| Files | NCES_D24_330_10_public4yr, COLLEGEBOARD_CP9_CP10_net_price, MEFAINUSA646N |
+| Sources | S14, S22, S42, S59 |
+| Files | NCES_D24_330_10_public4yr, COLLEGEBOARD_CP9_CP10_net_price, MEFAINUSA646N, CBO_middle_income_1979_2019 |
 | Rows | academic years shown |
 | Calculation | list tuition over calendar-year family income |
-| Sensitivity | FLIPS WITH THE CONCEPT: list up, net tuition down. With housing and food, the net price still rose from 15,280 to 16,200. Net prices before 2006-07 were not available. Private list tuition: 21.0% to 35.6% of family income. |
+| Sensitivity | FLIPS WITH THE CONCEPT: list up, net tuition down. The rise in list tuition does not depend on the income measure: 1979 to 2019 it is +203.6% against pretax household income and +170.5% against middle income after transfers and taxes. With housing and food, the net price still rose from 15,280 to 16,200. Net prices before 2006-07 were not available. Private list tuition: 21.0% to 35.6% of family income. |
 | Status | verified |
 | Inference limit | Averages hide that high-income students pay close to list. Net prices from 2023-24 on are College Board projections. |
 
@@ -407,13 +408,13 @@ Working mothers' families that paid for care paid 120 a week in 1985 and 205 in 
 | Denominator | family with a payment |
 | Population | families with employed mothers and children under 15 |
 | Deflator | CPI-U |
-| Sources | S12, S27 |
-| Files | SIPP_childcare_real2011, SIPP_P7036_TableJ, MINNFED_CPIU |
+| Sources | S01, S12, S27 |
+| Files | SIPP_childcare_real2011, SIPP_P7036_TableJ, SIPP_P70135_Table6, MEHOINUSA646N, MINNFED_CPIU |
 | Rows | years 1985 and 2011 |
 | Calculation | printed real value moved to 2025 dollars |
-| Sensitivity | Later instruments are kept apart. 2011 to 2013: the redesigned SIPP mean jumped 33.5% while the CPS mean moved 5.3%, so the jump is mostly the questionnaire. Center fees per hour (NHES): 5.87 in 2001 to 10.35 in 2019, 2025 dollars. NHES 2023 (21.32 nominal) is not used as a trend point. Across all couples with a child under six, including those paying nothing, spending went from 1,918 (1984) to 5,732 (2024). |
+| Sensitivity | Real median household income rose 1.4% over the same years with the same price index. Later instruments are kept apart. 2011 to 2013: the redesigned SIPP mean jumped 33.5% while the CPS mean moved 5.3%, so the jump is mostly the questionnaire. Center fees per hour (NHES): 5.87 in 2001 to 10.35 in 2019, 2025 dollars. NHES 2023 (21.32 nominal) is not used as a trend point. Across all couples with a child under six, including those paying nothing, spending went from 1,918 (1984) to 5,732 (2024). |
 | Status | verified |
-| Inference limit | Only about a third of these families paid. Higher spending mixes price, hours, type of care and quality. |
+| Inference limit | Only about a third of these families paid (33.7% in 1985, 31.9% in 2011). Higher spending mixes price, hours, type of care and quality. |
 
 <a id="r2-e019"></a>
 ### R2-E019 Fixed commitments take a bigger share of the middle budget
@@ -427,13 +428,13 @@ For the middle income quintile, shelter, utilities, healthcare, education and ch
 | Denominator | average annual expenditures |
 | Population | consumer units in the middle income quintile |
 | Deflator | none needed (shares) |
-| Sources | S08 |
-| Files | CXU*LB0104M |
+| Sources | S08, S58 |
+| Files | CXU*LB0104M, BLS_CE_standard_errors_middle_quintile |
 | Rows | years 1984 and 2025 |
 | Calculation | sum of components over total |
-| Sensitivity | Broad definition, adding transport and payroll insurance and pensions: 57.9% to 66.6% (1984 to 2024). Necessities, adding transport and food instead: 66.9% to 72.0%. Without pension and Social Security payments in the base: 32.7% to 44.2%. All units, narrow: 30.1% to 37.4% (2024). About 1.2 points of margin from year-to-year wobble. |
+| Sensitivity | Broad definition, adding transport and payroll insurance and pensions: 57.9% to 66.6% (1984 to 2024). Necessities, adding transport and food instead: 66.9% to 72.0%. Without pension and Social Security payments in the base: 32.7% to 44.2%. All units, narrow: 30.1% to 37.4% (2024). MARGIN: from BLS standard errors, one year's narrow share is known to within 0.7 to 1.2 points (90%, 2012 to 2022), up to 1.5 if the parts move together. The rise since 1984 is far larger. The rise from 2012 to 2022, 1.4 plus or minus 1.5, is not significant. Years outside 2012 to 2022 have no error figures we could read; our stand-in from year-to-year wobble is 1.2 for the full change. |
 | Status | verified |
-| Inference limit | A larger share can be choice as well as pressure. The 2014 change in health insurance questions added to health. No published standard errors could be read. |
+| Inference limit | A larger share can be choice as well as pressure. The 2014 change in health insurance questions added to health. The error formula treats the counted items and the rest of the budget as independent. |
 
 <a id="r2-e020"></a>
 ### R2-E020 Food and clothing shares fell
@@ -447,11 +448,11 @@ In the middle quintile's budget, food fell from 16.2% to 14.1% and clothing from
 | Denominator | average annual expenditures |
 | Population | consumer units in the middle income quintile |
 | Deflator | none needed (shares) |
-| Sources | S08 |
-| Files | CXUFOODTOTLLB0104M, CXUAPPARELLB0104M, CXUTRANSLB0104M, CXUTOTALEXPLB0104M |
+| Sources | S08, S58 |
+| Files | CXUFOODTOTLLB0104M, CXUAPPARELLB0104M, CXUTRANSLB0104M, CXUTOTALEXPLB0104M, BLS_CE_standard_errors_middle_quintile |
 | Rows | years 1984 and 2025 |
 | Calculation | component over total |
-| Sensitivity | In 1972-73 food was 19.3% and clothing 7.8% of spending for all units (definitions differ, not joined). Food has edged up since 2007 (13.4%). |
+| Sensitivity | In 1972-73 food was 19.3% and clothing 7.8% of spending for all units (definitions differ, not joined). Food has edged up since 2007 (13.4%). One year's food share is known to within 0.7 points or less and clothing within 0.4 (90%, 2012 to 2022, from BLS standard errors). |
 | Status | verified |
 | Inference limit | Shares can fall because other costs rise. |
 
@@ -576,7 +577,7 @@ The share of adults who would pay a $400 expense with cash or its equivalent ros
 | Inference limit | Stated intention, not savings. Starts only in 2013, just after a deep recession. No margin of error printed for these points. |
 
 <a id="r2-e027"></a>
-### R2-E027 Debt payments are not unusually high, but missed payments jumped in 2025
+### R2-E027 Debt payments are not unusually high, but missed payments rose in 2025
 
 The median family with debt spent 15.9% of income on payments in 1989, 17.6% in 1998 and 15.4% in 2025. Families 60 or more days late rose from 4.6% in 2019 to 8.2% in 2025.
 
@@ -714,3 +715,23 @@ Average hourly center fees went from 8.22 in 2019 to 21.32 in 2023 (nominal). Th
 | Sensitivity | The CPI for tuition and childcare rose 9.9% over the same years. |
 | Status | not usable |
 | Inference limit | Frame, mode and wording changed. |
+
+<a id="r2-e034"></a>
+### R2-E034 After transfers and taxes, middle income grew faster, and two housing results flip
+
+From 1979 to 2019 average income of the middle three quintiles grew 43% before and 59% after transfers and taxes (CBO). Against the after figure, same-home prices were -1.8% and rent -4.7%, where pretax median household income gives +10.2% and +7.0%. Public list tuition (+170.5%) and new-home prices (+9.0%) still rose faster.
+
+| Field | Value |
+|---|---|
+| Period | 1979-2019 |
+| Unit | percent change in ratio |
+| Denominator | average income of households in the 21st to 80th percentiles, ranked after adjusting for household size |
+| Population | all US households |
+| Deflator | PCE |
+| Sources | S01, S05, S14, S21, S22, S24, S27, S28, S36, S59, S60, S61, S62 |
+| Files | CBO_middle_income_1979_20*, CBO_income_by_quintile_2023, USSTHPI, MSPUS, CUUR0000SEHA_JUL, NCES_D24_330_10_public4yr, DPCERG3A086NBEA, CENSUS_P60286_A2_median_household, MEFAINUSA646N, MEFAINUSA672N, MEHOINUSA672N, MEHOINUSA646N |
+| Rows | years 1979, 2017, 2018 and 2019 |
+| Calculation | cost growth over PCE growth, over CBO real growth; 1979 household median is Census's real value moved to 1979 dollars with the Census deflator implied by family income |
+| Sensitivity | In the same PCE prices the Census household median rose 41.7%, close to CBO's before figure: the tax and transfer step makes the difference. END YEAR: CBO's own earlier editions give the same answer, home prices -1.8% to 2017 and -1.1% to 2018, rent -2.2% and -3.3%. Rounding of the 59% moves the 2019 home price result between -2.2% and -1.5%. NOT TESTABLE AFTER 2019: the 2020 to 2023 editions show middle-group growth only as charts and spreadsheets. To match same-home prices by 2025, middle income after transfers and taxes would have had to rise 104.0% from 1979; for rent, 62.4%. |
+| Status | verified |
+| Inference limit | An average of a wide band, not a median. Dollars are not adjusted for household size; only the ranking is. Income includes employer health premiums and Medicare, and the after figure adds Medicaid at its cost to government, so part of the growth is health spending a family cannot use for rent. State and local taxes are left out. In 2023 the middle quintile averaged about 99,000 before and 91,000 after (2023 dollars, a different edition, not joined). |

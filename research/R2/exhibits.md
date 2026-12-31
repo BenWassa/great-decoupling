@@ -85,6 +85,28 @@ Percent change in the ratio of the cost to each yardstick. Positive means the co
 | New vehicles (CPI) | price index | 2025 | -39.8 | -42.5 | -40.1 | -33.0 | -27.1 |
 | All durables (CPI) | price index | 2025 | -52.4 | -54.4 | -52.5 | -46.9 | -42.3 |
 
+### Against middle income after transfers and taxes, 1979 to 2019
+
+The latest end year for which CBO prints middle-income growth. Results to 2017 and 2018 are in `cost_vs_middle_income.csv`. The 1979 household median in current dollars is derived (definitions, section 3). Last column: does the sign change between pretax household income and CBO's after figure?
+
+| Category | Real growth, PCE | vs household income | vs family income | vs full-time pay | vs CBO before | vs CBO after | Flips? |
+|---|---|---|---|---|---|---|---|
+| House price, repeat-transaction (FHFA) | +56.1 | +10.2 | +4.7 | +20.8 | +9.3 | -1.8 | yes |
+| New-home median price | +73.3 | +22.3 | +16.2 | +34.1 | +21.3 | +9.0 | no |
+| Rent (CPI) | +51.5 | +7.0 | +1.7 | +17.3 | +6.1 | -4.7 | yes |
+| Medical care (CPI) | +150.3 | +76.7 | +67.9 | +93.8 | +75.3 | +57.4 | no |
+| Public 4-year list tuition (NCES) | +330.1 | +203.6 | +188.5 | +232.9 | +201.1 | +170.5 | no |
+| Private 4-year list tuition (NCES) | +244.9 | +143.5 | +131.4 | +167.0 | +141.5 | +116.9 | no |
+| Tuition, school fees and childcare (CPI) | +309.6 | +189.1 | +174.8 | +217.0 | +186.7 | +157.6 | no |
+| Food at home (CPI) | -0.9 | -30.1 | -33.5 | -23.3 | -30.6 | -37.7 | no |
+| Apparel (CPI) | -50.5 | -65.1 | -66.8 | -61.7 | -65.3 | -68.9 | no |
+| New vehicles (CPI) | -39.3 | -57.2 | -59.3 | -53.0 | -57.5 | -61.9 | no |
+| All durables (CPI) | -52.9 | -66.8 | -68.4 | -63.6 | -67.0 | -70.4 | no |
+| Payment, same home (FHFA) | -23.6 | -46.1 | -48.7 | -40.8 | -46.5 | -51.9 | no |
+| Payment, median new home | -15.2 | -40.1 | -43.1 | -34.3 | -40.6 | -46.6 | no |
+
+The family premium has no 1979 value and CBO no 1996 value, so no row is shown. Real premium growth from 1996 to 2019 is 176.5% (total) and 200.3% (worker share).
+
 ## 4. Budget shares, two populations and three groupings
 
 ![Budget shares, middle quintile](exhibits/budget_shares.svg)
@@ -363,6 +385,7 @@ Consumer units of two or more people, by number of earners, 2025 dollars (PCE). 
 | real median household income, 2019 to 2024 | 470 | 1,518 | 2024 USD | not significant at 90% |
 | 2013 questionnaire change (new minus old, same year) | 2,150 | 1,524 | 2024 USD | significant at 90% |
 | 2017 processing change (new minus old, same year) | -290 | 958 | 2024 USD | not significant at 90% |
+| 2013 questionnaire change as a share of the 1984 to 2024 gain | 9.22 | 6.54 | percent | gain taken as fixed; the 2013 jump need not have stayed the same size later |
 | NHES center fee 2001 | 4.42 | 0.22 | constant 2016-17 USD | 1.645 x published SE |
 | NHES center fee 2016 | 7.60 | 0.49 | constant 2016-17 USD | 1.645 x published SE |
 | NHES center fee 2019 | 8.22 | 0.43 | current 2019 USD | 1.645 x published SE |
@@ -383,6 +406,12 @@ Consumer units of two or more people, by number of earners, 2025 dollars (PCE). 
 | CE share change, middle income quintile, transportation | -2.21 | 1.55 | percentage points, first to last year | margin from year-to-year wobble (second differences), not a published SE |
 | CE share change, middle income quintile, def_A_narrow | 9.45 | 1.19 | percentage points, first to last year | margin from year-to-year wobble (second differences), not a published SE |
 | CE share change, middle income quintile, def_B_broad | 8.71 | 1.53 | percentage points, first to last year | margin from year-to-year wobble (second differences), not a published SE |
+| CE share change 2012 to 2022, middle income quintile, food | 0.33 | 0.81 | percentage points | from published BLS standard errors; 0.81 if the parts move together |
+| CE share change 2012 to 2022, middle income quintile, housing | 0.48 | 1.36 | percentage points | from published BLS standard errors; 1.36 if the parts move together |
+| CE share change 2012 to 2022, middle income quintile, clothing | -0.28 | 0.43 | percentage points | from published BLS standard errors; 0.43 if the parts move together |
+| CE share change 2012 to 2022, middle income quintile, transport | -1.67 | 1.42 | percentage points | from published BLS standard errors; 1.42 if the parts move together |
+| CE share change 2012 to 2022, middle income quintile, healthcare | 1.79 | 0.91 | percentage points | from published BLS standard errors; 0.91 if the parts move together |
+| CE share change 2012 to 2022, middle income quintile, A narrow | 1.38 | 1.49 | percentage points | from published BLS standard errors; 1.85 if the parts move together |
 
 ## 11. Peers: real house prices
 

@@ -25,6 +25,9 @@ No single definition is chosen.
 | M4 | Middle income quintile of consumer units | No | ce_shares |
 | M5 | Married couple, oldest child under six | Fixed type, but its members changed | stress test comparison |
 | M6 | Units of two or more people with one or two earners | No | household_types |
+| M7 | CBO's middle three quintiles, average income before and after transfers and taxes | Ranking only | cost_vs_middle_income |
+
+M7 is wider than cash income. Before transfers and taxes it counts wages, employer health premiums and payroll taxes, business and capital income, Social Security and Medicare. After, it adds means-tested transfers such as Medicaid and food benefits and takes off federal taxes. So it must not be the base for a health premium, which is already inside it. It is an average, and prints end points only (1979 to 2017, 2018 and 2019).
 
 Size-adjusted (equivalized) median income is not in the pack: the Census tables are spreadsheets we could not read. Average household size fell from 3.1 to 2.6 between 1970 and 2012, so unadjusted household medians understate growth per person.
 
@@ -33,6 +36,7 @@ Size-adjusted (equivalized) median income is not in the pack: the Census tables 
 - Nominal and real are separate columns. Real base is 2025 unless the column name says otherwise.
 - Three deflators are shown for income: the Census composite (R-CPI-U-RS to 1999, chained CPI after), CPI-U, and PCE. From 1984 to 2025 they give +41.3, +25.9 and +48.9 percent for median household income. The choice of deflator moves the answer by more than 20 points.
 - Cost against income uses nominal over nominal. No deflator is needed.
+- Cost against CBO income: cost growth over PCE growth, over CBO's real growth, same start and end year only. The 1979 household median in current dollars is derived: Census's real value times the Census deflator implied by median family income. The same rule is within 0.1 percent of the published value in every year from 1984 to 2012.
 - CPI components are the July value of each year. House price indexes, new-home prices, homeownership and debt service are averages of four quarters, only when all four exist.
 - Mortgage rates are annual averages: the published annual value to 2011, the mean of the weekly survey after.
 
@@ -76,4 +80,5 @@ Level payment on 80 percent of the median price, 30 years, fixed, at that year's
 
 - Published margins or standard errors are used where printed (income, premiums to 2006, childcare, student debt, state income). Standard errors are multiplied by 1.645 for 90 percent.
 - Change margins are the root sum of squares, which assumes independent samples.
-- The expenditure survey's standard errors come as spreadsheets we could not read. As a stand-in we measure year-to-year wobble from second differences of each share. It is labelled as ours, and it will understate slow method drift.
+- Budget shares, 2012 to 2022: BLS prints standard errors for dollar means. We turn them into share margins with share = N / (N + R), taking the counted items N and the rest R as independent. Sums of items are shown twice: parts independent, and parts moving together.
+- Budget shares, other years: no error figures we could read. As a stand-in we measure year-to-year wobble from second differences of each share. It is labelled as ours, and it will understate slow method drift.

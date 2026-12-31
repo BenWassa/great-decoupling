@@ -58,14 +58,20 @@ def findings():
     X = lambda c, a, b: R.one("cost_vs_income", category=c, start=a, end=b)
     U = {r["item"]: r for r in R.table("uncertainty")}
     HH, MQ = "change_vs_household_income_pct", "middle income quintile"
+    M = lambda c, a=1979, b=2019: R.one("cost_vs_middle_income", category=c, start=a, end=b)
+    Z = lambda y: R.one("income_start_years", start=y)["growth_pct"]
+    WH, WB, WA = "change_vs_household_pct", "change_vs_cbo_before_transfers_taxes_pct", "change_vs_cbo_after_transfers_taxes_pct"
+    HP, RT = "House price, repeat-transaction (FHFA)", "Rent (CPI)"
+    CBO = ", CBO_middle_income_1979_2019"
 
     a, b = I(1984), I(2025)
     u = U["real median household income, 1984 to 2024"]
+    qs = U["2013 questionnaire change as a share of the 1984 to 2024 gain"]
     F("against", "Real median household income rose",
       "Real median household income rose %s%% from 1984 to 2025 (%s to %s in %s, Census deflator)." % (p1(pct(a["hh_median_real2025_census"], b["hh_median_real2025_census"])), n0(a["hh_median_real2025_census"]), n0(b["hh_median_real2025_census"]), S),
       "1984-2025", S, "household", "all US households", "Census composite (R-CPI-U-RS to 1999, C-CPI-U after)", "MEHOINUSA672N, MEHOINUSA646N, CENSUS_P60286_A2_median_household", "years 1984 and 2025", "ratio of the two real medians minus one",
-      "CPI-U gives %s%%, PCE gives %s%%. 1984 to 2024 change is %s plus or minus %s (90%%, 2024 dollars). The 2013 questionnaire change alone raised the level by %s plus or minus %s, about 3%%." % (p1(pct(a["hh_median_real2025_cpiu"], b["hh_median_real2025_cpiu"])), p1(pct(a["hh_median_real2025_pce"], b["hh_median_real2025_pce"])), n0(u["estimate"]), n0(u["margin_90"]), n0(U["2013 questionnaire change (new minus old, same year)"]["estimate"]), n0(U["2013 questionnaire change (new minus old, same year)"]["margin_90"])),
-      "Household size and earners changed. Pre-tax cash income: no taxes, tax credits, or employer health benefits.")
+      "CPI-U gives %s%%, PCE gives %s%%. 1984 to 2024 change is %s plus or minus %s (90%%, 2024 dollars). The 2013 questionnaire change alone raised the level by %s plus or minus %s: about 3%% of the level, or about %.0f%% of the gain (range %.0f to %.0f). START YEAR: growth to 2024 is %s%% from 1984, %s%% from 1973 and %s%% from 1979. Every start from 1973 to 1985 gives between %s%% and %s%%. From 1999 it is %s%%." % (p1(pct(a["hh_median_real2025_cpiu"], b["hh_median_real2025_cpiu"])), p1(pct(a["hh_median_real2025_pce"], b["hh_median_real2025_pce"])), n0(u["estimate"]), n0(u["margin_90"]), n0(U["2013 questionnaire change (new minus old, same year)"]["estimate"]), n0(U["2013 questionnaire change (new minus old, same year)"]["margin_90"]), qs["estimate"], qs["estimate"] - qs["margin_90"], qs["estimate"] + qs["margin_90"], p1(Z(1984)), p1(Z(1973)), p1(Z(1979)), p1(min(map(Z, range(1973, 1986)))), p1(max(map(Z, range(1973, 1986)))), p1(Z(1999))),
+      "Household size and earners changed. Pre-tax cash income: no taxes, tax credits, or employer health benefits. R2-E034 gives the after-tax figure.")
 
     u1, u2, u3 = (U["real median household income, %s" % k] for k in ("1973 to 1993", "1999 to 2014", "2019 to 2024"))
     F("supports", "Long flat stretches inside that rise",
@@ -94,11 +100,11 @@ def findings():
       "Workforce mix changes with recessions (2020 jumped on job losses). Excludes benefits.")
 
     p, q = H(1984), H(2025)
-    F("supports", "Home prices rose faster than income",
-      "Median existing-home price went from %.2f to %.2f times median household income, and new-home price from %.2f to %.2f times, 1984 to 2025. The price of the same homes (FHFA) rose %s%% relative to household income." % (p["existing_price_to_hh_income"], q["existing_price_to_hh_income"], p["new_price_to_hh_income"], q["new_price_to_hh_income"], p1(q["fhfa_to_hh_income_1984_100"] - 100)),
-      "1984-2025", "ratio of nominal values", "median household income", "homes sold; all households", "none needed (both nominal)", "MSPUS, USSTHPI, HUD_USHMC4Q11_EXH9_existing_prices, NAR_existing_home_median_recent, MEHOINUSA646N", "years 1984 and 2025",
+    F("supports", "Home prices rose faster than pretax income",
+      "Median existing-home price went from %.2f to %.2f times median household income, and new-home price from %.2f to %.2f times, 1984 to 2025. The price of the same homes (FHFA) rose %s%% relative to pretax household income. Over 1979 to 2019 that lead was %s%%, and it was %s%% (no lead) against middle income after transfers and taxes." % (p["existing_price_to_hh_income"], q["existing_price_to_hh_income"], p["new_price_to_hh_income"], q["new_price_to_hh_income"], p1(q["fhfa_to_hh_income_1984_100"] - 100), p1(M(HP)[WH]), p1(M(HP)[WA])),
+      "1984-2025; 1979-2019", "ratio of nominal values", "median household income", "homes sold; all households", "none needed (both nominal)", "MSPUS, USSTHPI, HUD_USHMC4Q11_EXH9_existing_prices, NAR_existing_home_median_recent, MEHOINUSA646N" + CBO, "years 1979, 1984, 2019 and 2025",
       "annual average price over annual median income",
-      "With family income: existing %.2f to %.2f, FHFA %s%%. New-home ratio peaked at %.2f in 2021 to 2022 and has eased. No existing-home values for 2012 to 2021 were readable." % (p["existing_price_to_family_income"], q["existing_price_to_family_income"], p1(X("House price, repeat-transaction (FHFA)", 1984, 2025)["change_vs_family_income_pct"], True), max(H(2021)["new_price_to_hh_income"], H(2022)["new_price_to_hh_income"])),
+      "FLIPS WITH TAXES AND THE END YEAR (R2-E034). Much of the lead is recent: FHFA over household income was %s%% from 1984 to 2019. With family income: existing %.2f to %.2f, FHFA %s%%. New-home ratio peaked at %.2f in 2021 to 2022 and has eased. No existing-home values for 2012 to 2021 were readable." % (p1(X(HP, 1984, 2019)[HH], True), p["existing_price_to_family_income"], q["existing_price_to_family_income"], p1(X("House price, repeat-transaction (FHFA)", 1984, 2025)["change_vs_family_income_pct"], True), max(H(2021)["new_price_to_hh_income"], H(2022)["new_price_to_hh_income"])),
       "Buyers are not typical households. New homes changed in size and place. The existing series has a 1989 break (condos added).")
 
     r0 = H(2000)
@@ -125,10 +131,10 @@ def findings():
 
     r1, r2 = X("Rent (CPI)", 1984, 2025), X("Rent (CPI)", 2000, 2025)
     F("mixed", "Rent for the same unit rose about as fast as income",
-      "CPI rent rose %s%% relative to all consumer prices from 1984 to 2025, and %s%% relative to median household income." % (p1(r1["change_vs_cpi_u_pct"]), p1(r1[HH])),
-      "1984-2025", "percent change in ratio", "nominal income or price index", "renter-occupied units, urban US", "relative to income, CPI-U", "CUUR0000SEHA_JUL, MINNFED_CPIU, MEHOINUSA646N", "July 1984 and July 2025; annual income",
+      "CPI rent rose %s%% relative to all consumer prices from 1984 to 2025, and %s%% relative to median pretax household income. Against middle income after transfers and taxes it fell: %s%% from 1979 to 2019." % (p1(r1["change_vs_cpi_u_pct"]), p1(r1[HH]), p1(M(RT)[WA])),
+      "1984-2025", "percent change in ratio", "nominal income or price index", "renter-occupied units, urban US", "relative to income, CPI-U", "CUUR0000SEHA_JUL, MINNFED_CPIU, MEHOINUSA646N" + CBO, "July 1979, 1984, 2019 and 2025; annual income",
       "ratio of ratios",
-      "FLIPS WITH THE INCOME MEASURE: %s%% against family income, %s%% against one full-time worker's pay. From 2000: %s%% against household income. From 2010: %s%%." % (p1(r1["change_vs_family_income_pct"], True), p1(r1["change_vs_median_full_time_earnings_pct"], True), p1(r2[HH], True), p1(X("Rent (CPI)", 2010, 2025)[HH], True)),
+      "FLIPS WITH THE INCOME MEASURE: %s%% against family income, %s%% against one full-time worker's pay (1984 to 2025). From 1979 to 2019: %s%% household, %s%% CBO before transfers and taxes, %s%% after. From 2000: %s%% against household income. From 2010: %s%%." % (p1(r1["change_vs_family_income_pct"], True), p1(r1["change_vs_median_full_time_earnings_pct"], True), p1(M(RT)[WH], True), p1(M(RT)[WB], True), p1(M(RT)[WA], True), p1(r2[HH], True), p1(X("Rent (CPI)", 2010, 2025)[HH], True)),
       "Income is for all households. Renters' own incomes grew differently, which is why the burden data below look worse.")
 
     j = {int(r["year"]): float(r["pct_renters_over_30"]) for r in R.rows("JCHS_renter_burden")}
@@ -146,7 +152,7 @@ def findings():
     st = lambda ar, y: R.one("regional_rent_income", area=ar, year=y)["rent_to_all_household_income_pct"]
     ca, oh = row("regional_price_income", 2025)["ca_hpi_to_income_1984_100"], row("regional_price_income", 2025)["oh_hpi_to_income_1984_100"]
     ups = sum(1 for r in R.table("regional_rent_income", year=2023) if r["rent_to_all_household_income_pct"] > st(r["area"], 1980) and r["area"] != "United States")
-    F("mixed", "The housing squeeze is regional",
+    F("mixed", "Housing costs rose more against income in some states",
       "From 1984 to 2025 same-home prices doubled relative to state median income in California (index %s) and rose about a quarter in Ohio (index %s). Median rent as a share of median household income went from %s%% to %s%% in California and from %s%% to %s%% in Ohio, 1980 to 2023." % (p1(ca), p1(oh), p1(st("California", 1980)), p1(st("California", 2023)), p1(st("Ohio", 1980)), p1(st("Ohio", 2023))),
       "1980-2025", "index, 1984 = 100; percent of income", "state median household income", "all households in the state", "none needed (nominal)", "CASTHPI, OHSTHPI, MEHOINUSCAA646N, MEHOINUSOHA646N, CENSUS_decennial_gross_rent_unadj, CENSUS_S1_state_median_household_income, ACS2023_state_rent_HIdatabook1408, ACS2023_state_income_ACSBR023", "state and year shown",
       "annual average index over income; rent x 12 over income",
@@ -156,17 +162,17 @@ def findings():
     f, ap, v, d = (X(c, 1984, 2025) for c in ("Food at home (CPI)", "Apparel (CPI)", "New vehicles (CPI)", "All durables (CPI)"))
     F("against", "Many goods got cheaper relative to income",
       "Relative to median household income, prices fell %s%% for food at home, %s%% for clothing, %s%% for new vehicles and %s%% for all durables from 1984 to 2025." % tuple(p1(-z[HH]) for z in (f, ap, v, d)),
-      "1984-2025", "percent change in ratio", "median household income", "urban consumers", "relative to nominal income", "CUUR0000SAF11_JUL, CPIAPPNS_JUL, CUUR0000SETA01_JUL, CUUR0000SAD_JUL, MEHOINUSA646N", "July 1984 and July 2025", "ratio of ratios",
-      "Against one worker's pay: food %s%%, clothing %s%%, vehicles %s%%, durables %s%%. Food is roughly unchanged against CPI-U (%s%%), so its fall relative to income is income growth, not cheap food. The sign does not change for any income measure or start year tested." % tuple([p1(z["change_vs_median_full_time_earnings_pct"], True) for z in (f, ap, v, d)] + [p1(f["change_vs_cpi_u_pct"], True)]),
+      "1984-2025", "percent change in ratio", "median household income", "urban consumers", "relative to nominal income", "CUUR0000SAF11_JUL, CPIAPPNS_JUL, CUUR0000SETA01_JUL, CUUR0000SAD_JUL, MEHOINUSA646N" + CBO, "July 1984 and July 2025", "ratio of ratios",
+      "Against one worker's pay: food %s%%, clothing %s%%, vehicles %s%%, durables %s%%. Food is roughly unchanged against CPI-U (%s%%), so its fall relative to income is income growth, not cheap food. The sign does not change for any income measure or start year tested, including income after transfers and taxes (1979 to 2019: food %s%%, clothing %s%%, vehicles %s%%, durables %s%%)." % tuple([p1(z["change_vs_median_full_time_earnings_pct"], True) for z in (f, ap, v, d)] + [p1(f["change_vs_cpi_u_pct"], True)] + [p1(M(c)[WA], True) for c in ("Food at home (CPI)", "Apparel (CPI)", "New vehicles (CPI)", "All durables (CPI)")]),
       "Clothing, vehicle and durable indexes are quality adjusted: sticker prices fell less or rose.")
 
     h0, h1 = row("health_panel", 1996), row("health_panel", 2024)
     kf = lambda y: next(100 * float(r["worker_contribution"]) / float(r["total_premium"]) for r in R.rows("KFF_EHBS_family_text_values") if int(r["year"]) == y)
     F("supports", "Family health premiums rose far faster than income",
       "The average employer family premium went from %s%% to %s%% of median household income from 1996 to 2024. The worker's share of it went from %s to %s in %s." % (p1(h0["total_pct_hh_income"]), p1(h1["total_pct_hh_income"]), n0(h0["worker_real2025_pce"]), n0(h1["worker_real2025_pce"]), S),
-      "1996-2024", "percent of income; " + S, "median household income", "private-sector employees with family coverage", "PCE", "MEPSIC_family_1996_2006, MEPSIC_RF54, MEHOINUSA646N, LEU0252881500A, DPCERG3A086NBEA, KFF_EHBS_family_text_values", "years 1996 and 2024", "premium over income; nominal over PCE",
-      "Most of the rise came before 2013 (%s%% of income). From 2010 to 2023 the total premium grew %s%% relative to income. In weeks of median full-time pay the worker share went from %.1f to %.1f. Worker share of the premium: %s%% to %s%%. KFF, the other main survey, shows a flat worker share: %s%% in 1999 and %s%% in 2026. The largest MEPS standard error through 2006 is %s%% of the worker contribution." % (p1(row("health_panel", 2013)["total_pct_hh_income"]), p1(X("Family premium, total (MEPS-IC)", 2010, 2023)[HH], True), h0["worker_contribution_weeks_of_ft_pay"], h1["worker_contribution_weeks_of_ft_pay"], p1(h0["worker_share_pct"]), p1(h1["worker_share_pct"]), p1(kf(1999)), p1(kf(2026)), p1(max(100 * float(r["ee_family_se"]) / float(r["ee_family"]) for r in R.rows("MEPSIC_family_1996_2006")))),
-      "Only households with employer coverage pay it. Coverage content changed. 2007 was not collected.")
+      "1996-2024", "percent of income; " + S, "median household income", "private-sector employees with family coverage", "PCE", "MEPSIC_family_1996_2006, MEPSIC_RF54, MEHOINUSA646N, LEU0252881500A, DPCERG3A086NBEA, KFF_EHBS_family_text_values" + CBO, "years 1996 and 2024", "premium over income; nominal over PCE",
+      "Most of the rise came before 2013 (%s%% of income). From 2010 to 2023 the total premium grew %s%% relative to income. In weeks of median full-time pay the worker share went from %.1f to %.1f. Worker share of the premium: %s%% to %s%%. KFF, the other main survey, shows a flat worker share: %s%% in 1999 and %s%% in 2026. The largest MEPS standard error through 2006 is %s%% of the worker contribution. No CBO income figure exists for 1996, so the after-tax version cannot be computed. It would not flip: the premium rose %s%% in real terms from 1996 to 2019, and middle income after transfers and taxes rose %s%% over the longer span from 1979." % (p1(row("health_panel", 2013)["total_pct_hh_income"]), p1(X("Family premium, total (MEPS-IC)", 2010, 2023)[HH], True), h0["worker_contribution_weeks_of_ft_pay"], h1["worker_contribution_weeks_of_ft_pay"], p1(h0["worker_share_pct"]), p1(h1["worker_share_pct"]), p1(kf(1999)), p1(kf(2026)), p1(max(100 * float(r["ee_family_se"]) / float(r["ee_family"]) for r in R.rows("MEPSIC_family_1996_2006"))), p1(M("Family premium, total (MEPS-IC)", 1996)["real_growth_pce_pct"]), n0(100 * R.cbo_growth()["after"] - 100)),
+      "Only households with employer coverage pay it. Coverage content changed. 2007 was not collected. Dividing a premium by CBO income would count it twice, because employer premiums are part of CBO income.")
 
     F("against", "Employers pay most of that premium, and it is missing from income",
       "The employer-paid part of the average family premium rose from %s to %s in %s from 1996 to 2024. Cash income measures leave it out." % (n0(h0["total_real2025_pce"] - h0["worker_real2025_pce"]), n0(h1["total_real2025_pce"] - h1["worker_real2025_pce"]), S),
@@ -186,10 +192,10 @@ def findings():
 
     e0, e1, e2 = (row("education_panel", y, "academic_year_start") for y in (1984, 2017, 2023))
     g0, g1 = (row("education_panel", y, "academic_year_start") for y in (2006, 2025))
-    F("mixed", "College list prices soared, then fell; net tuition is lower than in 2006",
+    F("mixed", "College list prices rose, then fell; net tuition is lower than in 2006",
       "Public four-year list tuition rose from %s%% of median family income in 1984-85 to %s%% in 2017-18, then fell to %s%% in 2023-24. Average net tuition after grants fell from %s in 2006-07 to %s in 2025-26 (2025 dollars)." % (p1(e0["public4_list_pct_family_income"]), p1(e1["public4_list_pct_family_income"]), p1(e2["public4_list_pct_family_income"]), n0(float(g0["public4_net_tuition_2025usd"])), n0(float(g1["public4_net_tuition_2025usd"]))),
-      "1984-2025", "percent of income; 2025 dollars", "median family income; student", "public four-year institutions; net price is in-state, full-time, first-time", "none; CPI-U (College Board)", "NCES_D24_330_10_public4yr, COLLEGEBOARD_CP9_CP10_net_price, MEFAINUSA646N", "academic years shown", "list tuition over calendar-year family income",
-      "FLIPS WITH THE CONCEPT: list up, net tuition down. With housing and food, the net price still rose from %s to %s. Net prices before 2006-07 were not available. Private list tuition: %s%% to %s%% of family income." % (n0(float(g0["public4_net_tuition_housing_food_2025usd"])), n0(float(g1["public4_net_tuition_housing_food_2025usd"])), p1(e0["private4_list_pct_family_income"]), p1(e2["private4_list_pct_family_income"])),
+      "1984-2025", "percent of income; 2025 dollars", "median family income; student", "public four-year institutions; net price is in-state, full-time, first-time", "none; CPI-U (College Board)", "NCES_D24_330_10_public4yr, COLLEGEBOARD_CP9_CP10_net_price, MEFAINUSA646N" + CBO, "academic years shown", "list tuition over calendar-year family income",
+      "FLIPS WITH THE CONCEPT: list up, net tuition down. The rise in list tuition does not depend on the income measure: 1979 to 2019 it is %s%% against pretax household income and %s%% against middle income after transfers and taxes. With housing and food, the net price still rose from %s to %s. Net prices before 2006-07 were not available. Private list tuition: %s%% to %s%% of family income." % (p1(M("Public 4-year list tuition (NCES)")[WH], True), p1(M("Public 4-year list tuition (NCES)")[WA], True), n0(float(g0["public4_net_tuition_housing_food_2025usd"])), n0(float(g1["public4_net_tuition_housing_food_2025usd"])), p1(e0["private4_list_pct_family_income"]), p1(e2["private4_list_pct_family_income"])),
       "Averages hide that high-income students pay close to list. Net prices from 2023-24 on are College Board projections.")
 
     b0, b1 = U["bachelor's cumulative debt 1999-2000"], U["bachelor's cumulative debt 2019-20"]
@@ -203,22 +209,24 @@ def findings():
     cc = {(r["segment"], r["year"]): r for r in R.table("childcare_segments") if r["segment"] != "C7"}
     F("supports", "Families that pay for childcare paid more",
       "Working mothers' families that paid for care paid %s a week in 1985 and %s in 2011 (2025 dollars), one unchanged survey." % (n0(cc["C1", 1985]["value_2025usd_cpiu"]), n0(cc["C1", 2011]["value_2025usd_cpiu"])),
-      "1985-2011", S + " per week", "family with a payment", "families with employed mothers and children under 15", "CPI-U", "SIPP_childcare_real2011, SIPP_P7036_TableJ, MINNFED_CPIU", "years 1985 and 2011", "printed real value moved to 2025 dollars",
-      "Later instruments are kept apart. 2011 to 2013: the redesigned SIPP mean jumped %s%% while the CPS mean moved %s%%, so the jump is mostly the questionnaire. Center fees per hour (NHES): %.2f in 2001 to %.2f in 2019, 2025 dollars. NHES 2023 (%.2f nominal) is not used as a trend point. Across all couples with a child under six, including those paying nothing, spending went from %s (1984) to %s (2024)." % (p1(pct(cc["C2", 2011]["value_2025usd_cpiu"], cc["C2r", 2013]["value_2025usd_cpiu"])), p1(pct(cc["C3", 2011]["value_2025usd_cpiu"], cc["C3", 2013]["value_2025usd_cpiu"])), cc["C5", 2001]["value_2025usd_cpiu"], cc["C5", 2019]["value_2025usd_cpiu"], cc["C6", 2023]["value_nominal"], n0(cc["C4-0605", 1984]["value_2025usd_cpiu"]), n0(cc["C4-0605", 2024]["value_2025usd_cpiu"])),
-      "Only about a third of these families paid. Higher spending mixes price, hours, type of care and quality.")
+      "1985-2011", S + " per week", "family with a payment", "families with employed mothers and children under 15", "CPI-U", "SIPP_childcare_real2011, SIPP_P7036_TableJ, SIPP_P70135_Table6, MEHOINUSA646N, MINNFED_CPIU", "years 1985 and 2011", "printed real value moved to 2025 dollars",
+      "Real median household income rose %s%% over the same years with the same price index. Later instruments are kept apart. 2011 to 2013: the redesigned SIPP mean jumped %s%% while the CPS mean moved %s%%, so the jump is mostly the questionnaire. Center fees per hour (NHES): %.2f in 2001 to %.2f in 2019, 2025 dollars. NHES 2023 (%.2f nominal) is not used as a trend point. Across all couples with a child under six, including those paying nothing, spending went from %s (1984) to %s (2024)." % (p1(pct(I(1985)["hh_median_real2025_cpiu"], I(2011)["hh_median_real2025_cpiu"])), p1(pct(cc["C2", 2011]["value_2025usd_cpiu"], cc["C2r", 2013]["value_2025usd_cpiu"])), p1(pct(cc["C3", 2011]["value_2025usd_cpiu"], cc["C3", 2013]["value_2025usd_cpiu"])), cc["C5", 2001]["value_2025usd_cpiu"], cc["C5", 2019]["value_2025usd_cpiu"], cc["C6", 2023]["value_nominal"], n0(cc["C4-0605", 1984]["value_2025usd_cpiu"]), n0(cc["C4-0605", 2024]["value_2025usd_cpiu"])),
+      "Only about a third of these families paid (33.7% in 1985, 31.9% in 2011). Higher spending mixes price, hours, type of care and quality.")
 
     q0, q1 = C(MQ, 1984), C(MQ, 2025)
+    er, e2 = ([r[k] for r in R.table("ce_share_errors", item="A narrow")] for k in ("margin90_low", "margin90_high"))
+    dn = U["CE share change 2012 to 2022, middle income quintile, A narrow"]
     z0, z1 = C("all consumer units", 1984), C("all consumer units", 2024)
     F("supports", "Fixed commitments take a bigger share of the middle budget",
       "For the middle income quintile, shelter, utilities, healthcare, education and childcare together rose from %s%% to %s%% of spending from 1984 to 2025 (narrow definition)." % (p1(q0["def_A_narrow"]), p1(q1["def_A_narrow"])),
-      "1984-2025", "percent of total spending", "average annual expenditures", "consumer units in the middle income quintile", "none needed (shares)", "CXU*LB0104M", "years 1984 and 2025", "sum of components over total",
-      "Broad definition, adding transport and payroll insurance and pensions: %s%% to %s%% (1984 to 2024). Necessities, adding transport and food instead: %s%% to %s%%. Without pension and Social Security payments in the base: %s%% to %s%%. All units, narrow: %s%% to %s%% (2024). About %s points of margin from year-to-year wobble." % (p1(q0["def_B_broad"]), p1(C(MQ, 2024)["def_B_broad"]), p1(q0["def_C_necessities"]), p1(q1["def_C_necessities"]), p1(q0["def_A_share_of_non_pension_spending"]), p1(q1["def_A_share_of_non_pension_spending"]), p1(z0["def_A_narrow"]), p1(z1["def_A_narrow"]), p1(U["CE share change, middle income quintile, def_A_narrow"]["margin_90"])),
-      "A larger share can be choice as well as pressure. The 2014 change in health insurance questions added to health. No published standard errors could be read.")
+      "1984-2025", "percent of total spending", "average annual expenditures", "consumer units in the middle income quintile", "none needed (shares)", "CXU*LB0104M, BLS_CE_standard_errors_middle_quintile", "years 1984 and 2025", "sum of components over total",
+      "Broad definition, adding transport and payroll insurance and pensions: %s%% to %s%% (1984 to 2024). Necessities, adding transport and food instead: %s%% to %s%%. Without pension and Social Security payments in the base: %s%% to %s%%. All units, narrow: %s%% to %s%% (2024). MARGIN: from BLS standard errors, one year's narrow share is known to within %s to %s points (90%%, 2012 to 2022), up to %s if the parts move together. The rise since 1984 is far larger. The rise from 2012 to 2022, %s plus or minus %s, is not significant. Years outside 2012 to 2022 have no error figures we could read; our stand-in from year-to-year wobble is %s for the full change." % (p1(q0["def_B_broad"]), p1(C(MQ, 2024)["def_B_broad"]), p1(q0["def_C_necessities"]), p1(q1["def_C_necessities"]), p1(q0["def_A_share_of_non_pension_spending"]), p1(q1["def_A_share_of_non_pension_spending"]), p1(z0["def_A_narrow"]), p1(z1["def_A_narrow"]), p1(min(er)), p1(max(er)), p1(max(e2)), p1(dn["estimate"]), p1(dn["margin_90"]), p1(U["CE share change, middle income quintile, def_A_narrow"]["margin_90"])),
+      "A larger share can be choice as well as pressure. The 2014 change in health insurance questions added to health. The error formula treats the counted items and the rest of the budget as independent.")
 
     F("against", "Food and clothing shares fell",
       "In the middle quintile's budget, food fell from %s%% to %s%% and clothing from %s%% to %s%% from 1984 to 2025. Transport fell from %s%% to %s%%." % tuple(p1(z) for z in (q0["food"], q1["food"], q0["apparel"], q1["apparel"], q0["transportation"], q1["transportation"])),
-      "1984-2025", "percent of total spending", "average annual expenditures", "consumer units in the middle income quintile", "none needed (shares)", "CXUFOODTOTLLB0104M, CXUAPPARELLB0104M, CXUTRANSLB0104M, CXUTOTALEXPLB0104M", "years 1984 and 2025", "component over total",
-      "In 1972-73 food was 19.3%% and clothing 7.8%% of spending for all units (definitions differ, not joined). Food has edged up since 2007 (%s%%)." % p1(C(MQ, 2007)["food"]),
+      "1984-2025", "percent of total spending", "average annual expenditures", "consumer units in the middle income quintile", "none needed (shares)", "CXUFOODTOTLLB0104M, CXUAPPARELLB0104M, CXUTRANSLB0104M, CXUTOTALEXPLB0104M, BLS_CE_standard_errors_middle_quintile", "years 1984 and 2025", "component over total",
+      "In 1972-73 food was 19.3%% and clothing 7.8%% of spending for all units (definitions differ, not joined). Food has edged up since 2007 (%s%%). One year's food share is known to within %s points or less and clothing within %s (90%%, 2012 to 2022, from BLS standard errors)." % (p1(C(MQ, 2007)["food"]), p1(max(r["margin90_low"] for r in R.table("ce_share_errors", item="food"))), p1(max(r["margin90_low"] for r in R.table("ce_share_errors", item="clothing")))),
       "Shares can fall because other costs rise.")
 
     t85, t24 = T(1985, 1), T(2024, 1)
@@ -264,7 +272,7 @@ def findings():
       "The $400 is not indexed: in 2025 it was worth %s in 2013 dollars, so part of the rise is a smaller test. Flat since 2022. At least doing okay: %d%% in 2013, %d%% in 2021, %d%% in 2025." % (n0(sh(2025)["value_of_400_in_2013usd"]), sh(2013)["shed_doing_okay_pct"], sh(2021)["shed_doing_okay_pct"], sh(2025)["shed_doing_okay_pct"]),
       "Stated intention, not savings. Starts only in 2013, just after a deep recession. No margin of error printed for these points.")
 
-    F("mixed", "Debt payments are not unusually high, but missed payments jumped in 2025",
+    F("mixed", "Debt payments are not unusually high, but missed payments rose in 2025",
       "The median family with debt spent %s%% of income on payments in 1989, %s%% in 1998 and %s%% in 2025. Families 60 or more days late rose from %s%% in 2019 to %s%% in 2025." % (p1(sh(1989)["scf_median_payment_to_income_debtors"]), p1(sh(1998)["scf_median_payment_to_income_debtors"]), p1(sh(2025)["scf_median_payment_to_income_debtors"]), p1(sh(2019)["scf_late_60_days"]), p1(sh(2025)["scf_late_60_days"])),
       "1989-2025", "percent of income; percent of families with debt", "family income; debtor families", "families with debt", "none", "SCF_debt_payment_ratio_1989_1998, SCF_2025_bulletin, TDSP", "years shown", "published values",
       "Aggregate debt service was %s%% of disposable income in 2007 and %s%% in 2025. Families paying over 40%% of income: %s%% in 2019, %s%% in 2025, %s%% in 2013." % (p1(sh(2007)["debt_service_pct_dpi"]), p1(sh(2025)["debt_service_pct_dpi"]), p1(sh(2019)["scf_share_over_40"]), p1(sh(2025)["scf_share_over_40"]), p1(sh(2013)["scf_share_over_40"])),
@@ -309,6 +317,17 @@ def findings():
       "2019-2023", "dollars per hour", "child with paid center care", "families paying for care", "none", "NHES_center_care_hourly", "rows 2019 and 2023", "published values",
       "The CPI for tuition and childcare rose %s%% over the same years." % p1(pct(R.ann("CUUR0000SEEB_JUL")[2019], R.ann("CUUR0000SEEB_JUL")[2023])),
       "Frame, mode and wording changed.", "not usable")
+
+    g, lv = R.cbo_growth(), {r["group"]: r for r in R.rows("CBO_income_by_quintile_2023")}["middle"]
+    hr = pct(R.household_nominal_1979() / pce[1979], R.ann("MEHOINUSA646N")[2019] / pce[2019])
+    PT, NH = "Public 4-year list tuition (NCES)", "New-home median price"
+    F("mixed", "After transfers and taxes, middle income grew faster, and two housing results flip",
+      "From 1979 to 2019 average income of the middle three quintiles grew %s%% before and %s%% after transfers and taxes (CBO). Against the after figure, same-home prices were %s%% and rent %s%%, where pretax median household income gives %s%% and %s%%. Public list tuition (%s%%) and new-home prices (%s%%) still rose faster." % (n0(g["before_printed_pct"]), n0(100 * g["after"] - 100), p1(M(HP)[WA], True), p1(M(RT)[WA], True), p1(M(HP)[WH], True), p1(M(RT)[WH], True), p1(M(PT)[WA], True), p1(M(NH)[WA], True)),
+      "1979-2019", "percent change in ratio", "average income of households in the 21st to 80th percentiles, ranked after adjusting for household size", "all US households", "PCE",
+      "CBO_middle_income_1979_20*, CBO_income_by_quintile_2023, USSTHPI, MSPUS, CUUR0000SEHA_JUL, NCES_D24_330_10_public4yr, DPCERG3A086NBEA, CENSUS_P60286_A2_median_household, MEFAINUSA646N, MEFAINUSA672N, MEHOINUSA672N, MEHOINUSA646N", "years 1979, 2017, 2018 and 2019",
+      "cost growth over PCE growth, over CBO real growth; 1979 household median is Census's real value moved to 1979 dollars with the Census deflator implied by family income",
+      "In the same PCE prices the Census household median rose %s%%, close to CBO's before figure: the tax and transfer step makes the difference. END YEAR: CBO's own earlier editions give the same answer, home prices %s%% to 2017 and %s%% to 2018, rent %s%% and %s%%. Rounding of the 59%% moves the 2019 home price result between %s%% and %s%%. NOT TESTABLE AFTER 2019: the 2020 to 2023 editions show middle-group growth only as charts and spreadsheets. To match same-home prices by 2025, middle income after transfers and taxes would have had to rise %s%% from 1979; for rent, %s%%." % (p1(hr), p1(M(HP, 1979, 2017)[WA], True), p1(M(HP, 1979, 2018)[WA], True), p1(M(RT, 1979, 2017)[WA], True), p1(M(RT, 1979, 2018)[WA], True), p1(M(HP)["after_rounding_low_pct"], True), p1(M(HP)["after_rounding_high_pct"], True), p1(M(HP, 1979, 2025)["real_growth_pce_pct"]), p1(M(RT, 1979, 2025)["real_growth_pce_pct"])),
+      "An average of a wide band, not a median. Dollars are not adjusted for household size; only the ranking is. Income includes employer health premiums and Medicare, and the after figure adds Medicaid at its cost to government, so part of the growth is health spending a family cannot use for rent. State and local taxes are left out. In 2023 the middle quintile averaged about %s,000 before and %s,000 after (2023 dollars, a different edition, not joined)." % (lv["before_transfers_and_taxes_kusd"], lv["after_transfers_and_taxes_kusd"]))
     return out
 
 
@@ -363,6 +382,11 @@ def exhibits():
                 r = max(m, key=lambda z: z["end"])
                 rs.append([c, r["kind"], r["end"]] + [p1(r["change_vs_%s_pct" % k], True) for k in ("household_income", "family_income", "median_full_time_earnings", "cpi_u", "pce")])
         o += md(["Category", "Kind", "End", "vs household income", "vs family income", "vs full-time pay", "vs CPI-U", "vs PCE"], rs)
+    o += ["### Against middle income after transfers and taxes, 1979 to 2019", "", "The latest end year for which CBO prints middle-income growth. Results to 2017 and 2018 are in `cost_vs_middle_income.csv`. The 1979 household median in current dollars is derived (definitions, section 3). Last column: does the sign change between pretax household income and CBO's after figure?", ""]
+    o += md(["Category", "Real growth, PCE", "vs household income", "vs family income", "vs full-time pay", "vs CBO before", "vs CBO after", "Flips?"],
+            [[r["category"]] + [p1(r[k], True) for k in ("real_growth_pce_pct", "change_vs_household_pct", "change_vs_family_pct", "change_vs_full_time_pay_pct", "change_vs_cbo_before_transfers_taxes_pct", "change_vs_cbo_after_transfers_taxes_pct")] + [r["sign_differs_household_vs_cbo_after"]]
+             for r in R.table("cost_vs_middle_income", start=1979, end=2019)])
+    o += ["The family premium has no 1979 value and CBO no 1996 value, so no row is shown. Real premium growth from 1996 to 2019 is %s%% (total) and %s%% (worker share)." % tuple(p1(R.one("cost_vs_middle_income", category="Family premium, " + k, start=1996, end=2019)["real_growth_pce_pct"]) for k in ("total (MEPS-IC)", "worker share (MEPS-IC)")), ""]
     o += ["## 4. Budget shares, two populations and three groupings", "", "![Budget shares, middle quintile](exhibits/budget_shares.svg)", "",
           "A narrow: shelter, utilities, healthcare, education, childcare and other personal services. B broad: A plus transport, personal insurance and pensions. C necessities: A plus transport and food.", ""]
     for grp in ("all consumer units", "middle income quintile"):
@@ -476,7 +500,7 @@ def charts():
     b = [text(64, 84, "Price relative to income", 13, INK, weight="600"), text(484, 84, "Monthly payment relative to income", 13, INK, weight="600")]
     b += lines(L1, 1984, 2025, 25, 175, 25, (64, 100, 280, 250), ticks=tk) + lines(L2, 1984, 2025, 25, 175, 25, (484, 100, 280, 250), ticks=tk)
     b += legend([("Same home (FHFA index)", BLUE), ("Median new home", ORANGE)], 64, 396)
-    c1 = frame(860, 430, "Home prices outran income; payments did not, measured from 1984", "Ratio to median household income, 1984 = 100. Payment assumes 20% down, 30-year fixed rate.", b,
+    c1 = frame(860, 430, "Home prices outran pretax income; payments did not, measured from 1984", "Ratio to median household income, 1984 = 100. Payment assumes 20% down, 30-year fixed rate.", b,
                "Start year matters: mortgage rates averaged 13.88% in 1984. Sources: Census, FHFA, Freddie Mac. File: data/processed/housing_panel.csv")
 
     m = {r["year"]: r for r in R.table("ce_shares", group="middle income quintile")}
@@ -502,7 +526,7 @@ def charts():
             v = r[k]
             b.append('<rect x="%.1f" y="%d" width="%.1f" height="14" rx="3" fill="%s"/>' % (min(sx(0), sx(v)), y + j * 16, abs(sx(v) - sx(0)), c))
             b.append(text(sx(v) + (6 if v > 0 else -6), y + 11 + j * 16, p1(v, True), 11, anchor="start" if v > 0 else "end"))
-    c3 = frame(800, 516, "Costs that outran income, and costs that fell behind it, 1984 to 2023", "Percent change in the ratio of each cost to nominal income", b,
+    c3 = frame(800, 516, "Costs that outran pretax income, and costs that fell behind it, 1984 to 2023", "Percent change in the ratio of each cost to nominal pretax income", b,
                "* Quality-adjusted index: sticker prices fell less. List tuition is before grants. File: data/processed/cost_vs_income.csv")
 
     b = []

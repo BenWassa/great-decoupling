@@ -6,6 +6,7 @@ item,estimate,margin_90,unit,note
 "real median household income, 2019 to 2024",470,1517.7997,2024 USD,not significant at 90%
 "2013 questionnaire change (new minus old, same year)",2150,1524.0948,2024 USD,significant at 90%
 "2017 processing change (new minus old, same year)",-290,958.3199,2024 USD,not significant at 90%
+2013 questionnaire change as a share of the 1984 to 2024 gain,9.2235,6.5384,percent,gain taken as fixed; the 2013 jump need not have stayed the same size later
 NHES center fee 2001,4.42,0.2237,constant 2016-17 USD,1.645 x published SE
 NHES center fee 2016,7.6,0.4886,constant 2016-17 USD,1.645 x published SE
 NHES center fee 2019,8.22,0.4293,current 2019 USD,1.645 x published SE
@@ -43,3 +44,9 @@ bachelor's cumulative debt 2019-20,30500,975.485,"USD, current, borrowers only",
 "CE share change, middle income quintile, transportation",-2.2059,1.552,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
 "CE share change, middle income quintile, def_A_narrow",9.453,1.1866,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
 "CE share change, middle income quintile, def_B_broad",8.7085,1.531,"percentage points, first to last year","margin from year-to-year wobble (second differences), not a published SE"
+"CE share change 2012 to 2022, middle income quintile, food",0.3271,0.8114,percentage points,from published BLS standard errors; 0.81 if the parts move together
+"CE share change 2012 to 2022, middle income quintile, housing",0.4754,1.3614,percentage points,from published BLS standard errors; 1.36 if the parts move together
+"CE share change 2012 to 2022, middle income quintile, clothing",-0.2784,0.4329,percentage points,from published BLS standard errors; 0.43 if the parts move together
+"CE share change 2012 to 2022, middle income quintile, transport",-1.6727,1.4235,percentage points,from published BLS standard errors; 1.42 if the parts move together
+"CE share change 2012 to 2022, middle income quintile, healthcare",1.7859,0.9102,percentage points,from published BLS standard errors; 0.91 if the parts move together
+"CE share change 2012 to 2022, middle income quintile, A narrow",1.3803,1.4907,percentage points,from published BLS standard errors; 1.85 if the parts move together
