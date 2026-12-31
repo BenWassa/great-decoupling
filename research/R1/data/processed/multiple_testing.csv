@@ -1,0 +1,40 @@
+family,n_tests,series,sample,best_year,p_ar1_bootstrap,p_holm,q_benjamini_hochberg
+gap,25,"gap: NFB productivity - median FT men, CPI-U-RS (P60-249)",1960-2013,1973,0.0550,1.0000,0.4325
+gap,25,"gap: NFB productivity - median hourly wage, C-CPI-U",1979-2025,2012,0.0670,1.0000,0.4325
+gap,25,"gap: NFB productivity - median FT men, CPI-U-RS (2021 table)",1960-2021,1973,0.1000,1.0000,0.4325
+gap,25,"gap: NFB productivity - mean comp, CPI-U",1947-2024,1960,0.1030,1.0000,0.4325
+gap,25,"gap: NFB productivity - median hourly wage, PCE",1979-2025,2012,0.1185,1.0000,0.4325
+gap,25,"gap: NFB productivity - mean comp, BLS consumer",1947-2025,1960,0.1385,1.0000,0.4325
+gap,25,"gap: NFB productivity - median FT men, PCE",1960-2022,1973,0.1490,1.0000,0.4325
+gap,25,"gap: NFB productivity - prod/nonsup wage, BLS consumer",1964-2025,2005,0.1645,1.0000,0.4325
+gap,25,"gap: NFB productivity - prod/nonsup wage, PCE",1964-2025,2005,0.1705,1.0000,0.4325
+gap,25,"gap: NFB productivity - median FT men, C-CPI-U",1960-2022,1973,0.1730,1.0000,0.4325
+gap,25,"gap: NFB productivity - median FT men, C-CPI-U, joined",1960-2025,1973,0.2085,1.0000,0.4739
+gap,25,gap: net productivity - typical comp (EPI),1948-2025,1956,0.2825,1.0000,0.5536
+gap,25,"gap: NFB productivity - mean comp, PCE",1947-2025,1957,0.3020,1.0000,0.5536
+gap,25,"gap: NFB productivity - median FT men, output price",1960-2022,1973,0.3100,1.0000,0.5536
+gap,25,"gap: NFB productivity - median FT women, CPI-U-RS (P60-249)",1960-2013,1998,0.3805,1.0000,0.6342
+gap,25,"gap: NFB productivity - median weekly FT, BLS consumer",1979-2025,2012,0.4800,1.0000,0.7500
+gap,25,"gap: business productivity - mean comp, BLS consumer",1947-2025,1982,0.5495,1.0000,0.8081
+gap,25,"gap: NFB productivity - mean comp, output price",1947-2025,2001,0.5865,1.0000,0.8146
+gap,25,"gap from 1960: NFB productivity - mean comp, PCE",1960-2025,1982,0.8315,1.0000,0.9830
+gap,25,"gap from 1960: NFB productivity - mean comp, BLS consumer",1960-2025,1982,0.8470,1.0000,0.9830
+gap,25,"gap: NFB productivity - median FT women, CPI-U-RS (2021 table)",1960-2021,1997,0.8495,1.0000,0.9830
+gap,25,"gap: NFB productivity - median FT women, output price",1960-2022,2001,0.8665,1.0000,0.9830
+gap,25,"gap: NFB productivity - median FT women, C-CPI-U",1960-2022,1997,0.9600,1.0000,0.9830
+gap,25,"gap: NFB productivity - median FT women, PCE",1960-2022,1998,0.9715,1.0000,0.9830
+gap,25,"gap: NFB productivity - median FT women, C-CPI-U, joined",1960-2025,1989,0.9830,1.0000,0.9830
+component,14,component: typical comp (EPI),1948-2025,1972,0.0040,0.0560,0.0315
+component,14,"component: median FT men, CPI-U-RS (P60-249)",1960-2013,1973,0.0045,0.0585,0.0315
+component,14,"component: mean comp, BLS consumer",1947-2025,1968,0.0205,0.2460,0.0588
+component,14,"component: median FT men, C-CPI-U",1960-2022,1973,0.0205,0.2460,0.0588
+component,14,"component: median FT men, PCE",1960-2022,1973,0.0210,0.2460,0.0588
+component,14,"component: mean comp, PCE",1947-2025,1973,0.0460,0.4140,0.1070
+component,14,component: total factor productivity,1948-2025,1973,0.0535,0.4280,0.1070
+component,14,"component: median FT women, CPI-U-RS (P60-249)",1960-2013,1972,0.1635,1.0000,0.2769
+component,14,"component: mean comp, output price",1947-2025,1973,0.1780,1.0000,0.2769
+component,14,component: NFB productivity,1947-2025,1973,0.2040,1.0000,0.2856
+component,14,component from 1960: NFB productivity,1960-2025,1968,0.2890,1.0000,0.3678
+component,14,"component: prod/nonsup wage, PCE",1964-2025,1972,0.4510,1.0000,0.4905
+component,14,"component: median FT women, C-CPI-U",1960-2022,1970,0.4685,1.0000,0.4905
+component,14,"component: median FT women, PCE",1960-2022,1970,0.4905,1.0000,0.4905
