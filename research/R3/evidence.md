@@ -76,7 +76,7 @@ Columns in the tables below are percent of the stated denominator, annual. No de
 
 | Change to 2000, points | From 1948 | From 1970 | From 1979 | From 1980 | Start years that fall, of 44 |
 | --- | --- | --- | --- | --- | --- |
-| BLS nonfarm business, all workers | -1.6 | -1.3 | +0.4 | -0.3 | 21 |
+| BLS nonfarm business, all workers | -1.6 | -1.3 | +0.4 | -0.3 | 20 |
 | Wages only / gross income | -2.6 | -4.9 | -1.8 | -2.1 | 40 |
 | Employees / gross income | +4.1 | -1.8 | -0.6 | -1.1 | 14 |
 | Employees / net income | +7.0 | -0.7 | -0.6 | -1.8 | 12 |
@@ -86,7 +86,7 @@ Columns in the tables below are percent of the stated denominator, annual. No de
 | Corporate, gross | +2.1 | -0.5 | +0.3 | -0.2 | 3 |
 | Corporate, net | +6.8 | +2.2 | +1.8 | +0.6 | 0 |
 | Nonfinancial corporate, gross | +2.8 | -0.1 | +0.3 | -0.2 | 3 |
-| Nonfinancial corporate, net | +7.5 | +2.4 | +1.6 | +0.4 | 0 |
+| Nonfinancial corporate, net | +7.5 | +2.5 | +1.6 | +0.4 | 0 |
 
 - **Status:** verified. **Limit:** two-sided tests, no correction for looking at many start years. Counts of start years overlap and are not independent evidence.
 
