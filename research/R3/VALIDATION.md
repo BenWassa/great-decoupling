@@ -45,6 +45,7 @@ test_second_captures (Checks) ... ok
 test_snapshot_kept (Checks) ... ok
 test_flat_tail_and_flat_start (Formulas) ... ok
 test_imputed_share (Formulas) ... ok
+test_mean_over_needs_every_year (Formulas) ... ok
 test_minimum_wage_is_day_weighted (Formulas) ... ok
 test_quarters_need_all_four (Formulas) ... ok
 test_rule_corporate (Formulas) ... ok
@@ -53,6 +54,10 @@ Giving proprietors the labor share of the rest must return that same share. ... 
 test_straight_line_detection (Formulas) ... ok
 test_compensation_share_2025 (Golden) ... ok
 test_headlines (Golden) ... ok
+test_investment_gross_against_net (Golden) ... ok
+test_peer_labor_share (Golden) ... ok
+test_pinned_ceo_wealth_and_top_shares (Golden)
+CEO ratios were read on two EPI pages. The rest pin the current extracts. A changed value fails ... ok
 test_shares_sum_to_100 (Golden) ... ok
 test_correlation (Statistics) ... ok
 test_hac_is_wider_when_errors_persist (Statistics) ... ok
@@ -62,7 +67,7 @@ test_slope_of_a_line (Statistics) ... ok
 test_zero_lags_is_white (Statistics) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in under 1s
+Ran 24 tests in under 1s
 
 OK
 ```
