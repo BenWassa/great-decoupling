@@ -1,0 +1,16 @@
+component_2019,size_pct_national_income,as_top1_share_of_item_pct,psz_top1_share_of_item_pct,psz_effect_on_as_top1_pp,psz_effect_on_1979_2019_rise_pp,as_reply_low_pp,as_reply_high_pp
+Partnership excess depreciation,2.2,11.4,64.9,1.20,1.1,0.16,0.16
+S-corporation excess depreciation,1.7,28.2,55.8,0.50,0.5,-0.11,-0.11
+Underreported income,4.6,11.4,28.3,0.80,0.2,0.00,0.00
+Pension retirement income,6.7,6.3,10.3,0.30,0.3,0.00,0.10
+Corporate retained earnings,3.1,28.2,33.2,0.20,0.4,-0.05,0.00
+Consumption taxes,6.6,6.8,19.0,0.80,0.5,0.00,0.00
+Government consumption (aftertax),15.7,5.8,15.1,1.50,0.8,-0.40,0.15
+Government deficit (aftertax),-3.6,18.1,15.1,0.10,0.2,0.00,0.00
+"Eight components, PSZ printed total; reply summed",37.1,8.8,22.9,5.2,3.8,-0.40,0.30
+"Total gap in pretax share, PSZ less AS 2024 (PSZ 2026)",,,,5.2,3.8,,
+"Total gap in posttax share, PSZ less AS 2024 (PSZ 2026)",,,,6.3,5.2,,
+Series gap pretax (WID less AS 2024),,,,5.24,3.78,,
+Series gap pretax (WID less AS 2025 update),,,,4.74,3.28,,
+Series gap aftertax (WID less AS 2024),,,,6.31,5.14,,
+Series gap aftertax (WID less AS 2025 update),,,,5.91,4.64,,

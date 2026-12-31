@@ -1,0 +1,5 @@
+year,relative,relative_se,nonrelative,nonrelative_se,center,center_se,dollar_basis,source_table
+2001,2.78,0.167,4.42,0.286,4.42,0.136,constant 2016-17 USD,NCES Digest 2018 table 202.30c
+2016,4.99,0.409,6.54,0.503,7.60,0.297,constant 2016-17 USD,NCES Digest 2018 table 202.30c
+2019,6.05,0.365,7.75,0.513,8.22,0.261,current 2019 USD,NCES 2020-075REV Table 4/C-4
+2023,10.94,1.068,16.16,0.781,21.32,0.514,current 2023 USD,NCES 2024-112 Table A-4/A-S4

@@ -1,13 +1,19 @@
-# Temporary pre-merge reproducibility gate for research PRs #22–#24.
-# This workflow intentionally tests named unmerged research branches against their
-# checked-in frozen fixtures, without moving their contents into main.
-# Update/remove the matrix when research branches are merged or renamed.
-name: Validate independent research branches
+# Offline checks for the R1 to R3 evidence packs, the claim ledger and the brief.
+# Runs whichever packs exist in the checked-out tree, so it works on each pack's
+# pull request and after merge. No network data, no secrets, no packages.
+name: Validate research packs
 
 on:
+  pull_request:
+    paths:
+      - research/**
+      - analysis/**
+      - .github/workflows/research-branch-validation.yml
   push:
     branches: [main]
     paths:
+      - research/**
+      - analysis/**
       - .github/workflows/research-branch-validation.yml
   workflow_dispatch:
 
@@ -16,38 +22,38 @@ permissions:
 
 jobs:
   offline-reproduction:
-    name: ${{ matrix.lane }} / offline source and exhibit checks
+    name: ${{ matrix.lane }} / offline checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - lane: R1
-            ref: research/r1-productivity-compensation
-          - lane: R2
-            ref: research/r2-household-viability
-          - lane: R3
-            ref: research/r3-distribution-evidence
+        lane: [R1, R2, R3, analysis]
     steps:
-      - name: Checkout corresponding research PR branch
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: ${{ matrix.ref }}
           persist-credentials: false
-      - name: Record exact evidence commit
-        shell: bash
+      - name: Record commit
         run: |
-          set -euo pipefail
           git rev-parse HEAD
           python3 --version
-      - name: Execute committed offline validators
-        shell: bash
+      - name: Rebuild from saved extracts and run tests
+        env:
+          LANE: ${{ matrix.lane }}
         run: |
           set -euo pipefail
-          case "${{ matrix.lane }}" in
+          if [ "$LANE" = analysis ]; then
+            home=analysis/claim-ledger.csv
+          else
+            home="research/$LANE"
+          fi
+          if [ ! -e "$home" ]; then
+            echo "::notice::$home is not in this tree. Nothing checked."
+            exit 0
+          fi
+          case "$LANE" in
             R1)
-              python3 research/R1/scripts/r1_analysis.py --offline --out /tmp/gd-r1-offline
+              python3 research/R1/scripts/r1_analysis.py --check
               python3 -m unittest discover -s research/R1/scripts -p 'test_*.py' -v
               ;;
             R2)
@@ -56,14 +62,15 @@ jobs:
               ;;
             R3)
               python3 research/R3/reproduce.py validate
+              python3 -m unittest discover -s research/R3 -p 'test_*.py' -v
               ;;
-            *)
-              echo "Unsupported research lane" >&2
-              exit 2
+            analysis)
+              python3 analysis/check_claims.py
+              python3 -m unittest discover -s analysis -p 'test_*.py' -v
               ;;
           esac
-      - name: State evidence limitations
+      - name: What a pass means
         run: |
-          echo "These tests cover deterministic offline code and committed fixtures only."
-          echo "They do not download full historic source data, replicate survey microdata,"
-          echo "validate source licensing, identify causal effects, or pass research gate #11."
+          echo "The saved extracts are unchanged and every table rebuilds from them."
+          echo "In the analysis lane: every number in the ledger and the brief matches a saved table."
+          echo "It does not compare the extracts with the publishers, judge the wording, or pass a review."

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" role="img" aria-label="Same pay, three price indexes: US output and mean compensation per hour" font-family="system-ui, sans-serif">
+<title>Same pay, three price indexes: US output and mean compensation per hour</title>
+<desc>Index, 1947 = 100, log scale. Annual averages, 1947 to 2025. Mean pay including benefits, not typical pay. Sources R1-S001 to S004, S015.</desc>
+<rect width="860" height="470" fill="#ffffff"/>
+<text x="16.0" y="28.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Same pay, three price indexes: US output and mean compensation per hour</text>
+<text x="16.0" y="48.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Index, 1947 = 100, log scale. Annual averages, 1947 to 2025</text>
+<line x1="56" x2="624" y1="416.0" y2="416.0" stroke="#e4e4e4"/>
+<text x="48.0" y="420.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">100</text>
+<line x1="56" x2="624" y1="334.7" y2="334.7" stroke="#e4e4e4"/>
+<text x="48.0" y="338.7" font-size="11" fill="#666666" text-anchor="end" font-weight="400">150</text>
+<line x1="56" x2="624" y1="276.9" y2="276.9" stroke="#e4e4e4"/>
+<text x="48.0" y="280.9" font-size="11" fill="#666666" text-anchor="end" font-weight="400">200</text>
+<line x1="56" x2="624" y1="195.6" y2="195.6" stroke="#e4e4e4"/>
+<text x="48.0" y="199.6" font-size="11" fill="#666666" text-anchor="end" font-weight="400">300</text>
+<line x1="56" x2="624" y1="137.9" y2="137.9" stroke="#e4e4e4"/>
+<text x="48.0" y="141.9" font-size="11" fill="#666666" text-anchor="end" font-weight="400">400</text>
+<line x1="56" x2="624" y1="74.0" y2="74.0" stroke="#e4e4e4"/>
+<text x="48.0" y="78.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">550</text>
+<text x="77.8" y="434.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1950</text>
+<text x="150.7" y="434.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1960</text>
+<text x="223.5" y="434.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1970</text>
+<text x="296.3" y="434.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1980</text>
+<text x="369.1" y="434.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1990</text>
+<text x="441.9" y="434.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2000</text>
+<text x="514.8" y="434.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2010</text>
+<text x="587.6" y="434.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2020</text>
+<path d="M56.0 416.0 L63.3 411.0 L70.6 404.7 L77.8 391.7 L85.1 386.6 L92.4 382.8 L99.7 377.9 L107.0 374.1 L114.3 365.7 L121.5 366.8 L128.8 361.7 L136.1 357.2 L143.4 350.2 L150.7 347.9 L157.9 341.5 L165.2 332.5 L172.5 325.8 L179.8 320.5 L187.1 314.2 L194.4 307.1 L201.6 303.4 L208.9 296.5 L216.2 296.2 L223.5 293.3 L230.8 285.6 L238.1 278.8 L245.3 272.7 L252.6 276.1 L259.9 270.8 L267.2 264.0 L274.5 260.5 L281.7 257.7 L289.0 258.0 L296.3 258.1 L303.6 255.2 L310.9 256.9 L318.2 248.8 L325.4 244.4 L332.7 240.9 L340.0 235.0 L347.3 234.0 L354.6 230.7 L361.8 228.9 L369.1 225.6 L376.4 222.3 L383.7 213.6 L391.0 213.3 L398.3 211.9 L405.5 209.8 L412.8 205.6 L420.1 201.8 L427.4 195.2 L434.7 187.5 L441.9 181.6 L449.2 176.4 L456.5 168.1 L463.8 160.8 L471.1 154.9 L478.4 150.6 L485.6 148.6 L492.9 145.4 L500.2 142.8 L507.5 134.8 L514.8 128.6 L522.1 128.6 L529.3 126.7 L536.6 125.6 L543.9 123.5 L551.2 121.0 L558.5 119.8 L565.7 116.8 L573.0 114.0 L580.3 109.8 L587.6 99.4 L594.9 94.8 L602.2 97.9 L609.4 93.7 L616.7 87.5 L624.0 82.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"><title>Output per hour|nonfarm business</title></path>
+<circle cx="624.0" cy="82.7" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<line x1="630.0" x2="640.0" y1="82.7" y2="82.7" stroke="#e4e4e4"/>
+<rect x="642" y="77.7" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="658.0" y="86.7" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Output per hour</text>
+<text x="658.0" y="100.7" font-size="11" fill="#666666" text-anchor="start" font-weight="400">nonfarm business</text>
+<path d="M56.0 416.0 L63.3 412.4 L70.6 408.1 L77.8 398.7 L85.1 394.7 L92.4 388.0 L99.7 380.9 L107.0 376.5 L114.3 372.8 L121.5 367.9 L128.8 362.9 L136.1 358.1 L143.4 353.6 L150.7 347.5 L157.9 342.5 L165.2 336.4 L172.5 331.3 L179.8 328.1 L187.1 324.1 L194.4 317.1 L201.6 311.9 L208.9 305.0 L216.2 300.5 L223.5 295.7 L230.8 292.3 L238.1 285.7 L245.3 277.9 L252.6 279.7 L259.9 280.0 L267.2 275.7 L274.5 272.0 L281.7 268.1 L289.0 265.9 L296.3 263.7 L303.6 263.7 L310.9 261.6 L318.2 259.7 L325.4 256.7 L332.7 253.2 L340.0 244.8 L347.3 241.1 L354.6 237.1 L361.8 238.6 L369.1 233.7 L376.4 230.5 L383.7 221.8 L391.0 224.0 L398.3 225.7 L405.5 224.3 L412.8 220.3 L420.1 216.1 L427.4 205.5 L434.7 197.8 L441.9 188.1 L449.2 182.8 L456.5 179.9 L463.8 175.3 L471.1 171.0 L478.4 170.5 L485.6 168.6 L492.9 164.5 L500.2 161.4 L507.5 159.4 L514.8 158.1 L522.1 157.8 L529.3 156.4 L536.6 156.9 L543.9 154.7 L551.2 150.0 L558.5 149.4 L565.7 145.4 L573.0 142.9 L580.3 138.3 L587.6 123.4 L594.9 122.9 L602.2 130.7 L609.4 129.2 L616.7 123.3 L624.0 119.5" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"><title>Mean compensation|output prices</title></path>
+<circle cx="624.0" cy="119.5" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<line x1="630.0" x2="640.0" y1="119.5" y2="119.5" stroke="#e4e4e4"/>
+<rect x="642" y="114.5" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="658.0" y="123.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Mean compensation</text>
+<text x="658.0" y="137.5" font-size="11" fill="#666666" text-anchor="start" font-weight="400">output prices</text>
+<path d="M56.0 416.0 L63.3 410.3 L70.6 403.0 L77.8 393.9 L85.1 390.2 L92.4 383.5 L99.7 375.2 L107.0 370.6 L114.3 364.2 L121.5 356.3 L128.8 351.0 L136.1 348.0 L143.4 343.3 L150.7 338.1 L157.9 333.7 L165.2 328.1 L172.5 323.8 L179.8 321.0 L187.1 317.2 L194.4 310.7 L201.6 304.3 L208.9 297.5 L216.2 293.1 L223.5 288.8 L230.8 285.3 L238.1 279.3 L245.3 275.1 L252.6 276.8 L259.9 273.1 L267.2 268.7 L274.5 265.6 L281.7 262.6 L289.0 261.3 L296.3 261.4 L303.6 260.2 L310.9 257.0 L318.2 256.6 L325.4 255.6 L332.7 252.9 L340.0 246.0 L347.3 244.7 L354.6 242.3 L361.8 245.2 L369.1 242.1 L376.4 239.4 L383.7 232.7 L391.0 235.2 L398.3 237.3 L405.5 236.6 L412.8 234.1 L420.1 229.9 L427.4 220.2 L434.7 214.0 L441.9 205.4 L449.2 200.8 L456.5 198.9 L463.8 195.7 L471.1 191.7 L478.4 190.2 L485.6 188.2 L492.9 185.1 L500.2 184.9 L507.5 181.8 L514.8 181.9 L522.1 182.7 L529.3 181.5 L536.6 182.0 L543.9 179.4 L551.2 173.7 L558.5 173.4 L565.7 169.7 L573.0 167.1 L580.3 162.6 L587.6 149.1 L594.9 147.3 L602.2 152.9 L609.4 151.9 L616.7 147.0 L624.0 143.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round"><title>Mean compensation|PCE prices</title></path>
+<circle cx="624.0" cy="143.6" r="4" fill="#00b894" stroke="#fff" stroke-width="2"/>
+<line x1="630.0" x2="640.0" y1="143.6" y2="151.5" stroke="#e4e4e4"/>
+<rect x="642" y="146.5" width="10" height="10" rx="2" fill="#00b894"/>
+<text x="658.0" y="155.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Mean compensation</text>
+<text x="658.0" y="169.5" font-size="11" fill="#666666" text-anchor="start" font-weight="400">PCE prices</text>
+<path d="M56.0 416.0 L63.3 414.1 L70.6 406.4 L77.8 397.0 L85.1 395.4 L92.4 389.2 L99.7 379.8 L107.0 374.3 L114.3 366.6 L121.5 357.6 L128.8 353.0 L136.1 350.7 L143.4 344.9 L150.7 339.4 L157.9 335.1 L165.2 329.5 L172.5 325.3 L179.8 322.2 L187.1 318.8 L194.4 313.1 L201.6 307.3 L208.9 301.1 L216.2 298.4 L223.5 296.5 L230.8 292.9 L238.1 286.7 L245.3 284.1 L252.6 287.0 L259.9 284.7 L267.2 280.9 L274.5 277.7 L281.7 274.8 L289.0 274.6 L296.3 275.3 L303.6 275.2 L310.9 272.9 L318.2 272.4 L325.4 272.2 L332.7 269.3 L340.0 261.6 L347.3 260.7 L354.6 257.8 L361.8 260.6 L369.1 258.7 L376.4 256.5 L383.7 249.4 L391.0 251.9 L398.3 254.1 L405.5 254.0 L412.8 252.5 L420.1 249.2 L427.4 240.6 L434.7 235.7 L441.9 228.8 L449.2 225.8 L456.5 224.4 L463.8 221.6 L471.1 218.0 L478.4 217.4 L485.6 216.2 L492.9 213.7 L500.2 215.1 L507.5 212.0 L514.8 211.8 L522.1 213.8 L529.3 213.1 L536.6 213.9 L543.9 211.9 L551.2 206.2 L558.5 206.4 L565.7 203.5 L573.0 201.6 L580.3 197.9 L587.6 184.9 L594.9 184.6 L602.2 192.9 L609.4 192.5 L616.7 188.3 L624.0 185.1" fill="none" stroke="#6a4ce2" stroke-width="2" stroke-linejoin="round"><title>Mean compensation|BLS consumer prices</title></path>
+<circle cx="624.0" cy="185.1" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2"/>
+<line x1="630.0" x2="640.0" y1="185.1" y2="185.1" stroke="#e4e4e4"/>
+<rect x="642" y="180.1" width="10" height="10" rx="2" fill="#6a4ce2"/>
+<text x="658.0" y="189.1" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Mean compensation</text>
+<text x="658.0" y="203.1" font-size="11" fill="#666666" text-anchor="start" font-weight="400">BLS consumer prices</text>
+<text x="16.0" y="458.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">Mean pay including benefits, not typical pay. Sources R1-S001 to S004, S015.</text>
+</svg>

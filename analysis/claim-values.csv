@@ -1,0 +1,332 @@
+claim_id,n,kind,printed,what,file,row_filter,column,transformation,decimals
+A01,1,value,158,output per hour,research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=pce & start=1973 & end=2025,productivity_growth_pct,a,0
+A01,2,value,120,"average pay, output prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=nfb_output & start=1973 & end=2025,pay_growth_pct,a,0
+A01,3,value,93,"average pay, PCE prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=pce & start=1973 & end=2025,pay_growth_pct,a,0
+A01,4,value,80,"average pay, chained CPI",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=c_cpi_u_ext & start=1973 & end=2025,pay_growth_pct,a,0
+A01,5,value,64,"average pay, BLS consumer prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=bls_consumer & start=1973 & end=2025,pay_growth_pct,a,0
+A01,6,compare,0.30,"gap, points a year, output prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=nfb_output & start=1973 & end=2025,gap_log_pp_pa,a,2
+A01,7,compare,-0.03,"gap 2010 to 2019, points a year, PCE prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=pce & start=2010 & end=2019,gap_log_pp_pa,a,2
+A01,8,compare,-0.06,"gap 2010 to 2019, points a year, output prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=nfb_output & start=2010 & end=2019,gap_log_pp_pa,a,2
+A01,9,compare,0.87,"gap, points a year, BLS consumer prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=bls_consumer & start=1973 & end=2025,gap_log_pp_pa,a,2
+A02,1,value,0.2,"smallest gap, any start year and index, to 2025",research/R1/data/processed/growth_grid_summary.csv,productivity=nfb_gross & pay=mean_comp_nfb & end=2025,min_gap,min,1
+A02,2,value,1.1,"largest gap, any start year and index, to 2025",research/R1/data/processed/growth_grid_summary.csv,productivity=nfb_gross & pay=mean_comp_nfb & end=2025,max_gap,max,1
+A02,3,value,-0.03,"gap 2010 to 2019, PCE prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=pce & start=2010 & end=2019,gap_log_pp_pa,a,2
+A02,4,value,-0.06,"gap 2010 to 2019, output prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=nfb_output & start=2010 & end=2019,gap_log_pp_pa,a,2
+A02,5,value,0.27,"gap 2010 to 2019, BLS consumer prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=bls_consumer & start=2010 & end=2019,gap_log_pp_pa,a,2
+A02,6,compare,64,start years with a positive gap to 2025 (lowest count over the indexes),research/R1/data/processed/growth_grid_summary.csv,productivity=nfb_gross & pay=mean_comp_nfb & end=2025,n_gap_positive,min,0
+A03,1,value,39,"median hourly wage, PCE prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & deflator=pce & start=1979 & end=2025,pay_growth_pct,a,0
+A03,2,value,30,"median hourly wage, chained CPI",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & deflator=c_cpi_u_ext & start=1979 & end=2025,pay_growth_pct,a,0
+A03,3,value,21,"median hourly wage, BLS consumer prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & deflator=bls_consumer & start=1979 & end=2025,pay_growth_pct,a,0
+A03,4,value,140,output per hour,research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & deflator=pce & start=1979 & end=2025,productivity_growth_pct,a,0
+A03,5,value,1.50,"gap a year, median weekly pay, full-time",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=median_weekly_ft_cps & deflator=bls_consumer & start=1979 & end=2025,gap_log_pp_pa,a,2
+A03,6,value,1.48,"gap a year, median hourly wage",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & deflator=bls_consumer & start=1979 & end=2025,gap_log_pp_pa,a,2
+A03,7,compare,61,"median hourly wage, output prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & deflator=nfb_output & start=1979 & end=2025,pay_growth_pct,a,0
+A03,8,compare,80,"average pay with benefits, PCE prices, same years (the mean, for comparison)",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=mean_comp_nfb & deflator=pce & start=1979 & end=2025,pay_growth_pct,a,0
+A04,1,value,-3,"men, BLS consumer prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=census_ft_men_joined & deflator=bls_consumer & start=1973 & end=2025,pay_growth_pct,a,0
+A04,2,value,7,"men, chained CPI",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=census_ft_men_joined & deflator=c_cpi_u_ext & start=1973 & end=2025,pay_growth_pct,a,0
+A04,3,value,14,"men, PCE prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=census_ft_men_joined & deflator=pce & start=1973 & end=2025,pay_growth_pct,a,0
+A04,4,value,44,"women, BLS consumer prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=census_ft_women_joined & deflator=bls_consumer & start=1973 & end=2025,pay_growth_pct,a,0
+A04,5,value,58,"women, chained CPI",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=census_ft_women_joined & deflator=c_cpi_u_ext & start=1973 & end=2025,pay_growth_pct,a,0
+A04,6,value,69,"women, PCE prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=census_ft_women_joined & deflator=pce & start=1973 & end=2025,pay_growth_pct,a,0
+A04,7,value,158,output per hour,research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=census_ft_men_joined & deflator=pce & start=1973 & end=2025,productivity_growth_pct,a,0
+A05,1,value,32,"typical-worker pay with benefits, EPI",research/R1/data/processed/growth_grid.csv,productivity=total_econ_net_epi & pay=typical_comp_epi & deflator=as_published & start=1973 & end=2025,pay_growth_pct,a,0
+A05,2,value,94,"net output per hour at consumer prices, EPI",research/R1/data/processed/growth_grid.csv,productivity=total_econ_net_epi & pay=typical_comp_epi & deflator=as_published & start=1973 & end=2025,productivity_growth_pct,a,0
+A05,3,compare,0.75,"gap, points a year, from 1973",research/R1/data/processed/growth_grid.csv,productivity=total_econ_net_epi & pay=typical_comp_epi & deflator=as_published & start=1973 & end=2025,gap_log_pp_pa,a,2
+A05,4,compare,0.79,"gap, points a year, from 1979",research/R1/data/processed/growth_grid.csv,productivity=total_econ_net_epi & pay=typical_comp_epi & deflator=as_published & start=1979 & end=2025,gap_log_pp_pa,a,2
+A06,1,value,65,"price part from 1973, BLS consumer prices",research/R1/data/processed/gap_decomposition_mean.csv,start=1973 & end=2025 & deflator=bls_consumer,price_wedge_share_pct,a,0
+A06,2,value,46,"price part from 1973, PCE prices",research/R1/data/processed/gap_decomposition_mean.csv,start=1973 & end=2025 & deflator=pce,price_wedge_share_pct,a,0
+A06,3,value,45,"price part from 2000, BLS consumer prices",research/R1/data/processed/gap_decomposition_mean.csv,start=2000 & end=2025 & deflator=bls_consumer,price_wedge_share_pct,a,0
+A06,4,value,18,"price part from 2000, PCE prices",research/R1/data/processed/gap_decomposition_mean.csv,start=2000 & end=2025 & deflator=pce,price_wedge_share_pct,a,0
+A07,1,value,82,net output per employee hour,research/R1/data/processed/growth_grid.csv,productivity=ndp_per_employee_hour & pay=mean_comp_all_employees & deflator=pce & start=1973 & end=2019,productivity_growth_pct,a,0
+A07,2,value,78,"average pay, PCE prices",research/R1/data/processed/growth_grid.csv,productivity=ndp_per_employee_hour & pay=mean_comp_all_employees & deflator=pce & start=1973 & end=2019,pay_growth_pct,a,0
+A07,3,value,57,"average pay, BLS consumer prices",research/R1/data/processed/growth_grid.csv,productivity=ndp_per_employee_hour & pay=mean_comp_all_employees & deflator=bls_consumer & start=1973 & end=2019,pay_growth_pct,a,0
+A07,4,compare,91,"net output per employee hour, to 2022",research/R1/data/processed/growth_grid.csv,productivity=ndp_per_employee_hour & pay=mean_comp_all_employees & deflator=pce & start=1973 & end=2022,productivity_growth_pct,a,0
+A07,5,compare,85,"average pay, PCE prices, to 2022",research/R1/data/processed/growth_grid.csv,productivity=ndp_per_employee_hour & pay=mean_comp_all_employees & deflator=pce & start=1973 & end=2022,pay_growth_pct,a,0
+A07,6,compare,0.33,"gap, points a year, BLS consumer prices, to 2019",research/R1/data/processed/growth_grid.csv,productivity=ndp_per_employee_hour & pay=mean_comp_all_employees & deflator=bls_consumer & start=1973 & end=2019,gap_log_pp_pa,a,2
+A08,1,value,22,gap series that reach back to 1973,research/R1/data/processed/multiple_testing.csv,test=growth shift & family=gap & sample!~1979-,,count,0
+A08,2,value,0,growth test: series that pass,research/R1/data/processed/multiple_testing.csv,test=growth shift & family=gap & sample!~1979- & p_value<=0.05,,count,0
+A08,3,value,11,"slope test, gap returns to trend: series that pass",research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap returns to trend & family=gap & sample!~1979- & p_value<=0.05,,count,0
+A08,4,value,1,"slope test, gap wanders: series that pass clearly",research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap wanders & family=gap & sample!~1979- & p_value<0.045,,count,0
+A08,5,value,2,"slope test, gap wanders: series that pass, one of them at the line",research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap wanders & family=gap & sample!~1979- & p_value<=0.05,,count,0
+A08,6,value,0,"any gap series, any test, after correction",research/R1/data/processed/multiple_testing.csv,family=gap & p_holm<=0.05,,count,0
+A08,7,year,1968,earliest best year among the 11,research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap returns to trend & family=gap & sample!~1979- & p_value<=0.05,best_year,min,0
+A08,8,year,2000,latest best year among the 11,research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap returns to trend & family=gap & sample!~1979- & p_value<=0.05,best_year,max,0
+A08,9,compare,0.048,"p-value, full-time women, gap wanders",research/R1/data/processed/multiple_testing.csv,"test=slope change & null=gap wanders & series=gap: NFB productivity - median FT women, CPI-U-RS (P60-249)",p_value,a,3
+A09,1,value,6,"versions where 1973 fits best, growth test",research/R1/data/processed/multiple_testing.csv,test=growth shift & family=gap & series~FT men & best_year=1973,,count,0
+A09,2,value,0,"of those, significant",research/R1/data/processed/multiple_testing.csv,test=growth shift & family=gap & series~FT men & p_value<=0.05,,count,0
+A09,3,value,0.055,smallest p-value,research/R1/data/processed/multiple_testing.csv,test=growth shift & family=gap & series~FT men,p_value,min,3
+A09,4,value,0.31,largest p-value,research/R1/data/processed/multiple_testing.csv,test=growth shift & family=gap & series~FT men,p_value,max,2
+A09,5,value,5,"slope test, gap returns to trend: versions that pass",research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap returns to trend & family=gap & series~FT men & p_value<=0.05,,count,0
+A09,6,value,6,versions tested,research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap returns to trend & family=gap & series~FT men,,count,0
+A09,7,value,1,"slope test, gap wanders: versions that pass",research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap wanders & family=gap & series~FT men & p_value<=0.05,,count,0
+A09,8,year,1978,latest best year among the 5,research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap returns to trend & family=gap & series~FT men & p_value<=0.05,best_year,max,0
+A10,1,value,0.7,"average pay, lowest slope",research/R1/data/processed/comovement.csv,productivity=nfb_gross & pay=mean_comp_nfb & sample=1973-2025 & growth_window_years=1,slope,min,1
+A10,2,value,0.8,"average pay, highest slope",research/R1/data/processed/comovement.csv,productivity=nfb_gross & pay=mean_comp_nfb & sample=1973-2025 & growth_window_years=1,slope,max,1
+A10,3,value,0.5,"median hourly wage, lowest slope",research/R1/data/processed/comovement.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & sample=1979-2025 & growth_window_years=1,slope,min,1
+A10,4,value,0.6,"median hourly wage, highest slope",research/R1/data/processed/comovement.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & sample=1979-2025 & growth_window_years=1,slope,max,1
+A10,5,value,0.6,"average pay to 2019, lowest slope",research/R1/data/processed/comovement.csv,productivity=nfb_gross & pay=mean_comp_nfb & sample=1973-2019 & growth_window_years=1,slope,min,1
+A10,6,value,0.4,"median hourly wage to 2019, lowest slope",research/R1/data/processed/comovement.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & sample=1979-2019 & growth_window_years=1,slope,min,1
+A11,1,value,0.05,"gap growth, 1947 to 1973, PCE",research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, PCE & candidate_year=1973",mean_growth_to_year,a,2
+A11,2,value,0.10,"gap growth, 1947 to 1973, output prices",research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, output price & candidate_year=1973",mean_growth_to_year,a,2
+A11,3,value,0.22,"gap growth, 1947 to 1973, BLS consumer prices",research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, BLS consumer & candidate_year=1973",mean_growth_to_year,a,2
+A11,4,value,0.56,"gap growth, 1973 to 2025, PCE",research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, PCE & candidate_year=1973",mean_growth_after_year,a,2
+A11,5,value,0.30,"gap growth, 1973 to 2025, output prices",research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, output price & candidate_year=1973",mean_growth_after_year,a,2
+A11,6,value,0.87,"gap growth, 1973 to 2025, BLS consumer prices",research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, BLS consumer & candidate_year=1973",mean_growth_after_year,a,2
+A11,7,year,1957,first split year compared,research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, PCE & candidate_year>=1957 & candidate_year<=2000",candidate_year,min,0
+A11,8,year,2000,last split year compared,research/R1/data/processed/break_profiles.csv,"series=gap: NFB productivity - mean comp, PCE & candidate_year>=1957 & candidate_year<=2000",candidate_year,max,0
+B01,1,value,41,Census price index,research/R2/data/processed/income_panel.csv,year=1984 ;; year=2025,hh_median_real2025_census,(b/a-1)*100,0
+B01,2,value,26,CPI-U,research/R2/data/processed/income_panel.csv,year=1984 ;; year=2025,hh_median_real2025_cpiu,(b/a-1)*100,0
+B01,3,value,49,PCE prices,research/R2/data/processed/income_panel.csv,year=1984 ;; year=2025,hh_median_real2025_pce,(b/a-1)*100,0
+B01,4,value,39,from 1984 to 2024,research/R2/data/processed/income_start_years.csv,start=1984 & end=2024,growth_pct,a,0
+B01,5,value,35,from 1973 to 2024,research/R2/data/processed/income_start_years.csv,start=1973 & end=2024,growth_pct,a,0
+B01,6,value,16,from 1999 to 2024,research/R2/data/processed/income_start_years.csv,start=1999 & end=2024,growth_pct,a,0
+B02,1,value,550,"change 1973 to 1993, 2024 dollars",research/R2/data/processed/uncertainty.csv,"item=real median household income, 1973 to 1993",estimate,a,0
+B02,2,value,619,its 90% margin,research/R2/data/processed/uncertainty.csv,"item=real median household income, 1973 to 1993",margin_90,a,0
+B02,3,value,"2,920","fall 1999 to 2014, 2024 dollars",research/R2/data/processed/uncertainty.csv,"item=real median household income, 1999 to 2014",estimate,-a,0
+B02,4,value,997,its 90% margin,research/R2/data/processed/uncertainty.csv,"item=real median household income, 1999 to 2014",margin_90,a,0
+B02,5,value,2.8,"family income growth a year, 1953 to 1973",research/R2/data/processed/income_panel.csv,year=1953 ;; year=1973,family_median_real2025_census,((b/a)**(1/20)-1)*100,1
+B02,6,value,0.8,"family income growth a year, 1973 to 2025",research/R2/data/processed/income_panel.csv,year=1973 ;; year=2025,family_median_real2025_census,((b/a)**(1/52)-1)*100,1
+B03,1,value,48,"against median household income, 1984 to 2025",research/R2/data/processed/cost_vs_income.csv,"category=House price, repeat-transaction (FHFA) & start=1984 & end=2025",change_vs_household_income_pct,a,0
+B03,2,value,9.3,"against middle income before taxes and transfers, 1979 to 2019",research/R2/data/processed/cost_vs_middle_income.csv,"category=House price, repeat-transaction (FHFA) & start=1979 & end=2019",change_vs_cbo_before_transfers_taxes_pct,a,1
+B03,3,value,2.4,after federal taxes only,research/R2/data/processed/cost_vs_middle_income.csv,"category=House price, repeat-transaction (FHFA) & start=1979 & end=2019",change_vs_cbo_after_taxes_only_pct,a,1
+B03,4,value,1.8,after transfers and taxes (a fall),research/R2/data/processed/cost_vs_middle_income.csv,"category=House price, repeat-transaction (FHFA) & start=1979 & end=2019",change_vs_cbo_after_transfers_taxes_pct,-a,1
+B03,5,compare,2.1,"after federal taxes only, low end of rounding",research/R2/data/processed/cost_vs_middle_income.csv,"category=House price, repeat-transaction (FHFA) & start=1979 & end=2019",taxes_only_rounding_low_pct,a,1
+B03,6,compare,2.7,"after federal taxes only, high end of rounding",research/R2/data/processed/cost_vs_middle_income.csv,"category=House price, repeat-transaction (FHFA) & start=1979 & end=2019",taxes_only_rounding_high_pct,a,1
+B03,7,compare,-3.6,"against median household income, 2010 to 2019",research/R2/data/processed/cost_vs_income.csv,"category=House price, repeat-transaction (FHFA) & start=2010 & end=2019",change_vs_household_income_pct,a,1
+B04,1,value,36,"payment, existing home, 1984",research/R2/data/processed/housing_panel.csv,year=1984,pay_existing_pct_hh_income,a,0
+B04,2,value,24,"payment, existing home, 2000",research/R2/data/processed/housing_panel.csv,year=2000,pay_existing_pct_hh_income,a,0
+B04,3,value,29,"payment, existing home, 2025",research/R2/data/processed/housing_panel.csv,year=2025,pay_existing_pct_hh_income,a,0
+B04,4,value,71,"down payment, new home, 1984",research/R2/data/processed/housing_panel.csv,year=1984,down20_new_pct_hh_income,a,0
+B04,5,value,95,"down payment, new home, 2025",research/R2/data/processed/housing_panel.csv,year=2025,down20_new_pct_hh_income,a,0
+B04,6,compare,13.88,"average mortgage rate, 1984",research/R2/data/processed/housing_panel.csv,year=1984,mortgage_rate_pct,a,2
+B04,7,compare,6.60,"average mortgage rate, 2025",research/R2/data/processed/housing_panel.csv,year=2025,mortgage_rate_pct,a,2
+B04,8,compare,116,"down payment, new home, 2022",research/R2/data/processed/housing_panel.csv,year=2022,down20_new_pct_hh_income,a,0
+B05,1,value,5.8,"against median household income, from 1984",research/R2/data/processed/cost_vs_income.csv,category=Rent (CPI) & start=1984 & end=2025,change_vs_household_income_pct,a,1
+B05,2,value,13.7,"against median household income, from 2000",research/R2/data/processed/cost_vs_income.csv,category=Rent (CPI) & start=2000 & end=2025,change_vs_household_income_pct,a,1
+B05,3,value,6.1,"against middle income before taxes and transfers, 1979 to 2019",research/R2/data/processed/cost_vs_middle_income.csv,category=Rent (CPI) & start=1979 & end=2019,change_vs_cbo_before_transfers_taxes_pct,a,1
+B05,4,value,0.6,after federal taxes only (a fall),research/R2/data/processed/cost_vs_middle_income.csv,category=Rent (CPI) & start=1979 & end=2019,change_vs_cbo_after_taxes_only_pct,-a,1
+B05,5,value,4.7,after transfers and taxes (a fall),research/R2/data/processed/cost_vs_middle_income.csv,category=Rent (CPI) & start=1979 & end=2019,change_vs_cbo_after_transfers_taxes_pct,-a,1
+B05,6,compare,-1.3,"against median family income, from 1984",research/R2/data/processed/cost_vs_income.csv,category=Rent (CPI) & start=1984 & end=2025,change_vs_family_income_pct,a,1
+B05,7,compare,-1.5,"against median household income, from 2010",research/R2/data/processed/cost_vs_income.csv,category=Rent (CPI) & start=2010 & end=2025,change_vs_household_income_pct,a,1
+B06,1,value,14.0,"total premium, 1996",research/R2/data/processed/health_panel.csv,year=1996,total_pct_hh_income,a,1
+B06,2,value,29.9,"total premium, 2013",research/R2/data/processed/health_panel.csv,year=2013,total_pct_hh_income,a,1
+B06,3,value,29.5,"total premium, 2024",research/R2/data/processed/health_panel.csv,year=2024,total_pct_hh_income,a,1
+B06,4,value,"6,745","employer part, 1996, 2025 dollars",research/R2/data/processed/health_panel.csv,year=1996,total_real2025_pce ;; worker_real2025_pce,a-b,0
+B06,5,value,"17,773","employer part, 2024, 2025 dollars",research/R2/data/processed/health_panel.csv,year=2024,total_real2025_pce ;; worker_real2025_pce,a-b,0
+B06,6,compare,2.6,"worker part, weeks of median full-time pay, 1996",research/R2/data/processed/health_panel.csv,year=1996,worker_contribution_weeks_of_ft_pay,a,1
+B06,7,compare,6.2,"worker part, weeks of median full-time pay, 2024",research/R2/data/processed/health_panel.csv,year=2024,worker_contribution_weeks_of_ft_pay,a,1
+B07,1,value,4.6,"list tuition, 1984",research/R2/data/processed/education_panel.csv,academic_year_start=1984,public4_list_pct_family_income,a,1
+B07,2,value,13.0,"list tuition, 2012",research/R2/data/processed/education_panel.csv,academic_year_start=2012,public4_list_pct_family_income,a,1
+B07,3,value,9.8,"list tuition, 2023",research/R2/data/processed/education_panel.csv,academic_year_start=2023,public4_list_pct_family_income,a,1
+B07,4,value,"4,030","net tuition, 2006",research/R2/data/processed/education_panel.csv,academic_year_start=2006,public4_net_tuition_2025usd,a,0
+B07,5,value,"4,450","net tuition, 2012",research/R2/data/processed/education_panel.csv,academic_year_start=2012,public4_net_tuition_2025usd,a,0
+B07,6,value,"2,300","net tuition, 2025",research/R2/data/processed/education_panel.csv,academic_year_start=2025,public4_net_tuition_2025usd,a,0
+B07,7,compare,"15,280","net price with housing and food, 2006",research/R2/data/processed/education_panel.csv,academic_year_start=2006,public4_net_tuition_housing_food_2025usd,a,0
+B07,8,compare,"16,200","net price with housing and food, 2025",research/R2/data/processed/education_panel.csv,academic_year_start=2025,public4_net_tuition_housing_food_2025usd,a,0
+B08,1,value,120,"average weekly payment, 1985",research/R2/data/processed/childcare_segments.csv,segment=C1 & year=1985,value_2025usd_cpiu,a,0
+B08,2,value,205,"average weekly payment, 2011",research/R2/data/processed/childcare_segments.csv,segment=C1 & year=2011,value_2025usd_cpiu,a,0
+B08,3,value,1.4,"median household income, 1985 to 2011",research/R2/data/processed/income_panel.csv,year=1985 ;; year=2011,hh_median_real2025_cpiu,(b/a-1)*100,1
+B09,1,value,22,food at home,research/R2/data/processed/cost_vs_income.csv,category=Food at home (CPI) & start=1984 & end=2025,change_vs_household_income_pct,-a,0
+B09,2,value,67,clothing,research/R2/data/processed/cost_vs_income.csv,category=Apparel (CPI) & start=1984 & end=2025,change_vs_household_income_pct,-a,0
+B09,3,value,55,new vehicles,research/R2/data/processed/cost_vs_income.csv,category=New vehicles (CPI) & start=1984 & end=2025,change_vs_household_income_pct,-a,0
+B09,4,value,70,all durable goods,research/R2/data/processed/cost_vs_income.csv,category=All durables (CPI) & start=1984 & end=2025,change_vs_household_income_pct,-a,0
+B09,5,compare,17,"food at home, against median full-time pay",research/R2/data/processed/cost_vs_income.csv,category=Food at home (CPI) & start=1984 & end=2025,change_vs_median_full_time_earnings_pct,-a,0
+B09,6,compare,65,"clothing, against median full-time pay",research/R2/data/processed/cost_vs_income.csv,category=Apparel (CPI) & start=1984 & end=2025,change_vs_median_full_time_earnings_pct,-a,0
+B09,7,compare,53,"new vehicles, against median full-time pay",research/R2/data/processed/cost_vs_income.csv,category=New vehicles (CPI) & start=1984 & end=2025,change_vs_median_full_time_earnings_pct,-a,0
+B09,8,compare,68,"durables, against median full-time pay",research/R2/data/processed/cost_vs_income.csv,category=All durables (CPI) & start=1984 & end=2025,change_vs_median_full_time_earnings_pct,-a,0
+B10,1,value,31,"narrow commitments, 1984",research/R2/data/processed/ce_shares.csv,group=middle income quintile & year=1984,def_A_narrow,a,0
+B10,2,value,40,"narrow commitments, 2025",research/R2/data/processed/ce_shares.csv,group=middle income quintile & year=2025,def_A_narrow,a,0
+B10,3,value,16,"food, 1984",research/R2/data/processed/ce_shares.csv,group=middle income quintile & year=1984,food,a,0
+B10,4,value,14,"food, 2025",research/R2/data/processed/ce_shares.csv,group=middle income quintile & year=2025,food,a,0
+B10,5,value,6.5,"clothing, 1984",research/R2/data/processed/ce_shares.csv,group=middle income quintile & year=1984,apparel,a,1
+B10,6,value,2.2,"clothing, 2025",research/R2/data/processed/ce_shares.csv,group=middle income quintile & year=2025,apparel,a,1
+B10,7,value,1.4,rise 2012 to 2022,research/R2/data/processed/uncertainty.csv,"item=CE share change 2012 to 2022, middle income quintile, A narrow",estimate,a,1
+B10,8,value,1.5,its 90% margin,research/R2/data/processed/uncertainty.csv,"item=CE share change 2012 to 2022, middle income quintile, A narrow",margin_90,a,1
+B10,9,compare,58,"broad commitments, 1984",research/R2/data/processed/ce_shares.csv,group=middle income quintile & year=1984,def_B_broad,a,0
+B10,10,compare,67,"broad commitments, 2024",research/R2/data/processed/ce_shares.csv,group=middle income quintile & year=2024,def_B_broad,a,0
+B11,1,value,40.4,"weeks of pay, 1985",research/R2/data/processed/stress_test.csv,year=1985 & case=base & earners=1 & earnings_basis=all,basket_weeks_of_median_ft_pay,a,1
+B11,2,value,44.0,"weeks of pay, 2024",research/R2/data/processed/stress_test.csv,year=2024 & case=base & earners=1 & earnings_basis=all,basket_weeks_of_median_ft_pay,a,1
+B11,3,value,9.0,"left after tax and basics, 1985",research/R2/data/processed/stress_test.csv,year=1985 & case=base & earners=1 & earnings_basis=all,margin_pct_after_tax,a,1
+B11,4,value,1.8,"left after tax and basics, 1990",research/R2/data/processed/stress_test.csv,year=1990 & case=base & earners=1 & earnings_basis=all,margin_pct_after_tax,a,1
+B11,5,value,9.1,"left after tax and basics, 2000",research/R2/data/processed/stress_test.csv,year=2000 & case=base & earners=1 & earnings_basis=all,margin_pct_after_tax,a,1
+B11,6,value,15.7,"left after tax and basics, 2019",research/R2/data/processed/stress_test.csv,year=2019 & case=base & earners=1 & earnings_basis=all,margin_pct_after_tax,a,1
+B11,7,value,10.4,"left after tax and basics, 2024",research/R2/data/processed/stress_test.csv,year=2024 & case=base & earners=1 & earnings_basis=all,margin_pct_after_tax,a,1
+B12,1,value,50,2013,research/R2/data/processed/resilience_panel.csv,year=2013,shed_400_cash_pct,a,0
+B12,2,value,68,2021,research/R2/data/processed/resilience_panel.csv,year=2021,shed_400_cash_pct,a,0
+B12,3,value,63,2025,research/R2/data/processed/resilience_panel.csv,year=2025,shed_400_cash_pct,a,0
+B12,4,value,290,"value of $400 in 2013 dollars, 2025",research/R2/data/processed/resilience_panel.csv,year=2025,value_of_400_in_2013usd,a,0
+B13,1,value,6.9,"late, 2013",research/R2/data/processed/resilience_panel.csv,year=2013,scf_late_60_days,a,1
+B13,2,value,4.6,"late, 2019",research/R2/data/processed/resilience_panel.csv,year=2019,scf_late_60_days,a,1
+B13,3,value,8.2,"late, 2025",research/R2/data/processed/resilience_panel.csv,year=2025,scf_late_60_days,a,1
+B13,4,value,15.9,"median payment share, 1989",research/R2/data/processed/resilience_panel.csv,year=1989,scf_median_payment_to_income_debtors,a,1
+B13,5,value,15.4,"median payment share, 2025",research/R2/data/processed/resilience_panel.csv,year=2025,scf_median_payment_to_income_debtors,a,1
+B13,6,value,17.6,"median payment share, 1998",research/R2/data/processed/resilience_panel.csv,year=1998,scf_median_payment_to_income_debtors,a,1
+C01,1,value,16,definitions that reach 2025,research/R3/data/processed/labor_share_changes.csv,start=2000 & end=2025,,count,0
+C01,2,value,4.6,smallest fall,research/R3/data/processed/labor_share_changes.csv,start=2000 & end=2025,change_pp,-max,1
+C01,3,value,11.4,largest fall,research/R3/data/processed/labor_share_changes.csv,start=2000 & end=2025,change_pp,-min,1
+C01,4,value,63.1,"BLS nonfarm business, 2000",research/R3/data/processed/labor_share_annual.csv,year=2000,bls_nfb_all,a,1
+C01,5,value,54.6,"BLS nonfarm business, 2025",research/R3/data/processed/labor_share_annual.csv,year=2025,bls_nfb_all,a,1
+C01,6,value,1,"strict test, small-sample version: definitions that pass",research/R3/data/processed/labor_share_trend_tests.csv,start=2000 & end=2025 & p_mean_change_small_sample<=0.05,,count,0
+C01,7,value,2,"strict test, normal version: definitions that pass",research/R3/data/processed/labor_share_trend_tests.csv,start=2000 & end=2025 & p_mean_change<=0.05,,count,0
+C01,8,value,16,definitions tested,research/R3/data/processed/labor_share_trend_tests.csv,start=2000 & end=2025,,count,0
+C01,9,compare,2.6,smallest fall to 2019 (definitions that reach 2025),research/R3/data/processed/labor_share_changes.csv,definition=comp_ndi & start=2000 & end=2019,change_pp,-a,1
+C01,10,compare,6.9,largest fall to 2019,research/R3/data/processed/labor_share_changes.csv,start=2000 & end=2019,change_pp,-min,1
+C01,11,compare,26,years in the test,research/R3/data/processed/labor_share_trend_tests.csv,definition=bls_nfb_all & start=2000 & end=2025,n,a,0
+C02,1,value,1.6,"BLS nonfarm business, 1948 to 2000 (a fall)",research/R3/data/processed/labor_share_changes.csv,definition=bls_nfb_all & start=1948 & end=2000,change_pp,-a,1
+C02,2,value,7.5,"nonfinancial corporate, net, 1948 to 2000",research/R3/data/processed/labor_share_changes.csv,definition=nfc_nva & start=1948 & end=2000,change_pp,a,1
+C02,3,value,-1.3,"BLS nonfarm business, 1970 to 2000",research/R3/data/processed/labor_share_all_start_years.csv,definition=bls_nfb_all & start=1970 & end=2000,change_pp,a,1
+C02,4,value,2.5,"nonfinancial corporate, net, 1970 to 2000",research/R3/data/processed/labor_share_all_start_years.csv,definition=nfc_nva & start=1970 & end=2000,change_pp,a,1
+C03,1,value,57.2,"employee pay, 1979",research/R3/data/processed/gdi_shares.csv,year=1979,compensation,a,1
+C03,2,value,56.6,"employee pay, 2000",research/R3/data/processed/gdi_shares.csv,year=2000,compensation,a,1
+C03,3,value,50.9,"employee pay, 2025",research/R3/data/processed/gdi_shares.csv,year=2025,compensation,a,1
+C03,4,value,5.2,"after-tax profit, 1979",research/R3/data/processed/gdi_shares.csv,year=1979,net_dividends ;; undistributed_profit,a+b,1
+C03,5,value,4.3,"after-tax profit, 2000",research/R3/data/processed/gdi_shares.csv,year=2000,net_dividends ;; undistributed_profit,a+b,1
+C03,6,value,9.3,"after-tax profit, 2025",research/R3/data/processed/gdi_shares.csv,year=2025,net_dividends ;; undistributed_profit,a+b,1
+C03,7,compare,14.6,"depreciation, 2000",research/R3/data/processed/gdi_shares.csv,year=2000,consumption_of_fixed_capital,a,1
+C03,8,compare,16.4,"depreciation, 2025",research/R3/data/processed/gdi_shares.csv,year=2025,consumption_of_fixed_capital,a,1
+C04,1,value,8.2,"World Inequality Database, 1979 to 2019",research/R3/data/processed/income_top1_all_start_years.csv,start_year=1979,wid_top1_pretax_change_to_2019_pp,a,1
+C04,2,value,4.9,"Auten and Splinter, 1979 to 2019",research/R3/data/processed/income_top1_all_start_years.csv,start_year=1979,as25_top1_pretax_change_to_2019_pp,a,1
+C04,3,value,6.9,"CBO, 1979 to 2019",research/R3/data/processed/income_top1_all_start_years.csv,start_year=1979,cbo_top1_before_change_to_2019_pp,a,1
+C04,4,value,1.7,"World Inequality Database, 2000 to 2019",research/R3/data/processed/income_top1_all_start_years.csv,start_year=2000,wid_top1_pretax_change_to_2019_pp,a,1
+C04,5,value,0.9,"Auten and Splinter, 2000 to 2019",research/R3/data/processed/income_top1_all_start_years.csv,start_year=2000,as25_top1_pretax_change_to_2019_pp,a,1
+C04,6,value,-1.7,"CBO, 2000 to 2019",research/R3/data/processed/income_top1_all_start_years.csv,start_year=2000,cbo_top1_before_change_to_2019_pp,a,1
+C04,7,compare,20.7,"World Inequality Database, share in 2022",research/R3/data/processed/income_concentration.csv,year=2022,wid_top1_pretax,a,1
+C04,8,compare,15.5,"Auten and Splinter, share in 2022, preliminary",research/R3/data/processed/income_concentration.csv,year=2022,as25_top1_pretax,a,1
+C05,1,value,6.5,"World Inequality Database, 1979 to 2019",research/R3/data/processed/income_top1_all_start_years.csv,start_year=1979,wid_top1_posttax_change_to_2019_pp,a,1
+C05,2,value,1.9,"Auten and Splinter, 1979 to 2019",research/R3/data/processed/income_top1_all_start_years.csv,start_year=1979,as25_top1_aftertax_change_to_2019_pp,a,1
+C05,3,value,5.8,"World Inequality Database, 1979 to 2022",research/R3/data/processed/income_concentration.csv,year=1979 ;; year=2022,wid_top1_posttax,b-a,1
+C05,4,value,3.0,"Auten and Splinter, 1979 to 2022",research/R3/data/processed/income_concentration.csv,year=1979 ;; year=2022,as25_top1_aftertax,b-a,1
+C06,1,value,22.8,"Fed accounts, 1990",research/R3/data/processed/wealth_shares.csv,year=1990,dfa_top1,a,1
+C06,2,value,27.3,"Fed accounts, 1998",research/R3/data/processed/wealth_shares.csv,year=1998,dfa_top1,a,1
+C06,3,value,30.6,"Fed accounts, 2017, the highest yearly average",research/R3/data/processed/wealth_shares.csv,year>=1989,dfa_top1,max,1
+C06,4,value,28.2,"Fed accounts, 2025",research/R3/data/processed/wealth_shares.csv,year=2025,dfa_top1,a,1
+C06,5,value,32.5,"second quarter of 2026, September release",research/R3/data/processed/wealth_dfa_vintage_revisions.csv,measure=top1_net_worth_share & period=2026Q2,old_value,a,1
+C06,6,value,29.1,"second quarter of 2026, December release",research/R3/data/processed/wealth_dfa_vintage_revisions.csv,measure=top1_net_worth_share & period=2026Q2,new_value,a,1
+C06,7,year,2017,year of the highest yearly average,research/R3/data/processed/wealth_shares.csv,dfa_top1=30.60,year,a,0
+C06,8,compare,3.4,"size of that revision, points",research/R3/data/processed/wealth_dfa_vintage_revisions.csv,measure=top1_net_worth_share & period=2026Q2,revision_pp,-a,1
+C06,9,compare,21.8,"World Inequality Database, 1978",research/R3/data/processed/wealth_shares.csv,year=1978,wid_top1,a,1
+C06,10,compare,34.8,"World Inequality Database, 2023",research/R3/data/processed/wealth_shares.csv,year=2023,wid_top1,a,1
+C07,1,value,21,"options as exercised, 1965",research/R3/data/processed/ceo_pay_ratios.csv,year=1965,epi_realized,a,0
+C07,2,value,60,"options as exercised, 1989",research/R3/data/processed/ceo_pay_ratios.csv,year=1989,epi_realized,a,0
+C07,3,value,380,"options as exercised, 2000",research/R3/data/processed/ceo_pay_ratios.csv,year=2000,epi_realized,a,0
+C07,4,value,408,"options as exercised, 2021",research/R3/data/processed/ceo_pay_ratios.csv,year=2021,epi_realized,a,0
+C07,5,value,325,"options as exercised, 2025",research/R3/data/processed/ceo_pay_ratios.csv,year=2025,epi_realized,a,0
+C07,6,value,15,"options as awarded, 1965",research/R3/data/processed/ceo_pay_ratios.csv,year=1965,epi_granted,a,0
+C07,7,value,45,"options as awarded, 1989",research/R3/data/processed/ceo_pay_ratios.csv,year=1989,epi_granted,a,0
+C07,8,value,393,"options as awarded, 2000",research/R3/data/processed/ceo_pay_ratios.csv,year=2000,epi_granted,a,0
+C07,9,value,273,"options as awarded, 2021",research/R3/data/processed/ceo_pay_ratios.csv,year=2021,epi_granted,a,0
+C07,10,value,247,"options as awarded, 2025",research/R3/data/processed/ceo_pay_ratios.csv,year=2025,epi_granted,a,0
+C08,1,value,34,1946 to 1981,research/R3/data/processed/corporate_payout_periods.csv,from=1946 & to=1981,net_payout_pct_profit,a,0
+C08,2,value,89,1983 to 2025,research/R3/data/processed/corporate_payout_periods.csv,from=1983 & to=2025,net_payout_pct_profit,a,0
+C08,3,compare,79,1983 to 2000,research/R3/data/processed/corporate_payout_periods.csv,from=1983 & to=2000,net_payout_pct_profit,a,0
+C08,4,compare,95,2001 to 2019,research/R3/data/processed/corporate_payout_periods.csv,from=2001 & to=2019,net_payout_pct_profit,a,0
+C08,5,compare,84,2020 to 2025,research/R3/data/processed/corporate_payout_periods.csv,from=2020 & to=2025,net_payout_pct_profit,a,0
+C09,1,value,11.9,"gross, 1960 to 1981",research/R3/data/processed/investment_periods.csv,from=1960 & to=1981,nonres_gross_pct_gdp,a,1
+C09,2,value,13.1,"gross, 1983 to 2025",research/R3/data/processed/investment_periods.csv,from=1983 & to=2025,nonres_gross_pct_gdp,a,1
+C09,3,value,4.2,"net, 1960 to 1981",research/R3/data/processed/investment_periods.csv,from=1960 & to=1981,nonres_net_pct_gdp,a,1
+C09,4,value,3.0,"net, 1983 to 2025",research/R3/data/processed/investment_periods.csv,from=1983 & to=2025,nonres_net_pct_gdp,a,1
+C09,5,value,50,start years from which net ends lower,research/R3/data/processed/investment_start_year_summary.csv,measure=nonres_net & end=2025,end_below_start,a,0
+C09,6,value,70,start years tested,research/R3/data/processed/investment_start_year_summary.csv,measure=nonres_net & end=2025,start_years_tested,a,0
+C10,1,value,20.1,"all, 1983",research/R3/data/processed/institutions_annual.csv,year=1983,union_cps_all,a,1
+C10,2,value,10.0,"all, 2025",research/R3/data/processed/institutions_annual.csv,year=2025,union_cps_all,a,1
+C10,3,value,16.5,"private sector, 1983",research/R3/data/processed/institutions_annual.csv,year=1983,union_cps_private,a,1
+C10,4,value,5.9,"private sector, 2025",research/R3/data/processed/institutions_annual.csv,year=2025,union_cps_private,a,1
+C10,5,value,34.7,"older series, 1954",research/R3/data/processed/institutions_annual.csv,year=1954,union_nonag_crs,a,1
+C10,6,compare,36.7,"public sector, 1983",research/R3/data/processed/institutions_annual.csv,year=1983,union_cps_public,a,1
+C10,7,compare,32.9,"public sector, 2025",research/R3/data/processed/institutions_annual.csv,year=2025,union_cps_public,a,1
+C11,1,value,70,"top rate in law, 1979",research/R3/data/processed/institutions_annual.csv,year=1979,top_individual_rate,a,0
+C11,2,value,37,"top rate in law, 2023",research/R3/data/processed/institutions_annual.csv,year=2023,top_individual_rate,a,0
+C12,1,value,4.5,"US, 2000 to 2019, Penn World Table",research/R3/data/processed/peer_labor_share_start_years.csv,start=2000 & end=2019,usa_change_pp,-a,1
+C12,2,value,3.3,"US, 1980 to 2019, Penn World Table",research/R3/data/processed/peer_labor_share_start_years.csv,start=1980 & end=2019,usa_change_pp,-a,1
+C12,3,value,7.4,"France, 1980 to 2019, Penn World Table",research/R3/data/processed/peer_labor_share_start_years.csv,start=1980 & end=2019,fra_change_pp,-a,1
+C12,4,value,4.0,"US, OECD",research/R3/data/processed/peer_labor_share_sources.csv,source=OECD 2017 & measure=total_economy & country=USA,change_pp,-a,1
+C12,5,value,5.3,"Canada, OECD",research/R3/data/processed/peer_labor_share_sources.csv,source=OECD 2017 & measure=total_economy & country=CAN,change_pp,-a,1
+C12,6,value,6.1,"Japan, OECD",research/R3/data/processed/peer_labor_share_sources.csv,source=OECD 2017 & measure=total_economy & country=JPN,change_pp,-a,1
+C12,7,compare,1,"US rank by size of fall, 2000 to 2019",research/R3/data/processed/peer_labor_share_start_years.csv,start=2000 & end=2019,us_rank_1_is_largest_fall,a,0
+X01,1,compare,0,growth test: series that pass,research/R1/data/processed/multiple_testing.csv,test=growth shift & family=gap & sample!~1979- & p_value<=0.05,,count,0
+X01,2,compare,22,gap series that reach back to 1973,research/R1/data/processed/multiple_testing.csv,test=growth shift & family=gap & sample!~1979-,,count,0
+X01,3,compare,1968,earliest best year among the series that pass the slope test,research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap returns to trend & family=gap & sample!~1979- & p_value<=0.05,best_year,min,0
+X01,4,compare,2000,latest best year among them,research/R1/data/processed/multiple_testing.csv,test=slope change & null=gap returns to trend & family=gap & sample!~1979- & p_value<=0.05,best_year,max,0
+X02,1,compare,11.9,"gross, 1960 to 1981",research/R3/data/processed/investment_periods.csv,from=1960 & to=1981,nonres_gross_pct_gdp,a,1
+X02,2,compare,13.1,"gross, 1983 to 2025",research/R3/data/processed/investment_periods.csv,from=1983 & to=2025,nonres_gross_pct_gdp,a,1
+X02,3,compare,4.2,"net, 1960 to 1981",research/R3/data/processed/investment_periods.csv,from=1960 & to=1981,nonres_net_pct_gdp,a,1
+X02,4,compare,3.0,"net, 1983 to 2025",research/R3/data/processed/investment_periods.csv,from=1983 & to=2025,nonres_net_pct_gdp,a,1
+X03,1,compare,11.9,"gross, 1960 to 1981",research/R3/data/processed/investment_periods.csv,from=1960 & to=1981,nonres_gross_pct_gdp,a,1
+X03,2,compare,13.1,"gross, 1983 to 2025",research/R3/data/processed/investment_periods.csv,from=1983 & to=2025,nonres_gross_pct_gdp,a,1
+X03,3,compare,4.2,"net, 1960 to 1981",research/R3/data/processed/investment_periods.csv,from=1960 & to=1981,nonres_net_pct_gdp,a,1
+X03,4,compare,3.0,"net, 1983 to 2025",research/R3/data/processed/investment_periods.csv,from=1983 & to=2025,nonres_net_pct_gdp,a,1
+X04,1,compare,22,food at home,research/R2/data/processed/cost_vs_income.csv,category=Food at home (CPI) & start=1984 & end=2025,change_vs_household_income_pct,-a,0
+X04,2,compare,67,clothing,research/R2/data/processed/cost_vs_income.csv,category=Apparel (CPI) & start=1984 & end=2025,change_vs_household_income_pct,-a,0
+X04,3,compare,70,all durable goods,research/R2/data/processed/cost_vs_income.csv,category=All durables (CPI) & start=1984 & end=2025,change_vs_household_income_pct,-a,0
+X05,1,compare,14.0,"total premium, 1996",research/R2/data/processed/health_panel.csv,year=1996,total_pct_hh_income,a,1
+X05,2,compare,29.5,"total premium, 2024",research/R2/data/processed/health_panel.csv,year=2024,total_pct_hh_income,a,1
+X05,3,compare,48,home price against median household income,research/R2/data/processed/cost_vs_income.csv,"category=House price, repeat-transaction (FHFA) & start=1984 & end=2025",change_vs_household_income_pct,a,0
+X06,1,compare,21,"median hourly wage, BLS consumer prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & deflator=bls_consumer & start=1979 & end=2025,pay_growth_pct,a,0
+X06,2,compare,39,"median hourly wage, PCE prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=median_hourly_wage_epi & deflator=pce & start=1979 & end=2025,pay_growth_pct,a,0
+X06,3,compare,-3,"full-time men, BLS consumer prices",research/R1/data/processed/growth_grid.csv,productivity=nfb_gross & pay=census_ft_men_joined & deflator=bls_consumer & start=1973 & end=2025,pay_growth_pct,a,0
+X07,1,quoted,20,"top 1% share today, infographic",visuals/components/infographi_v1.png,,,,0
+X07,2,compare,20.7,"World Inequality Database, 2022",research/R3/data/processed/income_concentration.csv,year=2022,wid_top1_pretax,a,1
+X07,3,compare,19.0,"World Inequality Database, 2019",research/R3/data/processed/income_concentration.csv,year=2019,wid_top1_pretax,a,1
+X07,4,compare,15.5,"Auten and Splinter, 2022, preliminary",research/R3/data/processed/income_concentration.csv,year=2022,as25_top1_pretax,a,1
+X07,5,compare,15.9,"CBO, 2019",research/R3/data/processed/income_concentration.csv,year=2019,cbo_top1_before,a,1
+X08,1,compare,10.9,"World Inequality Database, 1979",research/R3/data/processed/income_concentration.csv,year=1979,wid_top1_pretax,a,1
+X08,2,compare,20.7,"World Inequality Database, 2022",research/R3/data/processed/income_concentration.csv,year=2022,wid_top1_pretax,a,1
+X08,3,compare,9.4,"Auten and Splinter, 1979",research/R3/data/processed/income_concentration.csv,year=1979,as25_top1_pretax,a,1
+X08,4,compare,15.5,"Auten and Splinter, 2022, preliminary",research/R3/data/processed/income_concentration.csv,year=2022,as25_top1_pretax,a,1
+X09,1,quoted,40,"CEO to worker ratio in 1960, infographic",visuals/components/infographi_v1.png,,,,0
+X09,2,compare,27,"Frydman and Saks, 1960",research/R3/data/processed/ceo_pay_ratios.csv,year=1960,frydman_saks_top3,a,0
+X09,3,compare,21,"EPI, options as exercised, 1965",research/R3/data/processed/ceo_pay_ratios.csv,year=1965,epi_realized,a,0
+X09,4,compare,15,"EPI, options as awarded, 1965",research/R3/data/processed/ceo_pay_ratios.csv,year=1965,epi_granted,a,0
+X10,1,quoted,324,"CEO to worker ratio in 2021, infographic",visuals/components/infographi_v1.png,,,,0
+X10,2,compare,408,"EPI, options as exercised, 2021",research/R3/data/processed/ceo_pay_ratios.csv,year=2021,epi_realized,a,0
+X10,3,compare,273,"EPI, options as awarded, 2021",research/R3/data/processed/ceo_pay_ratios.csv,year=2021,epi_granted,a,0
+X11,1,quoted,30,"union membership in the 1950s, infographic",visuals/components/infographi_v1.png,,,,0
+X11,2,compare,31.5,"lowest, nonfarm workers, 1950s",research/R3/data/processed/institutions_annual.csv,year>=1950 & year<=1959,union_nonag_crs,min,1
+X11,3,compare,34.7,"highest, nonfarm workers, 1950s",research/R3/data/processed/institutions_annual.csv,year>=1950 & year<=1959,union_nonag_crs,max,1
+X11,4,compare,24.2,"lowest, all employed, 1950s",research/R3/data/processed/institutions_annual.csv,year>=1950 & year<=1959,union_employed_crs,min,1
+X11,5,compare,28.3,"highest, all employed, 1950s",research/R3/data/processed/institutions_annual.csv,year>=1950 & year<=1959,union_employed_crs,max,1
+X12,1,quoted,10,"union membership in 2022, infographic",visuals/components/infographi_v1.png,,,,0
+X12,2,compare,10.1,"wage and salary workers, 2022",research/R3/data/processed/institutions_annual.csv,year=2022,union_cps_all,a,1
+X13,1,quoted,91,"top rate in the 1960s, infographic",visuals/components/infographi_v1.png,,,,0
+X13,2,compare,91,"top rate, 1963",research/R3/data/processed/institutions_annual.csv,year=1963,top_individual_rate,a,0
+X13,3,compare,77,"top rate, 1964",research/R3/data/processed/institutions_annual.csv,year=1964,top_individual_rate,a,0
+X13,4,compare,70,"top rate, 1965",research/R3/data/processed/institutions_annual.csv,year=1965,top_individual_rate,a,0
+X14,1,quoted,37,"top rate today, infographic",visuals/components/infographi_v1.png,,,,0
+X14,2,compare,37,"top rate, 2026",research/R3/data/processed/institutions_annual.csv,year=2026,top_individual_rate,a,0
+X16,1,quoted,800,"income growth 1979 to 2021, infographic",visuals/components/infographi_v1.png,,,,0
+X17,1,quoted,400,"income growth 1979 to 2021, infographic",visuals/components/infographi_v1.png,,,,0
+X18,1,quoted,50,"income growth 1979 to 2021, infographic",visuals/components/infographi_v1.png,,,,0
+X19,1,compare,943,"S&P 500 buybacks, highest year, billions of dollars",research/R3/data/processed/corporate_payouts.csv,year>=2007,sp500_buybacks_bn,max,0
+X19,2,compare,3.2,"share of GDP, 2024",research/R3/data/processed/corporate_payouts.csv,year=2024,sp500_buybacks_pct_gdp,a,1
+X19,3,compare,4.1,"share of GDP, 2007",research/R3/data/processed/corporate_payouts.csv,year=2007,sp500_buybacks_pct_gdp,a,1
+X20,1,compare,34,"net payout, 1946 to 1981",research/R3/data/processed/corporate_payout_periods.csv,from=1946 & to=1981,net_payout_pct_profit,a,0
+X20,2,compare,89,"net payout, 1983 to 2025",research/R3/data/processed/corporate_payout_periods.csv,from=1983 & to=2025,net_payout_pct_profit,a,0
+X20,3,compare,8.7,"capital spending, 1946 to 1981",research/R3/data/processed/corporate_payout_periods.csv,from=1946 & to=1981,capex_pct_gdp,a,1
+X20,4,compare,9.8,"capital spending, 1983 to 2025",research/R3/data/processed/corporate_payout_periods.csv,from=1983 & to=2025,capex_pct_gdp,a,1
+ALL,1,label,top 1%,group name,,,,,
+ALL,2,label,top 0.01%,group name,,,,,
+ALL,3,label,5% level,significance threshold,,,,,
+ALL,4,label,90% margin,the survey margin used,,,,,
+ALL,5,label,20% down,stated loan terms,,,,,
+ALL,6,label,30-year,loan length,,,,,
+ALL,7,label,30 percent line,usual rent yardstick,,,,,
+ALL,8,label,S&P 500,index name,,,,,
+ALL,9,label,350 largest,EPI sample,,,,,
+ALL,10,label,$400,the survey question,,,,,
+ALL,11,label,60 days,the survey definition,,,,,
+ALL,12,label,11 months,months in the 2025 CPI-U average (October 2025 was not collected),,,,,
+ALL,13,label,grew 1 point faster,unit of the slope,,,,,
+ALL,14,label,add to 100%,accounting total,,,,,
+ALL,15,label,20% of the median,stated loan terms,,,,,
+ALL,16,label,child under 15,the survey population,,,,,
+ALL,17,label,35 hours,Census definition of full time,,,,,
+ALL,18,label,50 weeks,Census definition of all year,,,,,
+ALL,19,label,hours above 35,Census definition of full time,,,,,
+ALL,20,label,about 100 firms,the Frydman and Saks sample,,,,,
+ALL,21,label,bottom 20%,group name,,,,,
+ALL,22,label,Figures 1 and 24,source location,,,,,
+BRIEF,1,value,36,claims in the ledger,analysis/claim-ledger.csv,claim_id !~ X,,count,0
+BRIEF,2,value,12,claims that support,analysis/claim-ledger.csv,claim_id !~ X & direction=supports,,count,0
+BRIEF,3,value,7,claims that cut against,analysis/claim-ledger.csv,claim_id !~ X & direction=cuts_against,,count,0
+BRIEF,4,value,13,claims that depend on the measure,analysis/claim-ledger.csv,claim_id !~ X & direction=depends,,count,0
+BRIEF,5,value,4,claim that is context,analysis/claim-ledger.csv,claim_id !~ X & direction=context,,count,0

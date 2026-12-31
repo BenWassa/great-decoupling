@@ -1,0 +1,19 @@
+year,item,value,source
+1985,exemption_each,1040,IRS SOI 85inintxr.pdf Figure C
+1985,zero_bracket,3540,IRS SOI 85inintxr.pdf Figure C (built into brackets)
+1985,brackets,3540:11;5720:12;7910:14;12390:16;16650:18;21020:22;25600:25;31120:28;36630:33;47670:38,Tax Foundation historical brackets page; first six widths match IRS SOI Figure C
+1990,brackets,0:15;32450:28,Tax Foundation; NTU page
+2000,brackets,0:15;43850:28;105950:31,Tax Foundation; NTU page
+2019,standard_deduction,24400,CRS RL34498 table 9
+2019,brackets,0:10;19400:12;78950:22,CRS RL34498 table 9
+2024,standard_deduction,29200,CRS RL34498
+2024,brackets,0:10;23200:12;94300:22,CRS RL34498
+1985,fica_employee_pct,7.05,SSA taxRates.html
+1990,fica_employee_pct,7.65,SSA taxRates.html
+2000,fica_employee_pct,7.65,SSA taxRates.html
+2019,fica_employee_pct,7.65,SSA taxRates.html
+2024,fica_employee_pct,7.65,SSA taxRates.html
+1985,oasdi_base,39600,SSA cbb.html
+2000,oasdi_base,76200,SSA cbb.html
+2019,oasdi_base,132900,SSA cbb.html
+2024,oasdi_base,168600,SSA cbb.html

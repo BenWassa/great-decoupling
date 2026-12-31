@@ -1,0 +1,23 @@
+source,measure,start,end,unit,published,recomputed_current_data,difference
+BLS TED 2011-02-24,NFB productivity,1947,1973,pct_pa,2.8000,2.7850,-0.0150
+BLS TED 2011-02-24,"Real comp, BLS consumer",1947,1973,pct_pa,2.6000,2.5608,-0.0392
+BLS TED 2011-02-24,NFB productivity,1973,1979,pct_pa,1.1000,1.2315,0.1315
+BLS TED 2011-02-24,"Real comp, BLS consumer",1973,1979,pct_pa,0.9000,0.7919,-0.1081
+BLS TED 2011-02-24,NFB productivity,2000,2009,pct_pa,2.5000,2.6232,0.1232
+BLS TED 2011-02-24,"Real comp, BLS consumer",2000,2009,pct_pa,1.1000,0.9350,-0.1650
+"Fleck, Glaser, Sprague 2011",NFB productivity,1947,2009,pct_pa,2.2000,2.2865,0.0865
+"Fleck, Glaser, Sprague 2011","Real comp, BLS consumer",1947,2009,pct_pa,1.7000,1.6540,-0.0460
+Feldstein 2008,NFB productivity,1970,2006,pct_pa,1.9000,2.0245,0.1245
+Feldstein 2008,"Mean comp, output price",1970,2006,pct_pa,1.7000,1.7747,0.0747
+Feldstein 2008,"Mean comp, consumer price",1970,2006,pct_pa,1.2000,1.1169,-0.0831
+Sherk 2013,NFB productivity,1973,2012,pct_total,100.0000,107.0114,7.0114
+Sherk 2013,"Mean comp, output price",1973,2012,pct_total,77.0000,83.2548,6.2548
+Sherk 2013,"Mean comp, PCE",1973,2012,pct_total,56.0000,59.4097,3.4097
+Sherk 2013,"Mean comp, CPI",1973,2012,pct_total,30.0000,42.4542,12.4542
+Sherk 2013,"Prod/nonsup wage, CPI",1973,2012,pct_total,-7.0000,-7.7736,-0.7736
+CRS R48468 (2025),"Median hourly wage (ages 25-64), CPI-U",2014,2024,pct_total,12.4000,12.6694,0.2694
+Bivens and Mishel 2015,Net productivity,1973,2014,pct_total,72.2000,62.9021,-9.2979
+Mishel and Bivens 2021,Net productivity,1948,1979,pct_total,108.1000,116.9755,8.8755
+Mishel and Bivens 2021,Typical compensation,1948,1979,pct_total,93.2000,90.5115,-2.6885
+Mishel and Bivens 2021,Net productivity,1979,2018,pct_total,69.6000,66.1770,-3.4230
+Mishel and Bivens 2021,Typical compensation,1979,2018,pct_total,11.6000,21.8158,10.2158

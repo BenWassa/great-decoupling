@@ -1,0 +1,12 @@
+characteristic,families_thousands,paying_thousands,paying_pct,avg_weekly_usd,moe90_usd,pct_income,moe90_pct
+All families,32716,7893,24.1,135,5.8,7.0,0.3
+Mother employed,21091,6720,31.9,143,6.6,7.2,0.3
+Full-time,14783,5192,35.1,148,7.3,7.9,0.8
+Part-time,4777,1122,23.5,120,14.4,7.7,1.1
+One child,9959,2837,28.5,114,6.3,6.2,0.5
+Two children,6840,2555,37.4,169,12.0,9.1,1.2
+Three or more children,2761,922,33.4,164,20.8,9.5,2.1
+Youngest under 5,7905,3661,46.3,179,9.4,10.5,1.6
+Youngest 5 to 14,11655,2653,22.8,93,7.8,4.7,0.4
+Below poverty level,2467,468,19.0,93,12.5,30.1,19.9
+200% of poverty or higher,12992,4789,36.9,155,7.9,6.9,0.7

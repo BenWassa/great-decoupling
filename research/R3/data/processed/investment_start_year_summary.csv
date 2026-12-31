@@ -1,0 +1,13 @@
+measure,end,start_from,start_to,start_years_tested,end_below_start,trend_down_p05,trend_up_p05,mean_change_either_way_p05,splits_tested,splits_lower_after,lowest_split_difference_pp,highest_split_difference_pp
+nonres_gross,2019,1946,2009,64,8,0,30,0,,,,
+nonres_gross,2025,1946,2015,70,5,0,43,0,61,0,1.259,2.753
+nonres_net,2019,1946,2009,64,51,39,2,0,,,,
+nonres_net,2025,1946,2015,70,50,40,1,0,61,61,-1.225,-0.039
+business_gross,2019,1960,2009,50,17,2,5,0,,,,
+business_gross,2025,1960,2015,56,14,0,8,0,47,21,-0.338,1.018
+business_net,2019,1960,2009,50,40,28,2,0,,,,
+business_net,2025,1960,2015,56,42,27,1,0,47,47,-2.071,-1.155
+nfc_gross,2019,1946,2009,64,14,0,21,0,,,,
+nfc_gross,2025,1946,2015,70,15,0,25,0,61,0,0.609,2.162
+nfc_net,2019,1946,2009,64,49,36,4,0,,,,
+nfc_net,2025,1946,2015,70,52,36,0,0,61,61,-1.145,-0.129

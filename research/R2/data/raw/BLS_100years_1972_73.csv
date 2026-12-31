@@ -1,0 +1,17 @@
+item,value,unit
+income_before_taxes,11419,USD
+total_expenditures,8348,USD
+food,1596,USD
+food_at_home,1155,USD
+housing,2551,USD
+apparel,647,USD
+alcohol,110,USD
+auto_purchase_financing,784,USD
+auto_operating,750,USD
+recreation,708,USD
+personal_care_and_health,693,USD
+reading_education,153,USD
+cash_contributions,508,USD
+food_share,19.3,pct of expenditures
+housing_share,30.8,pct of expenditures
+apparel_share,7.8,pct of expenditures

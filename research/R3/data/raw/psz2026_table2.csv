@@ -1,0 +1,14 @@
+panel,item,pct_national_income,as_top1_share_of_item,psz_top1_share_of_item,gap_2019_pp,trend_gap_1979_2019_pp
+pretax,Partnership excess depreciation,2.2,11.4,64.9,1.2,1.1
+pretax,S-corporation tax-exempt income,1.7,28.2,55.8,0.5,0.5
+pretax,Tax evasion,4.6,11.4,28.3,0.8,0.2
+pretax,Funded pension retirement income,6.7,6.3,10.3,0.3,0.3
+pretax,Corporate retained earnings,3.1,28.2,33.2,0.2,0.4
+pretax,Consumption taxes,6.6,6.8,19.0,0.8,0.5
+pretax,Six items combined,24.9,12.0,26.7,3.7,2.9
+pretax,Residual,17.3,4.9,13.8,1.5,1.0
+pretax,Total gap,,,,5.2,3.8
+posttax,Collective consumption expenditures,15.7,5.8,15.1,1.5,0.8
+posttax,Government deficit,-3.6,18.1,15.1,0.1,0.2
+posttax,Eight items combined,37.1,8.8,22.9,5.2,3.8
+posttax,Total gap,,,,6.3,5.2

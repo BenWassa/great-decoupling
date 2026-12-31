@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 456" role="img" aria-label="What a stated basket leaves over, in years with matched prices and pay" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="800" height="456" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">What a stated basket leaves over, in years with matched prices and pay</text>
+<text x="24.0" y="52.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Share of after-tax pay left. Dot: base case. Line: low-cost to high-cost case. Couple with two preschoolers, median pay.</text>
+<text x="64.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">One earner</text>
+<line x1="64" x2="384" y1="380.0" y2="380.0" stroke="#e7e7e7"/>
+<text x="56.0" y="384.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">-30%</text>
+<line x1="64" x2="384" y1="299.0" y2="299.0" stroke="#c2c2c2"/>
+<text x="56.0" y="303.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<line x1="64" x2="384" y1="218.0" y2="218.0" stroke="#e7e7e7"/>
+<text x="56.0" y="222.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">30%</text>
+<line x1="64" x2="384" y1="137.0" y2="137.0" stroke="#e7e7e7"/>
+<text x="56.0" y="141.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">60%</text>
+<line x1="98.0" x2="98.0" y1="251.0" y2="353.6" stroke="#257de0" stroke-width="2"/>
+<circle cx="98.0" cy="274.6" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="108.0" y="278.6" font-size="12" fill="#191919" text-anchor="start" font-weight="400">9%</text>
+<text x="98.0" y="398.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1985</text>
+<line x1="161.0" x2="161.0" y1="270.2" y2="357.3" stroke="#257de0" stroke-width="2"/>
+<circle cx="161.0" cy="294.2" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="171.0" y="298.2" font-size="12" fill="#191919" text-anchor="start" font-weight="400">2%</text>
+<text x="161.0" y="398.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1990</text>
+<line x1="224.0" x2="224.0" y1="255.1" y2="337.9" stroke="#257de0" stroke-width="2"/>
+<circle cx="224.0" cy="274.5" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="234.0" y="278.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">9%</text>
+<text x="224.0" y="398.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2000</text>
+<line x1="287.0" x2="287.0" y1="234.3" y2="324.6" stroke="#257de0" stroke-width="2"/>
+<circle cx="287.0" cy="256.5" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="297.0" y="260.5" font-size="12" fill="#191919" text-anchor="start" font-weight="400">16%</text>
+<text x="287.0" y="398.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2019</text>
+<line x1="350.0" x2="350.0" y1="240.4" y2="335.0" stroke="#257de0" stroke-width="2"/>
+<circle cx="350.0" cy="271.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="360.0" y="275.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">10%</text>
+<text x="350.0" y="398.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2024</text>
+<text x="454.0" y="88.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Two earners</text>
+<line x1="454" x2="774" y1="380.0" y2="380.0" stroke="#e7e7e7"/>
+<text x="446.0" y="384.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">-30%</text>
+<line x1="454" x2="774" y1="299.0" y2="299.0" stroke="#c2c2c2"/>
+<text x="446.0" y="303.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<line x1="454" x2="774" y1="218.0" y2="218.0" stroke="#e7e7e7"/>
+<text x="446.0" y="222.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">30%</text>
+<line x1="454" x2="774" y1="137.0" y2="137.0" stroke="#e7e7e7"/>
+<text x="446.0" y="141.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">60%</text>
+<line x1="488.0" x2="488.0" y1="147.7" y2="227.9" stroke="#257de0" stroke-width="2"/>
+<circle cx="488.0" cy="167.3" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="498.0" y="171.3" font-size="12" fill="#191919" text-anchor="start" font-weight="400">49%</text>
+<text x="488.0" y="398.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1985</text>
+<line x1="551.0" x2="551.0" y1="156.6" y2="228.9" stroke="#257de0" stroke-width="2"/>
+<circle cx="551.0" cy="178.4" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="561.0" y="182.4" font-size="12" fill="#191919" text-anchor="start" font-weight="400">45%</text>
+<text x="551.0" y="398.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1990</text>
+<line x1="614.0" x2="614.0" y1="151.7" y2="230.9" stroke="#257de0" stroke-width="2"/>
+<circle cx="614.0" cy="171.8" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="624.0" y="175.8" font-size="12" fill="#191919" text-anchor="start" font-weight="400">47%</text>
+<text x="614.0" y="398.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2000</text>
+<line x1="677.0" x2="677.0" y1="143.1" y2="249.6" stroke="#257de0" stroke-width="2"/>
+<circle cx="677.0" cy="168.6" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="687.0" y="172.6" font-size="12" fill="#191919" text-anchor="start" font-weight="400">48%</text>
+<text x="677.0" y="398.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2019</text>
+<line x1="740.0" x2="740.0" y1="143.8" y2="246.5" stroke="#257de0" stroke-width="2"/>
+<circle cx="740.0" cy="173.2" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="750.0" y="177.2" font-size="12" fill="#191919" text-anchor="start" font-weight="400">47%</text>
+<text x="740.0" y="398.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2024</text>
+<text x="24.0" y="442.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">Modelled, not observed. The basket is about half of what such families spend. File: data/processed/stress_test.csv</text>
+</svg>
