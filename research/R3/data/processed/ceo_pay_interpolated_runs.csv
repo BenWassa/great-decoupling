@@ -1,0 +1,16 @@
+series,from,to,equal_steps,step
+epi_realized,1965,1968,3,1.233
+epi_realized,1968,1973,5,-0.260
+epi_realized,1973,1978,5,1.540
+epi_realized,1978,1989,11,2.673
+epi_realized,1989,1992,3,15.533
+epi_granted,1965,1968,3,0.900
+epi_granted,1968,1973,5,-0.200
+epi_granted,1973,1977,4,1.175
+epi_granted,1979,1989,10,1.980
+epi_granted,1989,1992,3,11.533
+epi_ceo_to_top01_wage,1965,1968,3,0.120
+epi_ceo_to_top01_wage,1968,1973,5,-0.050
+epi_ceo_to_top01_wage,1973,1978,5,0.134
+epi_ceo_to_top01_wage,1978,1989,11,-0.059
+epi_ceo_to_top01_wage,1989,1992,3,0.480
